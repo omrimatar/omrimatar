@@ -1,0 +1,190 @@
+{
+  "_help": "דמויות קבועות. כדי שדמות תיראה כמו הילד האמיתי – שנו צבעים ותסרוקת. hair: short | spiky | long | bun | curly | sides | none. kind: kid | adult. voice: קול TTS (he-IL-AvriNeural גבר / he-IL-HilaNeural אישה), pitch ו-rate משנים גובה ומהירות.",
+  "harel": {
+    "name": "הראל",
+    "kind": "kid",
+    "skin": "#f1c7a0",
+    "hair": "spiky",
+    "hairColor": "#5a3a1e",
+    "shirt": "#1fb5a8",
+    "pants": "#1d2a5c",
+    "shoes": "#ffffff",
+    "voice": {
+      "name": "he-IL-AvriNeural",
+      "pitch": "+28Hz",
+      "rate": "+12%"
+    }
+  },
+  "itay": {
+    "name": "איתי",
+    "kind": "kid",
+    "skin": "#e8b48c",
+    "hair": "curly",
+    "hairColor": "#1e1410",
+    "shirt": "#ff7a1a",
+    "pants": "#3b3b46",
+    "shoes": "#222222",
+    "voice": {
+      "name": "he-IL-AvriNeural",
+      "pitch": "+16Hz",
+      "rate": "+8%"
+    }
+  },
+  "mom": {
+    "name": "אמא",
+    "kind": "adult",
+    "skin": "#f0c39d",
+    "hair": "long",
+    "hairColor": "#7a3a1a",
+    "shirt": "#e83e8c",
+    "pants": "#2b2f4a",
+    "shoes": "#222222",
+    "voice": {
+      "name": "he-IL-HilaNeural",
+      "pitch": "+0Hz",
+      "rate": "+0%"
+    }
+  },
+  "dad": {
+    "name": "אבא",
+    "kind": "adult",
+    "skin": "#e9b98f",
+    "hair": "short",
+    "hairColor": "#2a1c14",
+    "shirt": "#3a6fd8",
+    "pants": "#3a3a3a",
+    "shoes": "#222222",
+    "voice": {
+      "name": "he-IL-AvriNeural",
+      "pitch": "-4Hz",
+      "rate": "+0%"
+    }
+  },
+  "grandpa": {
+    "name": "סבא",
+    "kind": "adult",
+    "skin": "#efc8a6",
+    "hair": "sides",
+    "hairColor": "#d9d9e3",
+    "shirt": "#9b3fc4",
+    "pants": "#9b3fc4",
+    "shoes": "#3a2a20",
+    "glasses": true,
+    "voice": {
+      "name": "he-IL-AvriNeural",
+      "pitch": "-14Hz",
+      "rate": "-8%"
+    }
+  },
+  "teacher": {
+    "name": "המורה",
+    "kind": "adult",
+    "skin": "#f3cfae",
+    "hair": "bun",
+    "hairColor": "#c9a24a",
+    "shirt": "#2e9e5b",
+    "pants": "#20304a",
+    "shoes": "#222222",
+    "glasses": true,
+    "voice": {
+      "name": "he-IL-HilaNeural",
+      "pitch": "-6Hz",
+      "rate": "-2%"
+    }
+  },
+  "dentist": {
+    "name": "רופא השיניים",
+    "kind": "adult",
+    "skin": "#e2ad86",
+    "hair": "short",
+    "hairColor": "#444444",
+    "shirt": "#e8f4ff",
+    "pants": "#e8f4ff",
+    "shoes": "#ffffff",
+    "voice": {
+      "name": "he-IL-AvriNeural",
+      "pitch": "-8Hz",
+      "rate": "+0%"
+    }
+  },
+  "maya": {
+    "name": "מאיה",
+    "kind": "kid",
+    "skin": "#f3d0b0",
+    "hair": "bun",
+    "hairColor": "#ff9ccf",
+    "shirt": "#8f4be0",
+    "pants": "#232a4d",
+    "shoes": "#ffffff",
+    "voice": {
+      "name": "he-IL-HilaNeural",
+      "pitch": "+22Hz",
+      "rate": "+4%"
+    }
+  },
+  "kiosk": {
+    "name": "המוכר",
+    "kind": "adult",
+    "skin": "#d9a27a",
+    "hair": "none",
+    "hairColor": "#222222",
+    "shirt": "#f2c230",
+    "pants": "#33334a",
+    "shoes": "#222222",
+    "voice": {
+      "name": "he-IL-AvriNeural",
+      "pitch": "-10Hz",
+      "rate": "+0%"
+    }
+  },
+  "extra1": {
+    "name": "ניצב",
+    "kind": "adult",
+    "skin": "#f0c09a",
+    "hair": "short",
+    "hairColor": "#a0522d",
+    "shirt": "#ff5d5d",
+    "pants": "#2d3047",
+    "shoes": "#222"
+  },
+  "extra2": {
+    "name": "ניצבת",
+    "kind": "adult",
+    "skin": "#c98f65",
+    "hair": "long",
+    "hairColor": "#111111",
+    "shirt": "#ffd23f",
+    "pants": "#1f2a44",
+    "shoes": "#222"
+  },
+  "extra3": {
+    "name": "ילד",
+    "kind": "kid",
+    "skin": "#f5d2b5",
+    "hair": "short",
+    "hairColor": "#e0b040",
+    "shirt": "#4cc9f0",
+    "pants": "#2d3047",
+    "shoes": "#fff"
+  },
+  "extra4": {
+    "name": "ילדה",
+    "kind": "kid",
+    "skin": "#8d5a3b",
+    "hair": "curly",
+    "hairColor": "#1b1b1b",
+    "shirt": "#f72585",
+    "pants": "#3a0ca3",
+    "shoes": "#fff"
+  },
+  "extra5": {
+    "name": "שכן",
+    "kind": "adult",
+    "skin": "#e9c2a0",
+    "hair": "sides",
+    "hairColor": "#555",
+    "shirt": "#80ed99",
+    "pants": "#22577a",
+    "shoes": "#222"
+  }
+}

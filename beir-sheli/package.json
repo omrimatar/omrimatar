@@ -1,0 +1,13 @@
+{
+  "name": "beir-sheli",
+  "private": true,
+  "type": "module",
+  "description": "מערכת להפקת סרטוני 'בעיר שלי' – תסריט JSON ← סרטון MP4 אנכי",
+  "scripts": {
+    "preview": "node tools/preview.mjs"
+  },
+  "dependencies": {
+    "three": "^0.170.0",
+    "@fontsource/rubik": "^5.1.0"
+  }
+}

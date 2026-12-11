@@ -1,0 +1,48 @@
+{
+  "_note": "תבנית לפרק חדש. העתיקו את התיקייה (למשל ל-episodes/02-shem-hapera), שנו את id וכתבו שוטים. שדות שמתחילים ב-_ הם הערות ולא משפיעים.",
+  "id": "00-template",
+  "title": "בעיר שלי יש חוק: ...",
+  "narrator": "harel",
+  "fps": 30,
+  "music": true,
+  "shots": [
+    {
+      "name": "פתיחה – החוק",
+      "_note": "השוט הראשון תמיד מציג את החוק. lead = השהיה לפני הדיבור, tail = אחרי.",
+      "set": "street",
+      "time": "day",
+      "lines": [{ "text": "בעיר שלי יש חוק: ..." }],
+      "actors": [
+        { "id": "harel", "at": [0, 0], "anim": "idle", "expr": "smile" }
+      ],
+      "camera": { "keys": [
+        { "t": 0, "pos": [0, 1.9, 7], "look": [0, 1.3, 0], "fov": 50 },
+        { "t": "end", "pos": [0, 1.95, 4.5], "look": "harel", "fov": 50 }
+      ] }
+    },
+    {
+      "name": "דיאלוג",
+      "_note": "who = מי מדבר (מ-cast.json). שורה של דמות שאינה המספר מזיזה לה את הפה. vo:false למספר שמדבר בתוך הסצנה.",
+      "set": "kitchen",
+      "setOpts": { "meal": "dinner" },
+      "lines": [
+        { "who": "itay", "text": "הראל, מה קורה?" },
+        { "who": "harel", "vo": false, "text": "אל תשאל.", "gap": 0.3 }
+      ],
+      "actors": [
+        { "id": "harel", "at": [0.6, 0], "face": "itay", "anim": "idle", "expr": [["neutral", 0], ["worried", "L1"]] },
+        { "id": "itay", "at": [-0.6, 0], "face": "harel", "anim": [["walk", 0], ["talk", "L0"]], "move": [[-0.6, 0, 0], [-0.6, 0, 1]] }
+      ],
+      "camera": { "keys": [ { "t": 0, "pos": [0, 2, 5.5], "look": [0, 1.5, 0], "fov": 50 } ] },
+      "fx": [
+        { "type": "text", "text": "!?", "at": "L1", "dur": 1, "style": "comic" }
+      ],
+      "sfx": [ { "name": "whoosh", "at": 0, "gain": -8 } ]
+    },
+    {
+      "name": "כרטיס סיום",
+      "card": { "title": "בעיר שלי", "sub": "איזה חוק יהיה בפרק הבא?", "text": "כתבו לנו בתגובות!" },
+      "dur": 2.8
+    }
+  ]
+}
