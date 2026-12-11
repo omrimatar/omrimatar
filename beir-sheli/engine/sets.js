@@ -51,6 +51,7 @@ const SKIES = {
   morning: { sky: [[0, '#6fa8ff'], [0.7, '#ffd9a8'], [1, '#ffe9c7']], hemi: ['#fff1dd', '#7a6a5a', 1.5], sun: ['#ffe2b0', 2.4], sunPos: [-8, 7, 6], fog: '#ffe2c0' },
   sunset: { sky: [[0, '#4b3c8f'], [0.45, '#ff7e79'], [0.8, '#ffc27a'], [1, '#ffe3a1']], hemi: ['#ffd8c0', '#5a4a6a', 1.35], sun: ['#ffb070', 2.2], sunPos: [-10, 5, 3], fog: '#ffb89a' },
   night: { sky: [[0, '#0a1030'], [1, '#2a3a7a']], hemi: ['#7080c0', '#202030', 0.9], sun: ['#a0b4ff', 0.9], sunPos: [5, 10, 5], fog: '#1a2450' },
+  indoorNight: { sky: [[0, '#0b1230'], [1, '#1d2a5a']], hemi: ['#8f9ee0', '#2a2a40', 1.15], sun: ['#9fb4ff', 0.9], sunPos: [-5, 8, 6], fog: null },
   indoor: { sky: [[0, '#cfd8ff'], [1, '#f2f2ff']], hemi: ['#ffffff', '#9a8a7a', 1.7], sun: ['#fff2e0', 2.0], sunPos: [4, 9, 7], fog: null },
 };
 
@@ -167,9 +168,14 @@ function room(scene, { wall = '#c9b8f0', wall2 = '#e9dcff', floor = 'wood', w = 
   return -d + 4.1; // z של הקיר האחורי
 }
 
-function windowOn(scene, x, y, z, w = 2.4, h = 1.8) {
+function windowOn(scene, x, y, z, w = 2.4, h = 1.8, night = false) {
   scene.add(box(w + 0.25, h + 0.25, 0.08, '#ffffff', x, y, z));
-  const sky = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: gradientBg([[0, '#5aa6ff'], [1, '#d6eeff']]) }));
+  const skyTex = night ? canvasTex(256, 192, (g, W, H) => {
+    const gr = g.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, '#050a24'); gr.addColorStop(1, '#1c2a66'); g.fillStyle = gr; g.fillRect(0, 0, W, H);
+    g.fillStyle = '#fff'; for (let i = 0; i < 40; i++) { const x = (i * 97) % W, y = (i * 53) % H; g.fillRect(x, y, 2, 2); }
+    g.fillStyle = '#fff6c8'; g.beginPath(); g.arc(W * 0.75, H * 0.3, 18, 0, Math.PI * 2); g.fill();
+  }) : gradientBg([[0, '#5aa6ff'], [1, '#d6eeff']]);
+  const sky = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: skyTex }));
   sky.position.set(x, y, z + 0.05); scene.add(sky);
   scene.add(box(0.08, h, 0.06, '#ffffff', x, y, z + 0.07)); scene.add(box(w, 0.08, 0.06, '#ffffff', x, y, z + 0.07));
 }
@@ -181,9 +187,9 @@ function table(x, z, w = 2.8, d = 1.4, h = 0.95, top = '#f3efe8', legs = '#b07a4
   return g;
 }
 
-function chair(x, z, rot = 0, color = '#e07a3a') {
+function chair(x, z, rot = 0, color = '#e07a3a', back = true) {
   const g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.y = rot;
-  g.add(box(0.75, 0.1, 0.75, color, 0, 0.58, 0)); g.add(box(0.75, 0.8, 0.1, color, 0, 1.0, -0.33));
+  g.add(box(0.75, 0.1, 0.75, color, 0, 0.58, 0)); if (back) g.add(box(0.75, 0.8, 0.1, color, 0, 1.0, -0.33));
   for (const sx of [-1, 1]) for (const sz of [-1, 1]) g.add(box(0.08, 0.58, 0.08, '#555', sx * 0.3, 0.29, sz * 0.3));
   return g;
 }
@@ -265,6 +271,73 @@ function kioskBooth(x, z, priceText) {
   return g;
 }
 
+// ---------- חדר שינה ----------
+const SCREENS = {};
+function screenTex(state) {
+  if (SCREENS[state]) return SCREENS[state];
+  const t = canvasTex(512, 320, (g, W, H) => {
+    if (state === 'off') { g.fillStyle = '#0a0a0e'; g.fillRect(0, 0, W, H); g.fillStyle = 'rgba(255,255,255,.06)'; g.fillRect(40, 20, 120, H - 40); return; }
+    if (state === 'win' || state === 'lose') {
+      const win = state === 'win';
+      const gr = g.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, win ? '#ffcf26' : '#5a1a2a'); gr.addColorStop(1, win ? '#ff8a00' : '#1a0a14');
+      g.fillStyle = gr; g.fillRect(0, 0, W, H);
+      g.direction = 'rtl'; g.textAlign = 'center'; g.textBaseline = 'middle';
+      g.font = '900 92px Rubik, sans-serif'; g.lineWidth = 14; g.strokeStyle = win ? '#7a3a00' : '#000'; g.fillStyle = '#fff';
+      g.strokeText(win ? 'ניצחון!' : 'הפסדת!', W / 2, H * 0.42); g.fillText(win ? 'ניצחון!' : 'הפסדת!', W / 2, H * 0.42);
+      g.font = '900 54px Rubik, sans-serif'; g.direction = 'ltr'; g.fillStyle = win ? '#fff6a0' : '#ff6b6b';
+      g.fillText(win ? '#1' : '#2', W / 2, H * 0.75);
+      return;
+    }
+    // משחק: שמיים, גבעות ודמויות קטנות
+    const gr = g.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, '#47a3ff'); gr.addColorStop(1, '#bfe6ff'); g.fillStyle = gr; g.fillRect(0, 0, W, H);
+    g.fillStyle = '#5cc94a'; g.beginPath(); g.moveTo(0, H * 0.62); g.quadraticCurveTo(W * 0.3, H * 0.45, W * 0.6, H * 0.6); g.quadraticCurveTo(W * 0.85, H * 0.7, W, H * 0.55); g.lineTo(W, H); g.lineTo(0, H); g.fill();
+    g.fillStyle = '#3e9c35'; g.fillRect(0, H * 0.8, W, H * 0.2);
+    for (const [x, c] of [[120, '#ff5d5d'], [300, '#ffd23f'], [400, '#9b5de5']]) { g.fillStyle = c; g.fillRect(x, H * 0.55, 22, 34); g.fillStyle = '#f1c7a0'; g.fillRect(x + 2, H * 0.55 - 18, 18, 18); }
+    g.strokeStyle = '#fff'; g.lineWidth = 3; g.beginPath(); g.moveTo(W / 2 - 14, H / 2); g.lineTo(W / 2 + 14, H / 2); g.moveTo(W / 2, H / 2 - 14); g.lineTo(W / 2, H / 2 + 14); g.stroke();
+    g.fillStyle = 'rgba(0,0,0,.45)'; g.fillRect(14, 14, 150, 34); g.fillStyle = '#fff'; g.font = '700 22px Rubik, sans-serif'; g.direction = 'rtl'; g.textAlign = 'center'; g.fillText('נשארו: 3', 89, 38);
+    g.fillStyle = '#ff4d4d'; g.fillRect(W - 180, H - 40, 160, 16); g.fillStyle = '#3ee07a'; g.fillRect(W - 180, H - 40, 120, 16);
+  });
+  SCREENS[state] = t;
+  return t;
+}
+
+function computerDesk() {
+  const g = new THREE.Group();
+  g.add(box(2.0, 0.1, 1.0, '#c58a55', 0, 0.95, 0, 0.02));
+  for (const sx of [-1, 1]) g.add(box(0.1, 0.95, 0.9, '#8a5a35', sx * 0.92, 0.47, 0));
+  g.add(box(1.36, 0.88, 0.08, '#1b1d24', 0, 1.62, -0.3, 0.03));
+  g.add(box(0.12, 0.35, 0.12, '#1b1d24', 0, 1.15, -0.32));
+  const screen = new THREE.Mesh(new THREE.PlaneGeometry(1.24, 0.76), new THREE.MeshBasicMaterial({ map: screenTex('game'), toneMapped: false }));
+  screen.position.set(0, 1.62, -0.255); g.add(screen);
+  g.add(box(0.8, 0.04, 0.28, '#2b2d36', -0.05, 1.02, 0.12, 0.01));
+  g.add(box(0.14, 0.04, 0.2, '#2b2d36', 0.55, 1.02, 0.14, 0.02));
+  const glow = new THREE.PointLight('#8fd0ff', 1.5, 3); glow.position.set(0, 1.6, 0.4); g.add(glow);
+  g.userData.screen = screen;
+  return g;
+}
+
+function bed(blanket = '#4c7bd9') {
+  const g = new THREE.Group();
+  g.add(box(1.9, 0.45, 3.2, '#a8693c', 0, 0.22, 0, 0.04));
+  g.add(box(1.95, 1.25, 0.15, '#a8693c', 0, 0.62, -1.58, 0.04));
+  g.add(box(1.8, 0.25, 3.0, '#f7f7fb', 0, 0.55, 0, 0.06));
+  g.add(box(1.2, 0.22, 0.6, '#ffffff', 0, 0.75, -1.15, 0.1));
+  g.add(box(1.86, 0.3, 2.0, blanket, 0, 0.78, 0.5, 0.08));
+  return g;
+}
+
+function bedroom(scene, opts) {
+  const night = opts.time === 'night';
+  const back = room(scene, { wall: '#bcd7ff', wall2: '#dcebff' });
+  windowOn(scene, opts.windowX ?? -3.4, 2.8, back + 0.1, 2.2, 1.7, night);
+  const rug = box(3.4, 0.03, 2.4, '#ff9fb2', 0.2, 0.015, 0.4, 0.01); scene.add(rug);
+  const poster = sign(opts.poster || 'אלוף!', 1.1, 1.4, { bg: '#ffd23f', fg: '#e63946', size: 240, border: '#e63946' });
+  poster.position.set(opts.posterX ?? 4.2, 2.9, back + 0.12); scene.add(poster);
+  scene.add(box(1.2, 1.6, 0.6, '#f2f2f2', 5.2, 0.8, back + 0.5, 0.04));
+  if (night) { const moon = new THREE.PointLight('#9fb4ff', 5, 10); moon.position.set(opts.windowX ?? -3.4, 2.6, back + 1.5); scene.add(moon); }
+  else { const lamp = new THREE.PointLight('#ffe9c0', 3, 8); lamp.position.set(0, 4.2, 0); scene.add(lamp); }
+}
+
 // ---------- אביזרים ----------
 export function coinMesh(r = 0.22) {
   const face = textTexture('₪', { w: 128, h: 128, bg: '#ffc61a', fg: '#a86400', size: 96 });
@@ -308,18 +381,24 @@ export function propMesh(p) {
     case 'tree': return tree(0, 0, p.scale || 1);
     case 'pillow': return pillow();
     case 'chair': return chair(0, 0, 0, p.color);
+    case 'stool': return chair(0, 0, 0, p.color, false);
     case 'table': return table(0, 0, p.w, p.d, p.h);
     case 'bench': { const g = new THREE.Group(); g.add(box(2.2, 0.12, 0.6, '#b07a4a', 0, 0.55, 0)); g.add(box(2.2, 0.5, 0.1, '#b07a4a', 0, 0.9, -0.27)); for (const sx of [-1, 1]) g.add(box(0.1, 0.55, 0.5, '#444', sx * 0.95, 0.27, 0)); return g; }
+    case 'computer': return computerDesk();
+    case 'door': { const g = new THREE.Group(); g.add(box(1.5, 2.6, 0.12, '#ffffff', 0, 1.3, 0)); g.add(box(1.25, 2.4, 0.14, p.color || '#b9794a', 0, 1.2, 0.03)); g.add(box(0.1, 0.1, 0.12, '#ffd34d', 0.45, 1.2, 0.12)); return g; }
+    case 'bed': return bed(p.color);
     case 'box': return box(p.w || 1, p.h || 1, p.d || 1, p.color || '#ccc', 0, (p.h || 1) / 2, 0);
     default: console.warn('אביזר לא מוכר', p.type); return new THREE.Group();
   }
 }
 
-export const SETS = { street, kitchen, classroom, dentist };
+export const SETS = { street, kitchen, classroom, dentist, bedroom };
+export { screenTex };
 
 export function buildSet(scene, name, time, opts = {}) {
-  const indoor = ['kitchen', 'classroom', 'dentist'].includes(name);
-  lights(scene, indoor ? 'indoor' : time);
+  const indoor = ['kitchen', 'classroom', 'dentist', 'bedroom'].includes(name);
+  lights(scene, indoor ? (time === 'night' ? 'indoorNight' : 'indoor') : time);
+  scene.traverse((o) => { if (o.isLight) o.layers.enableAll(); });
   const fn = SETS[name];
   if (!fn) { console.warn('תפאורה לא מוכרת', name); street(scene, { ...opts, time }); return; }
   fn(scene, { ...opts, time });

@@ -226,7 +226,8 @@ def build_timeline(ep_dir, ep, cast, cache_dir, lex=None):
             actors.append({
                 "id": a["id"], "look": look,
                 "at": a.get("at", [0, 0]), "y": a.get("y", 0), "tilt": a.get("tilt", 0),
-                "face": a.get("face", 0), "scale": a.get("scale", 1),
+                "face": ([[v, T(t)] for v, t in a["face"]] if isinstance(a.get("face"), list) else a.get("face", 0)),
+                "scale": a.get("scale", 1),
                 "anim": sched(a.get("anim"), "idle"), "expr": sched(a.get("expr"), "neutral"),
                 "move": [[p[0], p[1], T(p[2])] for p in a.get("move", [])],
                 "hold": a.get("hold"), "speak": speak, "phase": a.get("phase", rng.random() * 3),
@@ -270,11 +271,16 @@ def build_timeline(ep_dir, ep, cast, cache_dir, lex=None):
                     shot_sfx.append({"name": "coin", "at": k + rng.uniform(0, 0.15), "gain": -16})
                     k += 0.22
                 continue
-            for key in ("at", "from", "to"):
+            for key in ("at", "from", "to", "until"):
                 if key in f:
                     f[key] = T(f[key])
             if "dur" in f and isinstance(f["dur"], str):
                 f["dur"] = T(f["dur"]) - f.get("at", 0)
+            if typ == "freeze":  # הקפאת זמן: צליל, הבזק ושחרור
+                shot_sfx.append({"name": "freeze", "at": f["from"], "gain": f.get("sfxGain", -2)})
+                if f["to"] < shot["_dur"] - 0.05:
+                    shot_sfx.append({"name": "unfreeze", "at": f["to"], "gain": f.get("sfxGain", -2)})
+                fx_out.append({"type": "flash", "at": f["from"], "dur": 0.15})
             if f.get("sfx"):
                 shot_sfx.append({"name": f["sfx"], "at": f.get("at", 0), "gain": f.get("sfxGain", -3)})
             fx_out.append(f)
@@ -289,7 +295,9 @@ def build_timeline(ep_dir, ep, cast, cache_dir, lex=None):
             "i": si, "name": shot.get("name", f"shot{si}"), "start": t_global, "dur": shot["_dur"],
             "set": shot.get("set", "street"), "setOpts": shot.get("setOpts", {}), "time": shot.get("time", "day"),
             "actors": actors, "camera": {"keys": keys, "ease": cam.get("ease", "inout")},
-            "fx": fx_out, "props": shot.get("props", []), "captions": captions, "card": shot.get("card"),
+            "fx": fx_out,
+            "props": [dict(p, **({"screen": [[n, T(t)] for n, t in p["screen"]]} if isinstance(p.get("screen"), list) else {}))
+                      for p in shot.get("props", [])], "captions": captions, "card": shot.get("card"),
         })
         t_global += shot["_dur"]
 

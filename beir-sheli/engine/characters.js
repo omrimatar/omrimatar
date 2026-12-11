@@ -29,7 +29,7 @@ function faceTexture(expr, mouthOpen, blink) {
   // עיניים
   for (const s of [-1, 1]) {
     const x = 128 + s * ex;
-    if (blink) { g.lineWidth = 9; g.beginPath(); g.moveTo(x - 15, eyeY); g.lineTo(x + 15, eyeY); g.stroke(); continue; }
+    if (blink || expr === 'sleep') { g.lineWidth = 9; g.beginPath(); g.moveTo(x - 15, eyeY); g.lineTo(x + 15, eyeY); g.stroke(); continue; }
     if (expr === 'happy' || expr === 'laugh') { g.lineWidth = 10; g.beginPath(); g.arc(x, eyeY + 8, 16, Math.PI * 1.1, Math.PI * 1.9); g.stroke(); continue; }
     if (expr === 'dizzy') { g.lineWidth = 8; g.beginPath(); g.moveTo(x - 13, eyeY - 13); g.lineTo(x + 13, eyeY + 13); g.moveTo(x + 13, eyeY - 13); g.lineTo(x - 13, eyeY + 13); g.stroke(); continue; }
     if (wide) {
@@ -138,6 +138,8 @@ function addHair(head, style, color, hs) {
 // ---------- בניית דמות ----------
 export function makeCharacter(look) {
   const kid = look.kind === 'kid';
+  const banana = look.costume === 'banana';
+  if (banana) look = { ...look, shirt: '#ffd83a', pants: '#f5c518' };
   const S = kid ? 0.84 : 1.0;
   const hs = kid ? 1.12 : 1.0; // לילדים ראש קצת יותר גדול
   const skin = mat(look.skin || '#f1c7a0');
@@ -174,7 +176,24 @@ export function makeCharacter(look) {
   const faceMat = new THREE.MeshBasicMaterial({ map: faceTexture('neutral', 0, 0), transparent: true, depthWrite: false });
   const face = new THREE.Mesh(new THREE.PlaneGeometry(0.5 * hs, 0.5 * hs), faceMat);
   face.position.set(0, -0.01 * hs, 0.3 * hs + 0.006); face.renderOrder = 2; head.add(face);
-  addHair(head, look.hair, look.hairColor || '#333', hs);
+  if (banana) {
+    const hole = new THREE.Mesh(new THREE.CircleGeometry(0.36 * hs, 28), mat(look.skin || '#f1c7a0', { emissive: look.skin || '#f1c7a0', emissiveIntensity: 0.3 })); hole.scale.y = 1.12; hole.position.set(0, -0.01 * hs, 0.42); head.add(hole);
+    face.position.z = 0.43;
+  }
+  if (!banana) addHair(head, look.hair, look.hairColor || '#333', hs);
+  else {
+    // תחפושת: גוף בננה צהוב ומעוקל, קצוות חומים, חור לפנים
+    const yel = mat('#ffd83a'), brown = mat('#6b4a1e');
+    const R = 0.56;
+    const parts = [[0, 0.55, 0, 0], [0.04, 1.25, 0, -0.06], [0.0, 1.85, 0, 0.12]];
+    for (const [x, y, z, rz] of parts) {
+      const c = new THREE.Mesh(new THREE.CapsuleGeometry(R, 0.55, 8, 20), yel); c.position.set(x, y, z - 0.02); c.rotation.z = rz; c.castShadow = true; torso.add(c);
+    }
+    const tip = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.12, 0.42, 10), brown); tip.position.set(-0.12, 2.75, -0.02); tip.rotation.z = 0.45; torso.add(tip);
+    const bot = new THREE.Mesh(new THREE.SphereGeometry(0.16, 10, 8), brown); bot.position.set(0.02, -0.02, -0.02); bot.scale.y = 0.6; torso.add(bot);
+    for (const sx of [-0.22, 0.22]) for (const [y, h] of [[0.35, 0.9], [2.2, 0.6]]) { const l = box(0.03, h, 0.03, mat('#e0b020'), 0); l.position.set(sx, y, R - 0.01); torso.add(l); }
+    head.position.z = 0.2;
+  }
   if (look.glasses) {
     const gm = mat('#1a1a1a');
     for (const s of [-1, 1]) {
@@ -183,7 +202,7 @@ export function makeCharacter(look) {
     const br = box(0.08 * hs, 0.02 * hs, 0.02 * hs, gm, 0); br.position.set(0, 0.06 * hs, 0.31 * hs); head.add(br);
   }
   root.scale.setScalar(S);
-  root.userData = { body, hips, torso, legs, arms, head, neck, faceMat, S, kid, heightTop: (legH + torsoH + 0.7 * hs) * S };
+  root.userData = { banana, body, hips, torso, legs, arms, head, neck, faceMat, S, kid, heightTop: (legH + torsoH + 0.7 * hs) * S };
   return root;
 }
 
@@ -257,6 +276,11 @@ export const ANIMS = {
   eatDance(t, g) { const p = ANIMS.sitDance(t, g * 1.2); p.armR = [-1.3 + 0.6 * sin(g * 14), 0, 0.2 + 0.5 * sin(g * 7)]; return p; },
   lookDown(t, g) { const p = ANIMS.idle(t, g); p.head[0] = 0.45; p.armL = [-0.6, 0, -0.1]; p.armR = [-0.6, 0, 0.1]; return p; },
   sad(t, g) { const p = ANIMS.idle(t, g); p.head[0] = 0.35; p.torso[0] = 0.12; p.armL[2] = -0.02; p.armR[2] = 0.02; return p; },
+  sitPlay(t, g) { const p = ANIMS.sit(t, g); p.armL = [-1.25 + 0.06 * sin(g * 21), 0, -0.12]; p.armR = [-1.25 + 0.06 * sin(g * 24 + 1), 0, 0.12]; p.torso[0] = 0.12; p.head[0] = 0.05 + 0.03 * sin(g * 3); return p; },
+  laugh(t, g) { const p = ANIMS.idle(t, g); const b = sin(g * 18); p.armL = [-0.5, 0, -0.25]; p.armR = [-0.5, 0, 0.25]; p.torso[0] = 0.15 + 0.05 * b; p.head[0] = -0.2 + 0.08 * b; p.y = 0.02 * Math.abs(b); return p; },
+  pointLaugh(t, g) { const p = ANIMS.laugh(t, g); p.armR = [-1.5, 0, 0.1]; return p; },
+  sleepSit(t, g) { const p = ANIMS.sit(t, g); p.head = [0.35, 0, 0.25 + 0.03 * sin(g * 1.5)]; p.torso[0] = 0.1; p.armL = [-0.3, 0, -0.05]; p.armR = [-0.3, 0, 0.05]; return p; },
+  bedSit(t, g) { const p = ANIMS.sit(t, g); p.armL = [-0.4, 0, -0.35]; p.armR = [-0.4, 0, 0.35]; return p; },
   lie(t, g) { const p = ANIMS.idle(t, g); return p; },
 };
 
@@ -288,6 +312,8 @@ export function applyPose(ch, p) {
   const u = ch.userData;
   u.legs[0].rotation.set(...p.legL); u.legs[1].rotation.set(...p.legR);
   u.arms[0].rotation.set(...p.armL); u.arms[1].rotation.set(...p.armR);
-  u.torso.rotation.set(...p.torso); u.head.rotation.set(...p.head); u.hips.rotation.set(...p.hips);
+  u.torso.rotation.set(...p.torso);
+  if (u.banana) u.head.rotation.set(p.head[0] * 0.25, p.head[1] * 0.5, p.head[2] * 0.4); // הפנים נשארות בחור של התחפושת
+  else u.head.rotation.set(...p.head); u.hips.rotation.set(...p.hips);
   u.body.position.set(p.x, p.y, p.z);
 }

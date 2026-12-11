@@ -1,7 +1,7 @@
 // נגן הפרק: טוען timeline.json ומצייר כל רגע בזמן t (דטרמיניסטי – אותו t תמיד אותה תמונה).
 import * as THREE from 'three';
 import { makeCharacter, poseAt, applyPose, setFace } from './characters.js';
-import { buildSet, propMesh, coinMesh, pillow } from './sets.js';
+import { buildSet, propMesh, coinMesh, pillow, screenTex } from './sets.js';
 
 const params = new URLSearchParams(location.search);
 const EP = params.get('ep');
@@ -17,6 +17,19 @@ renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 stage.insertBefore(renderer.domElement, overlay);
+// שכבה שנייה: בזמן "הקפאה" מציירים כאן בצבע רק את מי שלא קפא
+const renderer2 = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
+renderer2.setPixelRatio(window.devicePixelRatio || 1);
+renderer2.setSize(W, H);
+renderer2.setClearColor(0x000000, 0);
+renderer2.shadowMap.enabled = true;
+renderer2.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer2.outputColorSpace = THREE.SRGBColorSpace;
+renderer2.domElement.style.display = 'none';
+stage.insertBefore(renderer2.domElement, overlay);
+renderer2.autoClear = false;
+const DEPTH_ONLY = new THREE.MeshBasicMaterial({ colorWrite: false });
+const FREEZE_FILTER = 'grayscale(1) sepia(0.35) hue-rotate(165deg) saturate(1.6) brightness(0.92) contrast(1.05)';
 
 const camera = new THREE.PerspectiveCamera(40, W / H, 0.1, 200);
 let TL = null;
@@ -48,8 +61,10 @@ function buildShot(shot) {
     scene.add(obj);
     actors.set(a.id, { obj, spec: a });
   }
+  const propObjs = [];
   for (const p of shot.props) {
     const m = propMesh(p);
+    propObjs.push({ m, p });
     m.position.set(p.at?.[0] ?? 0, p.type === 'sign' ? (p.y ?? 1.5) : (p.y ?? 0), p.at?.[1] ?? 0);
     m.rotation.y = rad(p.rot || 0);
     if (p.scale) m.scale.multiplyScalar(p.scale);
@@ -74,7 +89,8 @@ function buildShot(shot) {
     g.visible = false; scene.add(g);
     return { f, g, parts };
   });
-  return { shot, scene, actors, coins, drops, dropMesh, splashes };
+  scene.traverse((o) => { if (o.isLight) o.layers.enableAll(); });
+  return { shot, scene, actors, coins, drops, dropMesh, splashes, propObjs, freezeKey: null };
 }
 
 function dispose(s) {
@@ -102,26 +118,54 @@ function headPoint(s, id) {
   return v;
 }
 
+function activeFreeze(s, t) {
+  return s.shot.fx.find((f) => f.type === 'freeze' && t >= f.from && t < f.to) || null;
+}
+
+function yawFor(s, a, v, x, z) {
+  if (typeof v === 'string') {
+    let tx, tz;
+    if (v === 'cam') { tx = camera.position.x; tz = camera.position.z; }
+    else { const o = s.actors.get(v); if (o) { tx = o.obj.position.x; tz = o.obj.position.z; } }
+    return tx === undefined ? 0 : Math.atan2(tx - x, tz - z);
+  }
+  return rad(v || 0);
+}
+
 function updateActors(s, t) {
-  for (const [, a] of s.actors) {
+  const fz = activeFreeze(s, t);
+  for (const [id, a] of s.actors) {
     const sp = a.spec;
-    const [x, z] = actorPos(a, t);
+    // דמות קפואה – הזמן שלה עוצר ברגע ההקפאה
+    const frozen = fz && !(fz.except || []).includes(id);
+    const tt = frozen ? fz.from : t;
+    const [x, z] = actorPos(a, tt);
     a.obj.position.set(x, sp.y || 0, z);
-    let face = sp.face;
-    if (typeof face === 'string') {
-      let tx, tz;
-      if (face === 'cam') { tx = camera.position.x; tz = camera.position.z; }
-      else { const o = s.actors.get(face); if (o) { tx = o.obj.position.x; tz = o.obj.position.z; } }
-      a.obj.rotation.y = tx === undefined ? 0 : Math.atan2(tx - x, tz - z);
-    } else a.obj.rotation.y = rad(face || 0);
+    if (Array.isArray(sp.face)) {
+      let i = 0; for (let k = 0; k < sp.face.length; k++) if (tt >= sp.face[k][1]) i = k;
+      let y1 = yawFor(s, a, sp.face[i][0], x, z);
+      if (i > 0 && tt - sp.face[i][1] < 0.3) {
+        const y0 = yawFor(s, a, sp.face[i - 1][0], x, z);
+        let d = y1 - y0; d = Math.atan2(Math.sin(d), Math.cos(d));
+        y1 = y0 + d * ease((tt - sp.face[i][1]) / 0.3);
+      }
+      a.obj.rotation.y = y1;
+    } else a.obj.rotation.y = yawFor(s, a, sp.face, x, z);
     a.obj.rotation.x = rad(sp.tilt || 0);
-    applyPose(a.obj, poseAt(sp.anim, t, sp.phase));
+    applyPose(a.obj, poseAt(sp.anim, tt, sp.phase));
     let expr = 'neutral';
-    for (const [e, st] of sp.expr) if (t >= st) expr = e;
+    for (const [e, st] of sp.expr) if (tt >= st) expr = e;
     let mouth = 0;
-    for (const [ws, we] of sp.speak) if (t >= ws && t < we) { mouth = ((t - ws) * 8) % 1 < 0.62 ? (['shock', 'surprised', 'scared'].includes(expr) ? 2 : 1) : 0; break; }
-    const blink = ((t + sp.phase * 1.7) % 3.4) < 0.11 && !['happy', 'laugh', 'dizzy'].includes(expr);
+    for (const [ws, we] of sp.speak) if (tt >= ws && tt < we) { mouth = ((tt - ws) * 8) % 1 < 0.62 ? (['shock', 'surprised', 'scared'].includes(expr) ? 2 : 1) : 0; break; }
+    const blink = !frozen && ((tt + sp.phase * 1.7) % 3.4) < 0.11 && !['happy', 'laugh', 'dizzy', 'sleep'].includes(expr);
     setFace(a.obj, expr, mouth, blink ? 1 : 0);
+  }
+  // מסכי מחשב לפי הזמן
+  for (const { m, p } of s.propObjs) {
+    if (m.userData.screen && Array.isArray(p.screen)) {
+      let st = p.screen[0][0]; for (const [name, at] of p.screen) if (t >= at) st = name;
+      const tex = screenTex(st); if (m.userData.screen.material.map !== tex) m.userData.screen.material.map = tex;
+    }
   }
   s.scene.updateMatrixWorld(true);
 }
@@ -233,6 +277,15 @@ function updateFx(s, t, html) {
       if ((f.style || 'comic') === 'comic') html.push(`<div class="burst" style="left:${x}px;top:${y}px;transform:translate(-50%,-50%) scale(${sc}) rotate(${t * 40}deg)"></div>`);
       html.push(`<div class="comic ${f.style === 'label' ? 'label' : ''}" style="left:${x}px;top:${y}px;transform:translate(-50%,-50%) scale(${sc}) rotate(${rot}deg);${f.size ? `font-size:${f.size}px;` : ''}${f.color ? `color:${f.color};` : ''}">${f.text}</div>`);
     }
+    if (f.type === 'timer' && t >= (f.at || 0) && t < (f.until ?? 1e9)) {
+      const k = clamp((t - (f.at || 0)) / (f.dur || 1));
+      const v = Math.max(0, Math.round(f.from + (f.to - f.from) * k));
+      const mm = Math.floor(v / 60), ss = String(v % 60).padStart(2, '0');
+      html.push(`<div class="timer"><svg viewBox="0 0 40 40" width="44" height="44"><circle cx="20" cy="22" r="15" fill="#fff" stroke="#1d3b6e" stroke-width="4"/><rect x="16" y="2" width="8" height="5" rx="2" fill="#1d3b6e"/><line x1="20" y1="22" x2="20" y2="12" stroke="#e63946" stroke-width="3" stroke-linecap="round" transform="rotate(${-k * 360 * 3} 20 22)"/><circle cx="20" cy="22" r="2.5" fill="#1d3b6e"/></svg>${mm}:${ss}</div>`);
+    }
+    if (f.type === 'freeze' && t >= f.from && t < f.to) {
+      html.push('<div class="frost"></div>');
+    }
     if (f.type === 'flash' && t >= f.at && t < f.at + (f.dur || 0.25)) {
       html.push(`<div class="flash" style="opacity:${1 - (t - f.at) / (f.dur || 0.25)}"></div>`);
     }
@@ -266,6 +319,7 @@ function renderAt(t) {
   const html = [];
   if (shot.card) {
     renderer.setClearColor('#000'); renderer.clear();
+    renderer.domElement.style.filter = 'none'; renderer2.domElement.style.display = 'none';
     html.push(cardHtml(shot.card, lt));
   } else {
     updateCamera(cur, lt);
@@ -273,6 +327,35 @@ function renderAt(t) {
     updateCamera(cur, lt); // שוב, אחרי שהדמויות זזו (מעקב אחרי ראש)
     updateFx(cur, lt, html);
     renderer.render(cur.scene, camera);
+    const fz = activeFreeze(cur, lt);
+    const key = fz ? (fz.except || []).join(',') + '@' + fz.from : null;
+    if (key !== cur.freezeKey) {
+      cur.freezeKey = key;
+      for (const [id, a] of cur.actors) {
+        const on = fz && (fz.except || []).includes(id);
+        a.obj.traverse((o) => (on ? o.layers.enable(1) : o.layers.disable(1)));
+      }
+    }
+    if (fz) {
+      renderer.domElement.style.filter = FREEZE_FILTER;
+      renderer2.domElement.style.display = 'block';
+      const bg = cur.scene.background; cur.scene.background = null;
+      // מעבר עומק של כל הסצנה (בלי צבע), כדי שחפצים שלפני הדמות יסתירו אותה
+      renderer2.clear();
+      const hidden = [];
+      cur.scene.traverse((o) => { if (o.isMesh && o.visible && o.material && o.material.transparent) { o.visible = false; hidden.push(o); } });
+      cur.scene.overrideMaterial = DEPTH_ONLY;
+      renderer2.render(cur.scene, camera);
+      cur.scene.overrideMaterial = null;
+      for (const o of hidden) o.visible = true;
+      camera.layers.set(1);
+      renderer2.render(cur.scene, camera);
+      camera.layers.set(0);
+      cur.scene.background = bg;
+    } else {
+      renderer.domElement.style.filter = 'none';
+      renderer2.domElement.style.display = 'none';
+    }
     html.unshift('<div class="vignette"></div>');
   }
   captionsHtml(cur, lt, html);

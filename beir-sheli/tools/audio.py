@@ -132,6 +132,30 @@ def sfx_fail():
     return np.concatenate(out) * 0.5
 
 
+def sfx_freeze():
+    """הקפאה: צלצול קריסטלי יורד + רחש קר."""
+    d = 0.9
+    t = _t(d)
+    out = np.zeros(len(t))
+    for i, f in enumerate((2093, 1760, 1568, 1319, 1175)):
+        st = int(i * 0.06 * SR)
+        tt = t[: len(t) - st]
+        out[st:] += np.sin(2 * np.pi * f * tt) * np.exp(-6 * tt) * 0.25
+    noise = _filt(_noise(d), "highpass", 4000) * np.exp(-4 * t) * 0.25
+    return (out + noise) * 0.9
+
+
+def sfx_unfreeze():
+    return sfx_freeze()[::-1] * 0.8
+
+
+def sfx_snore():
+    d = 1.4
+    t = _t(d)
+    x = _filt(_noise(d), "lowpass", 600) * (np.sin(np.pi * t / d) ** 2) * (1 + 0.5 * np.sin(2 * np.pi * 28 * t))
+    return x * 0.8
+
+
 def sfx_rise():
     d = 0.8
     x = _filt(_noise(d), "bandpass", [800, 5000]) * np.linspace(0, 1, int(SR * d)) ** 2

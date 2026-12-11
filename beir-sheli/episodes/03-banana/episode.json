@@ -1,0 +1,1477 @@
+{
+  "id": "03-banana",
+  "title": "בעיר שלי יש חוק: מי שמפסיד במשחק – בא לבית הספר בתחפושת בננה",
+  "narrator": "harel",
+  "fps": 30,
+  "music": true,
+  "youtube": {
+    "title": "בעיר שלי, מי שמפסיד – בא לבית הספר כבננה 🍌 #shorts",
+    "description": "בעיר שלי יש חוק: מי שמפסיד במשחק – בא למחרת לבית הספר בתחפושת בננה! 🍌\nהראל הפסיד לאיתי… ומה שקרה אחר כך שינה את כל בית הספר 😂\n\nאיזה חוק יהיה בפרק הבא? 👇\n\n#בעירשלי #shorts #בננה #אנימציה #ילדים",
+    "tags": [
+      "בעיר שלי",
+      "בננה",
+      "תחפושת בננה",
+      "אנימציה",
+      "סרטון לילדים",
+      "shorts",
+      "הראל",
+      "איתי"
+    ],
+    "categoryId": "1",
+    "privacyStatus": "public",
+    "madeForKids": true,
+    "language": "he"
+  },
+  "shots": [
+    {
+      "name": "פתיחה – החוק",
+      "set": "street",
+      "time": "morning",
+      "lines": [
+        {
+          "text": "בעיר שלי יש חוק: מי שמפסיד במשחק – בא למחרת לבית הספר בתחפושת בננה."
+        }
+      ],
+      "lead": 0.2,
+      "tail": 0.35,
+      "props": [
+        {
+          "type": "sign",
+          "at": [
+            -2.4,
+            -3.3
+          ],
+          "y": 2.7,
+          "w": 2.4,
+          "h": 0.8,
+          "text": "בית ספר",
+          "style": {
+            "bg": "#2f6fd6",
+            "fg": "#ffffff",
+            "size": 200
+          }
+        }
+      ],
+      "actors": [
+        {
+          "id": "kid",
+          "cast": "extra3",
+          "look": {
+            "costume": "banana"
+          },
+          "at": [
+            0,
+            -2.6
+          ],
+          "move": [
+            [
+              0,
+              0.4,
+              "end"
+            ]
+          ],
+          "anim": "walk",
+          "expr": "sad"
+        },
+        {
+          "id": "e1",
+          "cast": "extra1",
+          "at": [
+            -2.0,
+            0.2
+          ],
+          "face": 60,
+          "anim": "pointLaugh",
+          "expr": "laugh"
+        },
+        {
+          "id": "e2",
+          "cast": "extra4",
+          "at": [
+            2.1,
+            -0.4
+          ],
+          "face": -60,
+          "anim": "pointLaugh",
+          "expr": "laugh"
+        }
+      ],
+      "camera": {
+        "keys": [
+          {
+            "t": 0,
+            "pos": [
+              0,
+              2.1,
+              6.4
+            ],
+            "look": [
+              0,
+              1.5,
+              -1.2
+            ],
+            "fov": 52
+          },
+          {
+            "t": "end",
+            "pos": [
+              0,
+              2.0,
+              5.0
+            ],
+            "look": [
+              0,
+              1.55,
+              -0.2
+            ],
+            "fov": 52
+          }
+        ]
+      }
+    },
+    {
+      "name": "בדרך כלל – מביך",
+      "set": "street",
+      "time": "morning",
+      "lines": [
+        {
+          "text": "בדרך כלל, זה פשוט… מביך."
+        }
+      ],
+      "lead": 0.2,
+      "tail": 0.6,
+      "actors": [
+        {
+          "id": "kid",
+          "cast": "extra3",
+          "look": {
+            "costume": "banana"
+          },
+          "at": [
+            0,
+            0
+          ],
+          "anim": "sad",
+          "expr": [
+            [
+              "sad",
+              0
+            ],
+            [
+              "blush",
+              1.2
+            ]
+          ]
+        }
+      ],
+      "camera": {
+        "keys": [
+          {
+            "t": 0,
+            "pos": [
+              0,
+              2.0,
+              4.4
+            ],
+            "look": "kid",
+            "fov": 50
+          },
+          {
+            "t": "end",
+            "pos": [
+              0,
+              2.0,
+              3.7
+            ],
+            "look": "kid",
+            "fov": 50
+          }
+        ]
+      },
+      "sfx": [
+        {
+          "name": "boing",
+          "at": "L0.end-0.3",
+          "gain": -6
+        }
+      ]
+    },
+    {
+      "name": "הראל מפסיד לאיתי",
+      "set": "bedroom",
+      "time": "day",
+      "lines": [
+        {
+          "who": "itay",
+          "text": "ניצחתי! מחר אתה… בננה!"
+        },
+        {
+          "who": "harel",
+          "vo": false,
+          "text": "לא!!!",
+          "gap": 0.2
+        }
+      ],
+      "lead": 1.0,
+      "tail": 0.7,
+      "props": [
+        {
+          "type": "computer",
+          "at": [
+            2.0,
+            -4.3
+          ],
+          "rot": -55,
+          "screen": [
+            [
+              "game",
+              0
+            ],
+            [
+              "lose",
+              0.8
+            ]
+          ]
+        },
+        {
+          "type": "chair",
+          "at": [
+            1.22,
+            -3.75
+          ],
+          "rot": 125,
+          "color": "#3a6fd8"
+        },
+        {
+          "type": "chair",
+          "at": [
+            0.65,
+            -4.5
+          ],
+          "rot": 125,
+          "color": "#e07a3a"
+        }
+      ],
+      "actors": [
+        {
+          "id": "harel",
+          "at": [
+            1.22,
+            -3.75
+          ],
+          "y": 0.1,
+          "face": 125,
+          "anim": [
+            [
+              "sitPlay",
+              0
+            ],
+            [
+              "sit",
+              0.8
+            ],
+            [
+              "surprised",
+              "L1"
+            ]
+          ],
+          "expr": [
+            [
+              "determined",
+              0
+            ],
+            [
+              "worried",
+              0.9
+            ],
+            [
+              "shock",
+              "L1"
+            ]
+          ]
+        },
+        {
+          "id": "itay",
+          "at": [
+            0.65,
+            -4.5
+          ],
+          "y": 0.1,
+          "face": [
+            [
+              125,
+              0
+            ],
+            [
+              "harel",
+              0.9
+            ]
+          ],
+          "anim": [
+            [
+              "sitPlay",
+              0
+            ],
+            [
+              "celebrate",
+              0.9
+            ]
+          ],
+          "expr": [
+            [
+              "determined",
+              0
+            ],
+            [
+              "happy",
+              0.85
+            ]
+          ]
+        }
+      ],
+      "camera": {
+        "keys": [
+          {
+            "t": 0,
+            "pos": [
+              4.1,
+              3.35,
+              -5.6
+            ],
+            "look": [
+              0.95,
+              1.3,
+              -4.05
+            ],
+            "fov": 60
+          },
+          {
+            "t": "L1",
+            "pos": [
+              3.8,
+              3.1,
+              -5.4
+            ],
+            "look": [
+              0.95,
+              1.4,
+              -4.05
+            ],
+            "fov": 56
+          },
+          {
+            "t": "L1+0.12",
+            "pos": [
+              3.2,
+              2.6,
+              -4.9
+            ],
+            "look": "harel",
+            "fov": 46
+          },
+          {
+            "t": "end",
+            "pos": [
+              3.1,
+              2.55,
+              -4.85
+            ],
+            "look": "harel",
+            "fov": 46
+          }
+        ]
+      },
+      "sfx": [
+        {
+          "name": "fail",
+          "at": 0.8,
+          "gain": -8
+        },
+        {
+          "name": "scratch",
+          "at": "L1",
+          "gain": -4
+        }
+      ],
+      "fx": [
+        {
+          "type": "shake",
+          "at": "L1",
+          "dur": 0.4,
+          "amp": 0.06
+        }
+      ]
+    },
+    {
+      "name": "הולך כבננה",
+      "set": "street",
+      "time": "morning",
+      "music": false,
+      "lines": [
+        {
+          "text": "אז למחרת, הלכתי לבית הספר… בתור בננה."
+        }
+      ],
+      "lead": 0.3,
+      "tail": 1.1,
+      "props": [
+        {
+          "type": "sign",
+          "at": [
+            -2.4,
+            -3.3
+          ],
+          "y": 2.7,
+          "w": 2.4,
+          "h": 0.8,
+          "text": "בית ספר",
+          "style": {
+            "bg": "#2f6fd6",
+            "fg": "#ffffff",
+            "size": 200
+          }
+        }
+      ],
+      "actors": [
+        {
+          "id": "harel",
+          "look": {
+            "costume": "banana"
+          },
+          "at": [
+            0.7,
+            -2.6
+          ],
+          "move": [
+            [
+              -0.1,
+              0.4,
+              "end"
+            ]
+          ],
+          "face": -15,
+          "anim": "walk",
+          "expr": "sad"
+        }
+      ],
+      "camera": {
+        "keys": [
+          {
+            "t": 0,
+            "pos": [
+              0.1,
+              2.1,
+              5.4
+            ],
+            "look": [
+              0.4,
+              1.7,
+              -1.6
+            ],
+            "fov": 52
+          },
+          {
+            "t": "end",
+            "pos": [
+              0,
+              2.0,
+              4.6
+            ],
+            "look": [
+              -0.1,
+              1.75,
+              0.2
+            ],
+            "fov": 52
+          }
+        ]
+      },
+      "sfx": [
+        {
+          "name": "fail",
+          "at": "L0.end-0.1",
+          "gain": -4
+        }
+      ]
+    },
+    {
+      "name": "בכיתה – כולם צוחקים",
+      "set": "classroom",
+      "setOpts": {
+        "board": "בוקר טוב\nכיתה ד׳"
+      },
+      "lines": [
+        {
+          "who": "maya",
+          "text": "הראל… אתה… בננה?!"
+        }
+      ],
+      "lead": 0.3,
+      "tail": 1.4,
+      "actors": [
+        {
+          "id": "harel",
+          "look": {
+            "costume": "banana"
+          },
+          "at": [
+            1.5,
+            -2.5
+          ],
+          "anim": "sad",
+          "expr": [
+            [
+              "sad",
+              0
+            ],
+            [
+              "blush",
+              "L0.end+0.3"
+            ]
+          ]
+        },
+        {
+          "id": "maya",
+          "at": [
+            0,
+            1.85
+          ],
+          "y": 0.1,
+          "face": 180,
+          "anim": [
+            [
+              "sit",
+              0
+            ],
+            [
+              "laugh",
+              "L0.end"
+            ]
+          ]
+        },
+        {
+          "id": "k1",
+          "cast": "extra3",
+          "at": [
+            -3.2,
+            -0.35
+          ],
+          "y": 0.1,
+          "face": 160,
+          "anim": [
+            [
+              "sit",
+              0
+            ],
+            [
+              "pointLaugh",
+              "L0.end+0.1"
+            ]
+          ]
+        },
+        {
+          "id": "k2",
+          "cast": "extra4",
+          "at": [
+            3.2,
+            -0.35
+          ],
+          "y": 0.1,
+          "face": -160,
+          "anim": [
+            [
+              "sit",
+              0
+            ],
+            [
+              "laugh",
+              "L0.end+0.2"
+            ]
+          ]
+        },
+        {
+          "id": "itay",
+          "at": [
+            -3.2,
+            1.85
+          ],
+          "y": 0.1,
+          "face": 180,
+          "anim": [
+            [
+              "sit",
+              0
+            ],
+            [
+              "laugh",
+              "L0.end+0.15"
+            ]
+          ]
+        }
+      ],
+      "camera": {
+        "keys": [
+          {
+            "t": 0,
+            "pos": [
+              1.6,
+              2.5,
+              4.4
+            ],
+            "look": [
+              1.5,
+              1.7,
+              -2.4
+            ],
+            "fov": 50
+          },
+          {
+            "t": "end",
+            "pos": [
+              1.55,
+              2.35,
+              3.4
+            ],
+            "look": [
+              1.5,
+              1.8,
+              -2.5
+            ],
+            "fov": 46
+          }
+        ]
+      },
+      "sfx": [
+        {
+          "name": "boing",
+          "at": "L0.end+0.1",
+          "gain": -6
+        }
+      ]
+    },
+    {
+      "name": "רגע… זה מגניב",
+      "set": "classroom",
+      "setOpts": {
+        "board": "בוקר טוב\nכיתה ד׳"
+      },
+      "lines": [
+        {
+          "who": "maya",
+          "text": "רגע… זה דווקא מגניב!"
+        },
+        {
+          "text": "עד ההפסקה, כולם רצו להיות בננה.",
+          "gap": 0.6
+        }
+      ],
+      "lead": 0.2,
+      "tail": 0.5,
+      "actors": [
+        {
+          "id": "harel",
+          "look": {
+            "costume": "banana"
+          },
+          "at": [
+            0.6,
+            -2.5
+          ],
+          "face": 25,
+          "anim": [
+            [
+              "sad",
+              0
+            ],
+            [
+              "surprised",
+              "L0.end"
+            ],
+            [
+              "dance2",
+              "L0.end+0.5"
+            ]
+          ],
+          "expr": [
+            [
+              "sad",
+              0
+            ],
+            [
+              "surprised",
+              "L0.end"
+            ],
+            [
+              "happy",
+              "L0.end+0.5"
+            ]
+          ]
+        },
+        {
+          "id": "maya",
+          "at": [
+            -0.8,
+            -0.6
+          ],
+          "face": 200,
+          "anim": [
+            [
+              "idle",
+              0
+            ],
+            [
+              "celebrate",
+              "L0.end+0.6"
+            ]
+          ],
+          "expr": "happy"
+        },
+        {
+          "id": "k1",
+          "cast": "extra3",
+          "at": [
+            -2.2,
+            0.4
+          ],
+          "face": 200,
+          "anim": [
+            [
+              "idle",
+              0
+            ],
+            [
+              "dance3",
+              "L0.end+0.7"
+            ]
+          ],
+          "expr": "happy"
+        },
+        {
+          "id": "k2",
+          "cast": "extra4",
+          "at": [
+            2.4,
+            -0.6
+          ],
+          "face": 160,
+          "anim": [
+            [
+              "idle",
+              0
+            ],
+            [
+              "celebrate",
+              "L0.end+0.8"
+            ]
+          ],
+          "expr": "laugh"
+        },
+        {
+          "id": "itay",
+          "at": [
+            -0.4,
+            1.0
+          ],
+          "face": 200,
+          "anim": [
+            [
+              "idle",
+              0
+            ],
+            [
+              "dance2",
+              "L0.end+0.9"
+            ]
+          ],
+          "expr": "happy"
+        }
+      ],
+      "camera": {
+        "keys": [
+          {
+            "t": 0,
+            "pos": [
+              2.8,
+              2.6,
+              3.2
+            ],
+            "look": [
+              0.6,
+              1.6,
+              -1.8
+            ],
+            "fov": 56
+          },
+          {
+            "t": "end",
+            "pos": [
+              2.4,
+              2.5,
+              2.4
+            ],
+            "look": [
+              0.6,
+              1.7,
+              -2.0
+            ],
+            "fov": 54
+          }
+        ]
+      },
+      "sfx": [
+        {
+          "name": "ding",
+          "at": "L0.end",
+          "gain": -6
+        }
+      ]
+    },
+    {
+      "name": "באותו ערב – מפסידים בכוונה",
+      "set": "bedroom",
+      "time": "night",
+      "lines": [
+        {
+          "text": "באותו ערב, כל הכיתה הפסידה… בכוונה."
+        },
+        {
+          "who": "itay",
+          "text": "אופס… הפסדתי.",
+          "gap": 0.3
+        }
+      ],
+      "lead": 0.2,
+      "tail": 0.6,
+      "props": [
+        {
+          "type": "computer",
+          "at": [
+            2.0,
+            -4.3
+          ],
+          "rot": -55,
+          "screen": [
+            [
+              "game",
+              0
+            ],
+            [
+              "lose",
+              "L0.end-0.6"
+            ]
+          ]
+        },
+        {
+          "type": "chair",
+          "at": [
+            1.22,
+            -3.75
+          ],
+          "rot": 125,
+          "color": "#e07a3a"
+        }
+      ],
+      "actors": [
+        {
+          "id": "itay",
+          "at": [
+            1.22,
+            -3.75
+          ],
+          "y": 0.1,
+          "face": [
+            [
+              125,
+              0
+            ],
+            [
+              "cam",
+              "L1"
+            ]
+          ],
+          "anim": [
+            [
+              "sitPlay",
+              0
+            ],
+            [
+              "sit",
+              "L0.end-0.6"
+            ]
+          ],
+          "expr": [
+            [
+              "neutral",
+              0
+            ],
+            [
+              "smug",
+              "L1"
+            ]
+          ]
+        }
+      ],
+      "camera": {
+        "keys": [
+          {
+            "t": 0,
+            "pos": [
+              4.0,
+              3.2,
+              -5.5
+            ],
+            "look": [
+              1.1,
+              1.35,
+              -3.9
+            ],
+            "fov": 54
+          },
+          {
+            "t": "end",
+            "pos": [
+              3.6,
+              2.8,
+              -5.0
+            ],
+            "look": "itay",
+            "fov": 50
+          }
+        ]
+      }
+    },
+    {
+      "name": "שלושים בננות",
+      "set": "street",
+      "time": "morning",
+      "lines": [
+        {
+          "text": "ולמחרת בבוקר, הגיעו לבית הספר שלושים בננות."
+        }
+      ],
+      "lead": 0.2,
+      "tail": 0.8,
+      "props": [
+        {
+          "type": "sign",
+          "at": [
+            -2.4,
+            -3.3
+          ],
+          "y": 2.7,
+          "w": 2.4,
+          "h": 0.8,
+          "text": "בית ספר",
+          "style": {
+            "bg": "#2f6fd6",
+            "fg": "#ffffff",
+            "size": 200
+          }
+        }
+      ],
+      "actors": [
+        {
+          "id": "harel",
+          "look": {
+            "costume": "banana"
+          },
+          "at": [
+            0,
+            1.2
+          ],
+          "move": [
+            [
+              0,
+              0.2,
+              "end"
+            ]
+          ],
+          "anim": "walk",
+          "expr": "happy"
+        },
+        {
+          "id": "itay",
+          "look": {
+            "costume": "banana"
+          },
+          "at": [
+            -1.6,
+            0.6
+          ],
+          "move": [
+            [
+              -1.6,
+              -0.4,
+              "end"
+            ]
+          ],
+          "anim": "walk",
+          "expr": "happy"
+        },
+        {
+          "id": "maya",
+          "look": {
+            "costume": "banana"
+          },
+          "at": [
+            1.6,
+            0.5
+          ],
+          "move": [
+            [
+              1.6,
+              -0.5,
+              "end"
+            ]
+          ],
+          "anim": "walk",
+          "expr": "happy"
+        },
+        {
+          "id": "b1",
+          "cast": "extra3",
+          "look": {
+            "costume": "banana"
+          },
+          "at": [
+            -3.2,
+            -0.6
+          ],
+          "move": [
+            [
+              -3.2,
+              -1.6,
+              "end"
+            ]
+          ],
+          "anim": "walk",
+          "expr": "laugh"
+        },
+        {
+          "id": "b2",
+          "cast": "extra4",
+          "look": {
+            "costume": "banana"
+          },
+          "at": [
+            3.2,
+            -0.5
+          ],
+          "move": [
+            [
+              3.2,
+              -1.5,
+              "end"
+            ]
+          ],
+          "anim": "walk",
+          "expr": "happy"
+        },
+        {
+          "id": "b3",
+          "cast": "extra3",
+          "look": {
+            "costume": "banana",
+            "skin": "#c98f65"
+          },
+          "at": [
+            -0.8,
+            -1.8
+          ],
+          "move": [
+            [
+              -0.8,
+              -2.8,
+              "end"
+            ]
+          ],
+          "anim": "walk",
+          "expr": "smile"
+        },
+        {
+          "id": "b4",
+          "cast": "extra4",
+          "look": {
+            "costume": "banana",
+            "skin": "#f3d0b0"
+          },
+          "at": [
+            0.9,
+            -2.0
+          ],
+          "move": [
+            [
+              0.9,
+              -3.0,
+              "end"
+            ]
+          ],
+          "anim": "walk",
+          "expr": "happy"
+        },
+        {
+          "id": "b5",
+          "cast": "maya",
+          "look": {
+            "costume": "banana",
+            "skin": "#e8b48c"
+          },
+          "at": [
+            -2.4,
+            -2.6
+          ],
+          "move": [
+            [
+              -2.4,
+              -3.4,
+              "end"
+            ]
+          ],
+          "anim": "walk",
+          "expr": "smile"
+        },
+        {
+          "id": "b6",
+          "cast": "itay",
+          "look": {
+            "costume": "banana",
+            "skin": "#f5d2b5"
+          },
+          "at": [
+            2.5,
+            -2.7
+          ],
+          "move": [
+            [
+              2.5,
+              -3.5,
+              "end"
+            ]
+          ],
+          "anim": "walk",
+          "expr": "laugh"
+        }
+      ],
+      "camera": {
+        "keys": [
+          {
+            "t": 0,
+            "pos": [
+              0,
+              4.2,
+              9.5
+            ],
+            "look": [
+              0,
+              1.4,
+              -1.2
+            ],
+            "fov": 50
+          },
+          {
+            "t": "end",
+            "pos": [
+              0,
+              3.2,
+              7.6
+            ],
+            "look": [
+              0,
+              1.5,
+              -1.0
+            ],
+            "fov": 50
+          }
+        ]
+      }
+    },
+    {
+      "name": "גם המורה",
+      "set": "classroom",
+      "setOpts": {
+        "board": "בוקר טוב\nכיתה ד׳"
+      },
+      "lines": [
+        {
+          "who": "teacher",
+          "text": "מה? גם אני הפסדתי אתמול."
+        }
+      ],
+      "lead": 1.2,
+      "tail": 1.6,
+      "actors": [
+        {
+          "id": "teacher",
+          "look": {
+            "costume": "banana"
+          },
+          "at": [
+            -5.5,
+            -2.6
+          ],
+          "move": [
+            [
+              -0.7,
+              -2.6,
+              1.2
+            ]
+          ],
+          "face": [
+            [
+              90,
+              0
+            ],
+            [
+              "cam",
+              1.2
+            ]
+          ],
+          "anim": [
+            [
+              "walk",
+              0
+            ],
+            [
+              "shrug",
+              "L0"
+            ]
+          ],
+          "expr": [
+            [
+              "neutral",
+              0
+            ],
+            [
+              "smile",
+              "L0.end"
+            ]
+          ]
+        },
+        {
+          "id": "harel",
+          "look": {
+            "costume": "banana"
+          },
+          "at": [
+            1.3,
+            -1.5
+          ],
+          "face": -45,
+          "anim": [
+            [
+              "idle",
+              0
+            ],
+            [
+              "surprised",
+              0.9
+            ],
+            [
+              "laugh",
+              "L0.end+0.2"
+            ]
+          ],
+          "expr": [
+            [
+              "neutral",
+              0
+            ],
+            [
+              "shock",
+              0.9
+            ],
+            [
+              "laugh",
+              "L0.end+0.2"
+            ]
+          ]
+        },
+        {
+          "id": "itay",
+          "look": {
+            "costume": "banana"
+          },
+          "at": [
+            2.3,
+            -2.2
+          ],
+          "face": -55,
+          "anim": [
+            [
+              "idle",
+              0
+            ],
+            [
+              "surprised",
+              1.0
+            ],
+            [
+              "laugh",
+              "L0.end+0.3"
+            ]
+          ],
+          "expr": [
+            [
+              "neutral",
+              0
+            ],
+            [
+              "shock",
+              1.0
+            ],
+            [
+              "laugh",
+              "L0.end+0.3"
+            ]
+          ]
+        }
+      ],
+      "camera": {
+        "keys": [
+          {
+            "t": 0,
+            "pos": [
+              0.6,
+              2.5,
+              4.8
+            ],
+            "look": [
+              0.5,
+              1.7,
+              -2.0
+            ],
+            "fov": 58
+          },
+          {
+            "t": "end",
+            "pos": [
+              0.55,
+              2.45,
+              4.0
+            ],
+            "look": [
+              0.5,
+              1.75,
+              -2.0
+            ],
+            "fov": 56
+          }
+        ]
+      },
+      "sfx": [
+        {
+          "name": "stinger",
+          "at": 1.0,
+          "gain": -4
+        },
+        {
+          "name": "boing",
+          "at": "L0.end+0.2",
+          "gain": -6
+        }
+      ]
+    },
+    {
+      "name": "כרטיס סיום",
+      "card": {
+        "title": "בעיר שלי",
+        "sub": "איזה חוק יהיה בפרק הבא?",
+        "text": "כתבו לנו בתגובות!"
+      },
+      "dur": 2.8,
+      "sfx": [
+        {
+          "name": "pop",
+          "at": 0.05,
+          "gain": -2
+        }
+      ]
+    }
+  ],
+  "thumbnail": {
+    "at": 1.2,
+    "shot": {
+      "name": "תמונה ממוזערת",
+      "set": "street",
+      "time": "morning",
+      "dur": 2.0,
+      "actors": [
+        {
+          "id": "harel",
+          "look": {
+            "costume": "banana"
+          },
+          "at": [
+            0,
+            0.8
+          ],
+          "anim": "dance2",
+          "expr": "happy",
+          "phase": 0.1
+        },
+        {
+          "id": "itay",
+          "at": [
+            -1.8,
+            -1.0
+          ],
+          "face": 30,
+          "anim": "pointLaugh",
+          "expr": "laugh"
+        },
+        {
+          "id": "maya",
+          "at": [
+            1.8,
+            -1.1
+          ],
+          "face": -30,
+          "anim": "laugh",
+          "expr": "laugh"
+        }
+      ],
+      "camera": {
+        "keys": [
+          {
+            "t": 0,
+            "pos": [
+              0,
+              2.1,
+              6.2
+            ],
+            "look": [
+              0,
+              1.8,
+              0
+            ],
+            "fov": 54
+          }
+        ]
+      },
+      "fx": [
+        {
+          "type": "text",
+          "style": "label",
+          "text": "בעיר שלי יש חוק:",
+          "at": 0,
+          "dur": 9,
+          "x": 0.5,
+          "y": 0.12,
+          "rot": -3,
+          "size": 46
+        },
+        {
+          "type": "text",
+          "style": "comic",
+          "text": "הפסדת? בננה!",
+          "at": 0,
+          "dur": 9,
+          "x": 0.5,
+          "y": 0.21,
+          "rot": -5,
+          "size": 70
+        }
+      ]
+    }
+  }
+}
