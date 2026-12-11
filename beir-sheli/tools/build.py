@@ -307,11 +307,34 @@ def build_timeline(ep_dir, ep, cast, cache_dir, lex=None):
     }, voices, sfx, merged
 
 
+def make_thumbnail(ep_dir, ep, cast, lex):
+    """מרנדר תמונה ממוזערת (1080x1920) מהשוט שמוגדר ב-"thumbnail" בתסריט."""
+    th = ep.get("thumbnail")
+    if not th:
+        sys.exit('אין שדה "thumbnail" בתסריט. ראו דוגמה בפרק 01.')
+    tid = ep["id"] + "-thumb"
+    tep = dict(ep, id=tid, music=False, shots=[th["shot"]])
+    tl, _, _, _ = build_timeline(ep_dir, tep, cast, os.path.join(ROOT, "build", "cache", "tts"), lex)
+    bdir = os.path.join(ROOT, "build", tid)
+    shutil.rmtree(bdir, ignore_errors=True)
+    os.makedirs(bdir)
+    with open(os.path.join(bdir, "timeline.json"), "w", encoding="utf-8") as f:
+        json.dump(tl, f, ensure_ascii=False)
+    at = float(th.get("at", 1.0))
+    subprocess.run(["node", os.path.join(HERE, "render.mjs"), tid, "--stills", str(at)], check=True, cwd=ROOT)
+    png = os.path.join(bdir, "stills", f"t{at:.2f}.png")
+    os.makedirs(os.path.join(ROOT, "out"), exist_ok=True)
+    out = os.path.join(ROOT, "out", f"{ep['id']}-thumbnail.jpg")
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", png, "-q:v", "2", out], check=True)
+    print(f"✔ תמונה ממוזערת: {out}")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("episode", help="תיקיית הפרק, למשל episodes/01-rikud-shekel")
     ap.add_argument("--draft", action="store_true", help="רינדור מהיר ברזולוציה נמוכה")
     ap.add_argument("--no-render", action="store_true")
+    ap.add_argument("--thumbnail", action="store_true", help="תמונה ממוזערת ליוטיוב לפי השדה thumbnail בתסריט")
     ap.add_argument("--stills", help="זמנים מופרדים בפסיק – שומר תמונות PNG במקום סרטון")
     ap.add_argument("--from", dest="t_from", type=float, default=None)
     ap.add_argument("--to", dest="t_to", type=float, default=None)
@@ -319,6 +342,9 @@ def main():
 
     ep_dir = os.path.abspath(args.episode)
     ep, cast, lex = load_episode(ep_dir)
+
+    if args.thumbnail:
+        return make_thumbnail(ep_dir, ep, cast, lex)
 
     bdir = os.path.join(ROOT, "build", ep["id"])
     os.makedirs(bdir, exist_ok=True)

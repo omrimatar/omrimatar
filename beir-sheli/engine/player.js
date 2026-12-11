@@ -231,7 +231,7 @@ function updateFx(s, t, html) {
       const x = (f.x ?? 0.5) * W, y = (f.y ?? 0.35) * H;
       const rot = f.rot ?? -6;
       if ((f.style || 'comic') === 'comic') html.push(`<div class="burst" style="left:${x}px;top:${y}px;transform:translate(-50%,-50%) scale(${sc}) rotate(${t * 40}deg)"></div>`);
-      html.push(`<div class="comic ${f.style === 'label' ? 'label' : ''}" style="left:${x}px;top:${y}px;transform:translate(-50%,-50%) scale(${sc}) rotate(${rot}deg)">${f.text}</div>`);
+      html.push(`<div class="comic ${f.style === 'label' ? 'label' : ''}" style="left:${x}px;top:${y}px;transform:translate(-50%,-50%) scale(${sc}) rotate(${rot}deg);${f.size ? `font-size:${f.size}px;` : ''}${f.color ? `color:${f.color};` : ''}">${f.text}</div>`);
     }
     if (f.type === 'flash' && t >= f.at && t < f.at + (f.dur || 0.25)) {
       html.push(`<div class="flash" style="opacity:${1 - (t - f.at) / (f.dur || 0.25)}"></div>`);
