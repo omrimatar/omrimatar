@@ -19,6 +19,8 @@ out/01-rikud-shekel.mp4                 ← הסרטון המוכן
 | # | פרק | תיקייה |
 |---|------|--------|
 | 1 | בעיר שלי יש חוק: על כל ריקוד פורטנייט – מקבלים שקל | `episodes/01-rikud-shekel` |
+| 2 | בעיר שלי, מי שאומר "עוד חמש דקות" – הזמן עוצר | `episodes/02-od-hamesh-dakot` |
+| 3 | בעיר שלי, מי שמפסיד במשחק – בא לבית הספר כבננה | `episodes/03-banana` |
 
 רעיונות לפרקים הבאים: [`episodes/IDEAS.md`](episodes/IDEAS.md)
 
@@ -87,15 +89,16 @@ npm run preview     # ואז לפתוח את הקישור שמודפס
 | `id` | הדמות. כדי להשתמש במראה של דמות אחרת (ניצבים): `"cast": "extra1"` |
 | `at` | מיקום `[x, z]`. x = ימינה/שמאלה, z = קדימה (לכיוון המצלמה) / אחורה |
 | `move` | מסלול הליכה: `[[x, z, זמן], ...]` |
-| `face` | לאן מסתכלת: מעלות (0 = למצלמה), או `"cam"`, או מזהה של דמות אחרת |
+| `face` | לאן מסתכלת: מעלות (0 = למצלמה), או `"cam"`, או מזהה של דמות אחרת. אפשר גם רשימה `[[כיוון, זמן], ...]` והדמות מסתובבת |
 | `anim` | אנימציה, או רשימה `[[שם, זמן], ...]` |
 | `expr` | הבעת פנים, או רשימה `[[הבעה, זמן], ...]` |
 | `hold` | מחזיקה ביד: `pillow`, `coinbag` |
 | `y`, `tilt`, `scale` | גובה, הטיה לאחור (מעלות), גודל |
+| `look` | שינוי מראה רק בשוט הזה, למשל `{"costume": "banana"}` (תחפושת בננה) או צבע חולצה אחר |
 
-**אנימציות:** `idle` `talk` `walk` `run` `dance` (חוט דנטלי) `dance2` (ידיים למעלה) `dance3` (אגרופים) `danceSlow` `sit` `sitDance` `eatDance` `struggle` `wave` `point` `shrug` `surprised` `facepalm` `think` `celebrate` `freeze` `swing` `hold` `holdUp` `lookDown` `sad`
+**אנימציות:** `sitPlay` (משחק במחשב) `laugh` `pointLaugh` `sleepSit` `bedSit` `idle` `talk` `walk` `run` `dance` (חוט דנטלי) `dance2` (ידיים למעלה) `dance3` (אגרופים) `danceSlow` `sit` `sitDance` `eatDance` `struggle` `wave` `point` `shrug` `surprised` `facepalm` `think` `celebrate` `freeze` `swing` `hold` `holdUp` `lookDown` `sad`
 
-**הבעות:** `neutral` `smile` `happy` `laugh` `smug` `determined` `angry` `worried` `scared` `sad` `shock` `surprised` `dizzy` `blush`
+**הבעות:** `sleep` `neutral` `smile` `happy` `laugh` `smug` `determined` `angry` `worried` `scared` `sad` `shock` `surprised` `dizzy` `blush`
 
 ### מצלמה (`camera`)
 ```json
@@ -117,8 +120,9 @@ npm run preview     # ואז לפתוח את הקישור שמודפס
 | `kitchen` | `"setOpts": {"meal": "breakfast" / "dinner" / "none"}` |
 | `classroom` | `"setOpts": {"board": "טקסט על הלוח"}` |
 | `dentist` | |
+| `bedroom` | `"time": "night"` לחושך עם אור ירח; `"setOpts": {"windowX": -3.4, "posterX": 4.2}` |
 
-**אביזרים (`props`):** `kiosk` (עם `price`), `coinpile`, `sign` (עם `text`), `bench`, `tree`, `table`, `chair`, `box`.
+**אביזרים (`props`):** `kiosk` (עם `price`), `coinpile`, `sign` (עם `text`), `bench`, `tree`, `table`, `chair`, `stool` (בלי משענת), `door`, `bed`, `box`, ו-`computer` שהמסך שלו משתנה בזמן: `"screen": [["game", 0], ["win", "L1.end"], ["lose", 3], ["off", 5]]`.
 דוגמה: `{ "type": "sign", "at": [2, -2], "text": "אסור לרקוד", "w": 2, "h": 1 }`
 
 ### אפקטים (`fx`)
@@ -132,11 +136,18 @@ npm run preview     # ואז לפתוח את הקישור שמודפס
 | `splash` | התזה (מרק…) | `{"type":"splash","on":"harel","at":0.7,"sfx":"splash"}` |
 | `shake` | רעידת מצלמה | `{"type":"shake","at":2,"dur":0.4,"amp":0.12}` |
 | `flash` | הבזק לבן | `{"type":"flash","at":2}` |
+| `freeze` | **הקפאת זמן:** כולם קופאים ונצבעים בכחול־אפור, ורק מי שב-`except` נשאר בצבע וזז. כולל צליל והבזק | `{"type":"freeze","from":"L1.end","to":"end","except":["harel"]}` |
+| `timer` | שעון ספירה לאחור (בשניות) | `{"type":"timer","from":300,"to":0,"at":0,"dur":2,"until":"end"}` |
 
 ### צלילים (`sfx`) ומוזיקה
-`"sfx": [{"name": "whoosh", "at": 0, "gain": -6}]`. צלילים קיימים: `coin` `pop` `whoosh` `scratch` `impact` `boing` `ding` `cash` `tick` `splash` `stinger` `fail` `rise`.
+`"sfx": [{"name": "whoosh", "at": 0, "gain": -6}]`. צלילים קיימים: `freeze` `unfreeze` `snore` `coin` `pop` `whoosh` `scratch` `impact` `boing` `ding` `cash` `tick` `splash` `stinger` `fail` `rise`.
 מוזיקת הרקע מתנמכת אוטומטית כשמדברים. `"music": false` בשוט משתיק אותה לרגע דרמטי.
 להאזנה לכל הצלילים: `python3 tools/audio.py build/sfx-test`.
+
+### תמונה ממוזערת ויוטיוב
+- `"thumbnail": {"at": 1.2, "shot": {...}}` בתסריט מגדיר שוט מיוחד לתמונה. מייצרים אותו עם `python3 tools/build.py episodes/<פרק> --thumbnail`, והתוצאה נשמרת ב-`out/<id>-thumbnail.jpg`.
+- `"youtube": {...}` מגדיר כותרת, תיאור, תגיות, פרטיות ו"מיועד לילדים".
+- העלאה: `python3 tools/youtube_upload.py episodes/<פרק>`. הפקודה מעלה את הסרטון ואת התמונה. הוסיפו `--check` כדי רק לבדוק לאיזה ערוץ מחוברים. דורש טוקן OAuth זמני עם ההרשאות `youtube.upload` ו-`youtube.readonly` (מ-OAuth Playground של גוגל), ששמור כסוד של הסביבה. אסור לשים טוקן בקוד.
 
 ### כרטיס סיום
 `{ "card": { "title": "בעיר שלי", "sub": "...", "text": "..." }, "dur": 2.8 }`
