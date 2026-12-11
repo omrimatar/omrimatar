@@ -213,7 +213,9 @@ def mix(duration, voices, sfx_events, music_spans, out_wav, music_gain_db=-17):
     fx = np.zeros(n)
 
     def add(buf, sig, t, g):
-        i = int(max(0, t) * SR)
+        if t < 0:  # התחלה לפני אפס – חותכים את תחילת הקול
+            sig, t = sig[int(-t * SR):], 0
+        i = int(t * SR)
         j = min(n, i + len(sig))
         if i < n:
             buf[i:j] += sig[: j - i] * g

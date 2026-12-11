@@ -99,10 +99,58 @@ def group_captions(aligned, max_words=3, max_chars=15):
     return groups
 
 
+# ---------- הגייה ----------
+_WORD = re.compile(r"[א-תְ-ׇA-Za-z0-9׳]+")
+
+
+def load_lexicon(ep):
+    lex = {}
+    p = os.path.join(ROOT, "pronunciation.json")
+    if os.path.exists(p):
+        with open(p, encoding="utf-8") as f:
+            lex = {k: v for k, v in json.load(f).items() if not k.startswith("_")}
+    lex.update(ep.get("pronounce", {}))
+    return lex
+
+
+def apply_lexicon(text, lex, ellipsis_pause=False):
+    """מחליף מילים לפי מילון ההגייה; '…' הופך לפסיק (הפסקה קצרה) כדי שהדיבור יזרום."""
+    out = _WORD.sub(lambda m: lex.get(m.group(0), m.group(0)), text)
+    if not ellipsis_pause:
+        out = re.sub(r"\s*(…|\.\.\.)\s*", ", ", out)
+        out = re.sub(r",\s*([,.!?])", r"\1", out)
+    return out.strip(" ,")
+
+
+def voice_for(ln, ep, cast):
+    who = ln.get("who", ep.get("narrator"))
+    v = dict(cast.get(who, {}).get("voice", {"name": "he-IL-AvriNeural"}))
+    v.update({k: ln[k] for k in ("rate", "pitch") if k in ln})
+    return who, v
+
+
+def synth_line(ln, ep, cast, lex, cache_dir):
+    """מקריא שורה. מחזיר (קובץ, משך, מילים, הטקסט שהוקרא בפועל)."""
+    _, v = voice_for(ln, ep, cast)
+    spoken = apply_lexicon(ln.get("say", ln["text"]), lex, ep.get("ellipsisPause", False))
+    path, dur, words = tts.synth(spoken, v["name"], cache_dir, v.get("rate", "+0%"), v.get("pitch", "+0Hz"))
+    return path, dur, words, spoken
+
+
+def load_episode(ep_dir):
+    with open(os.path.join(ep_dir, "episode.json"), encoding="utf-8") as f:
+        ep = json.load(f)
+    with open(os.path.join(ROOT, "cast.json"), encoding="utf-8") as f:
+        cast = json.load(f)
+    cast.update(ep.get("cast", {}))  # דמויות מיוחדות לפרק
+    return ep, cast, load_lexicon(ep)
+
+
 # ---------- בניית טיימליין ----------
-def build_timeline(ep_dir, ep, cast, cache_dir):
-    d = {"lead": 0.15, "gap": 0.18, "tail": 0.35, "min": 1.2}
+def build_timeline(ep_dir, ep, cast, cache_dir, lex=None):
+    d = {"lead": 0.1, "gap": 0.1, "tail": 0.25, "min": 1.0}
     d.update(ep.get("defaults", {}))
+    lex = lex if lex is not None else load_lexicon(ep)
     narrator = ep.get("narrator")
     rng = random.Random(ep.get("seed", 11))
     t_global = 0.0
@@ -113,22 +161,24 @@ def build_timeline(ep_dir, ep, cast, cache_dir):
         lines = []
         cursor = shot.get("lead", d["lead"])
         for li, ln in enumerate(shot.get("lines", [])):
-            who = ln.get("who", narrator)
-            c = cast.get(who, {})
-            v = dict(c.get("voice", {"name": "he-IL-AvriNeural"}))
-            v.update({k: ln[k] for k in ("rate", "pitch") if k in ln})
+            who, _ = voice_for(ln, ep, cast)
+            offset = 0.0
             if "audio" in ln:  # הקלטה אמיתית במקום קול ממוחשב
                 path = os.path.join(ep_dir, ln["audio"])
                 dur = tts.audio_duration(path)
                 words = []
             else:
-                path, dur, words = tts.synth(ln.get("say", ln["text"]), v["name"], cache_dir,
-                                             v.get("rate", "+0%"), v.get("pitch", "+0Hz"))
+                path, dur, words, _ = synth_line(ln, ep, cast, lex, cache_dir)
+                if words:  # חיתוך השקט שהקול מוסיף לפני ואחרי הדיבור
+                    offset = max(0.0, words[0]["s"] - 0.03)
+                    end = words[-1]["s"] + words[-1]["d"] + 0.12
+                    dur = min(dur, end) - offset
+                    words = [dict(w, s=w["s"] - offset) for w in words]
             if "at" in ln:
                 cursor = float(ln["at"])
             elif li > 0:
                 cursor += ln.get("gap", d["gap"])
-            lines.append({"who": who, "text": ln["text"], "t": cursor, "dur": dur, "words": words,
+            lines.append({"who": who, "text": ln["text"], "t": cursor, "dur": dur, "words": words, "offset": offset,
                           "vo": ln.get("vo", who == narrator), "path": path, "gain": ln.get("gain", 0)})
             cursor += dur
         dur = shot.get("dur")
@@ -149,7 +199,7 @@ def build_timeline(ep_dir, ep, cast, cache_dir):
                 e = ln["t"] + (groups[gi + 1][0]["s"] if gi + 1 < len(groups) else ln["dur"] + 0.2)
                 captions.append({"text": " ".join(x["w"] for x in g), "s": s, "e": min(e, shot["_dur"]),
                                  "style": "vo" if ln["vo"] else "say", "who": cast.get(ln["who"], {}).get("name", "")})
-            voices.append((ln["path"], t_global + ln["t"], ln["gain"]))
+            voices.append((ln["path"], t_global + ln["t"] - ln["offset"], ln["gain"]))
 
         # 3) שחקנים
         actors = []
@@ -268,17 +318,13 @@ def main():
     args = ap.parse_args()
 
     ep_dir = os.path.abspath(args.episode)
-    with open(os.path.join(ep_dir, "episode.json"), encoding="utf-8") as f:
-        ep = json.load(f)
-    with open(os.path.join(ROOT, "cast.json"), encoding="utf-8") as f:
-        cast = json.load(f)
-    cast.update(ep.get("cast", {}))  # דמויות מיוחדות לפרק
+    ep, cast, lex = load_episode(ep_dir)
 
     bdir = os.path.join(ROOT, "build", ep["id"])
     os.makedirs(bdir, exist_ok=True)
     print(f"▶ {ep['title']}")
     print("  1/4 הקראה ותזמון…")
-    tl, voices, sfx, spans = build_timeline(ep_dir, ep, cast, os.path.join(ROOT, "build", "cache", "tts"))
+    tl, voices, sfx, spans = build_timeline(ep_dir, ep, cast, os.path.join(ROOT, "build", "cache", "tts"), lex)
     with open(os.path.join(bdir, "timeline.json"), "w", encoding="utf-8") as f:
         json.dump(tl, f, ensure_ascii=False, indent=1)
     print(f"      {len(tl['shots'])} שוטים, {tl['duration']:.1f} שניות")
