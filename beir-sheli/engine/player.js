@@ -56,6 +56,7 @@ function buildShot(shot) {
       const p = a.hold === 'pillow' ? pillow() : propMesh({ type: a.hold });
       if (a.hold === 'pillow') { p.position.set(0.25, -0.2, 0.1); }
       if (a.hold === 'coinbag') { p.position.set(0, -0.3, 0); }
+      if (a.hold === 'bottle') { p.position.set(0, -0.15, 0.15); p.rotation.x = -1.2; }
       if (a.hold === 'yarnball') { p.position.set(0, -0.15, 0.12); }
       if (a.hold === 'remote') { p.position.set(0, -0.12, 0.12); p.rotation.x = Math.PI / 2; }
       tip.add(p);
@@ -166,6 +167,7 @@ function updateActors(s, t) {
       a.obj.rotation.y = y1;
     } else a.obj.rotation.y = yawFor(s, a, sp.face, x, z);
     a.obj.rotation.x = rad(sp.tilt || 0);
+    if (sp.grow && sp.grow.length) { a.base = a.base || a.obj.scale.x; a.obj.scale.setScalar(a.base * interpKeys(sp.grow, tt, 1, false)); }
     applyPose(a.obj, poseAt(sp.anim, tt, sp.phase));
     let expr = 'neutral';
     for (const [e, st] of sp.expr) if (tt >= st) expr = e;

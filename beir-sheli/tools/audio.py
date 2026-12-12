@@ -209,6 +209,21 @@ def sfx_rumble():
     return x * np.sin(np.pi * t / d) ** 0.7 * 0.6
 
 
+def sfx_click():
+    """לחיצה על כפתור."""
+    x = _sine_sweep(1800, 900, 0.03) * _env(int(SR * 0.03), r=0.03, curve=6)
+    return x * 0.5
+
+
+def sfx_rewind():
+    """השעון רץ אחורה."""
+    d = 1.4
+    t = _t(d)
+    f = 1400 * np.exp(-1.6 * t) + 200
+    x = np.sin(2 * np.pi * np.cumsum(f) / SR) * (0.5 + 0.5 * np.sign(np.sin(2 * np.pi * 22 * t)))
+    return _filt(x, "bandpass", [200, 4000]) * np.minimum(1, (d - t) / 0.3) * 0.4
+
+
 def sfx_rise():
     d = 0.8
     x = _filt(_noise(d), "bandpass", [800, 5000]) * np.linspace(0, 1, int(SR * d)) ** 2

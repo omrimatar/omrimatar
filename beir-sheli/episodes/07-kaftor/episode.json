@@ -1,0 +1,1612 @@
+{
+  "id": "07-kaftor",
+  "title": "בעיר שלי, כל אחד נולד עם כפתור",
+  "narrator": "harel",
+  "fps": 30,
+  "music": true,
+  "cast": {
+    "babyX": {
+      "name": "תינוק",
+      "kind": "kid",
+      "height": 0.5,
+      "headScale": 1.35,
+      "skin": "#f3d0b0",
+      "hair": "none",
+      "hairColor": "#6b4a2a",
+      "shirt": "#ffe58a",
+      "pants": "#ffffff",
+      "shoes": "#ffffff",
+      "pacifier": true,
+      "bigEyes": true
+    },
+    "harelBaby": {
+      "name": "הראל התינוק",
+      "kind": "kid",
+      "height": 0.55,
+      "headScale": 1.35,
+      "skin": "#f3d3b9",
+      "hair": "short",
+      "hairColor": "#3a2416",
+      "shirt": "#bfe3ff",
+      "pants": "#ffffff",
+      "shoes": "#ffffff",
+      "pacifier": true,
+      "freckles": true,
+      "bigEyes": true,
+      "voice": {
+        "name": "he-IL-AvriNeural",
+        "pitch": "+48Hz",
+        "rate": "+0%"
+      }
+    }
+  },
+  "looks": {
+    "harel": {
+      "wristButton": "#3ee07a"
+    },
+    "itay": {
+      "wristButton": "#3ee07a"
+    },
+    "grandpa": {
+      "wristButton": "#3ee07a"
+    },
+    "harelBaby": {
+      "wristButton": "#3ee07a"
+    },
+    "babyX": {
+      "wristButton": "#3ee07a"
+    },
+    "extra1": {
+      "wristButton": "#3ee07a"
+    },
+    "extra2": {
+      "wristButton": "#3ee07a"
+    }
+  },
+  "youtube": {
+    "title": "בעיר שלי, כל אחד נולד עם כפתור 🔘 #shorts",
+    "description": "בעיר שלי, כל אחד נולד עם כפתור על היד. כל לחיצה – עוד יום לחיות. 🔘\nאבל מי שמגיע לאלף לחיצות – השעון שלו מתאפס! 😱\nהראל לחץ… ולחץ… ולחץ…\n\nמה הייתם עושים עם כפתור כזה? 👇\n\n#בעירשלי #shorts #כפתור #אחים #אנימציה #ילדים",
+    "tags": [
+      "בעיר שלי",
+      "כפתור",
+      "אחים",
+      "אנימציה",
+      "סרטון לילדים",
+      "shorts",
+      "הראל",
+      "איתי"
+    ],
+    "categoryId": "1",
+    "privacyStatus": "public",
+    "madeForKids": true,
+    "language": "he"
+  },
+  "shots": [
+    {
+      "name": "פתיחה – תינוק עם כפתור",
+      "set": "bedroom",
+      "time": "day",
+      "lines": [
+        {
+          "text": "בעיר שלי, כל אחד נולד עם כפתור על היד. כל לחיצה – עוד יום לחיות."
+        }
+      ],
+      "lead": 0.3,
+      "tail": 0.5,
+      "props": [
+        {
+          "type": "crib",
+          "at": [
+            0,
+            -3.0
+          ]
+        }
+      ],
+      "actors": [
+        {
+          "id": "babyX",
+          "at": [
+            0,
+            -3.0
+          ],
+          "y": 0.6,
+          "anim": [
+            [
+              "sit",
+              0
+            ],
+            [
+              "press",
+              "W0.7"
+            ],
+            [
+              "sit",
+              "W0.7+0.9"
+            ]
+          ],
+          "expr": [
+            [
+              "neutral",
+              0
+            ],
+            [
+              "happy",
+              "W0.7+0.6"
+            ]
+          ]
+        }
+      ],
+      "camera": {
+        "keys": [
+          {
+            "t": 0,
+            "pos": [
+              0,
+              2.4,
+              0.8
+            ],
+            "look": [
+              0,
+              1.0,
+              -3.0
+            ],
+            "fov": 48
+          },
+          {
+            "t": "end",
+            "pos": [
+              0,
+              2.1,
+              -0.6
+            ],
+            "look": [
+              0,
+              1.05,
+              -3.0
+            ],
+            "fov": 46
+          }
+        ]
+      },
+      "fx": [
+        {
+          "type": "counter",
+          "label": "לחיצות",
+          "from": 0,
+          "to": 1,
+          "at": "W0.7+0.4",
+          "dur": 0.1
+        }
+      ],
+      "sfx": [
+        {
+          "name": "click",
+          "at": "W0.7+0.4",
+          "gain": -2
+        },
+        {
+          "name": "ding",
+          "at": "W0.7+0.45",
+          "gain": -8
+        }
+      ]
+    },
+    {
+      "name": "החוק – אלף לחיצות",
+      "set": "street",
+      "time": "day",
+      "lines": [
+        {
+          "text": "אבל יש חוק אחד: מי שמגיע לאלף לחיצות – השעון שלו מתאפס."
+        }
+      ],
+      "lead": 0.2,
+      "tail": 0.6,
+      "props": [
+        {
+          "type": "sign",
+          "at": [
+            0,
+            -2.0
+          ],
+          "y": 2.2,
+          "w": 2.6,
+          "h": 1.5,
+          "text": "זהירות!\n1000 לחיצות = איפוס",
+          "style": {
+            "bg": "#ffd23f",
+            "fg": "#b00020",
+            "size": 130,
+            "border": "#b00020"
+          }
+        }
+      ],
+      "actors": [
+        {
+          "id": "e1",
+          "cast": "extra1",
+          "at": [
+            -3.2,
+            -3.4
+          ],
+          "move": [
+            [
+              3.2,
+              -3.2,
+              "end"
+            ]
+          ],
+          "face": 90,
+          "anim": "walk",
+          "expr": "smile"
+        },
+        {
+          "id": "e2",
+          "cast": "extra2",
+          "at": [
+            1.9,
+            -0.6
+          ],
+          "face": -30,
+          "anim": "press",
+          "expr": "neutral"
+        }
+      ],
+      "camera": {
+        "keys": [
+          {
+            "t": 0,
+            "pos": [
+              0,
+              2.2,
+              6.2
+            ],
+            "look": [
+              0,
+              2.0,
+              -2
+            ],
+            "fov": 52
+          },
+          {
+            "t": "end",
+            "pos": [
+              0,
+              2.2,
+              4.9
+            ],
+            "look": [
+              0,
+              2.15,
+              -2
+            ],
+            "fov": 50
+          }
+        ]
+      },
+      "sfx": [
+        {
+          "name": "heartbeat",
+          "at": "W0.8",
+          "gain": -4
+        }
+      ]
+    },
+    {
+      "name": "רוב האנשים – סבא בבוקר",
+      "set": "kitchen",
+      "setOpts": {
+        "meal": "breakfast"
+      },
+      "lines": [
+        {
+          "text": "רוב האנשים לוחצים פעם אחת ביום. בבוקר, עם הקפה."
+        }
+      ],
+      "lead": 0.2,
+      "tail": 0.5,
+      "actors": [
+        {
+          "id": "grandpa",
+          "at": [
+            1.6,
+            -0.4
+          ],
+          "face": -20,
+          "anim": [
+            [
+              "idle",
+              0
+            ],
+            [
+              "press",
+              "W0.4"
+            ],
+            [
+              "idle",
+              "W0.4+0.9"
+            ]
+          ],
+          "expr": [
+            [
+              "neutral",
+              0
+            ],
+            [
+              "happy",
+              "W0.4+0.7"
+            ]
+          ]
+        }
+      ],
+      "camera": {
+        "keys": [
+          {
+            "t": 0,
+            "pos": [
+              0.9,
+              2.2,
+              3.6
+            ],
+            "look": [
+              1.3,
+              1.6,
+              -0.6
+            ],
+            "fov": 48
+          },
+          {
+            "t": "end",
+            "pos": [
+              1.1,
+              2.2,
+              3.0
+            ],
+            "look": [
+              1.5,
+              1.7,
+              -0.5
+            ],
+            "fov": 46
+          }
+        ]
+      },
+      "fx": [
+        {
+          "type": "counter",
+          "label": "לחיצות",
+          "from": 812,
+          "to": 813,
+          "at": "W0.4+0.5",
+          "dur": 0.1
+        }
+      ],
+      "sfx": [
+        {
+          "name": "click",
+          "at": "W0.4+0.5",
+          "gain": -2
+        }
+      ]
+    },
+    {
+      "name": "אבל אני הראל",
+      "set": "street",
+      "time": "sunset",
+      "music": false,
+      "lines": [
+        {
+          "text": "אבל אני הראל. ואני… לוחץ הרבה."
+        }
+      ],
+      "lead": 0.35,
+      "tail": 0.35,
+      "actors": [
+        {
+          "id": "harel",
+          "at": [
+            0,
+            0
+          ],
+          "anim": "idle",
+          "expr": [
+            [
+              "smug",
+              0
+            ],
+            [
+              "determined",
+              "W0.3"
+            ]
+          ]
+        }
+      ],
+      "camera": {
+        "keys": [
+          {
+            "t": 0,
+            "pos": [
+              0,
+              1.95,
+              3.6
+            ],
+            "look": "harel",
+            "fov": 48
+          },
+          {
+            "t": "W0.3",
+            "pos": [
+              0,
+              1.95,
+              2.9
+            ],
+            "look": "harel",
+            "fov": 48
+          },
+          {
+            "t": "W0.3+0.15",
+            "pos": [
+              0,
+              2.0,
+              1.9
+            ],
+            "look": "harel",
+            "fov": 46
+          },
+          {
+            "t": "end",
+            "pos": [
+              0,
+              2.0,
+              1.75
+            ],
+            "look": "harel",
+            "fov": 46
+          }
+        ]
+      },
+      "sfx": [
+        {
+          "name": "scratch",
+          "at": 0,
+          "gain": -2
+        },
+        {
+          "name": "stinger",
+          "at": "W0.3",
+          "gain": 0
+        }
+      ],
+      "fx": [
+        {
+          "type": "shake",
+          "at": "W0.3",
+          "dur": 0.35,
+          "amp": 0.05
+        }
+      ]
+    },
+    {
+      "name": "לוחץ בטירוף",
+      "set": "street",
+      "time": "day",
+      "lines": [
+        {
+          "who": "itay",
+          "text": "הראל, תיזהר! אסור להגיע לאלף!",
+          "at": 1.2
+        },
+        {
+          "who": "harel",
+          "vo": false,
+          "text": "רגוע. אני עוצר בתשע מאות תשעים ותשע.",
+          "gap": 0.2
+        }
+      ],
+      "tail": 0.6,
+      "actors": [
+        {
+          "id": "harel",
+          "at": [
+            0.55,
+            0
+          ],
+          "face": [
+            [
+              -10,
+              0
+            ],
+            [
+              -40,
+              "L1"
+            ]
+          ],
+          "anim": [
+            [
+              "pressFast",
+              0
+            ],
+            [
+              "talk",
+              "L1"
+            ],
+            [
+              "idle",
+              "L1.end"
+            ]
+          ],
+          "expr": [
+            [
+              "laugh",
+              0
+            ],
+            [
+              "smug",
+              "L1"
+            ]
+          ]
+        },
+        {
+          "id": "itay",
+          "at": [
+            -3.0,
+            0.4
+          ],
+          "move": [
+            [
+              -0.75,
+              0.2,
+              1.2
+            ]
+          ],
+          "face": [
+            [
+              90,
+              0
+            ],
+            [
+              40,
+              1.2
+            ]
+          ],
+          "anim": [
+            [
+              "run",
+              0
+            ],
+            [
+              "point",
+              1.2
+            ],
+            [
+              "idle",
+              "L0.end"
+            ]
+          ],
+          "expr": [
+            [
+              "worried",
+              0
+            ],
+            [
+              "scared",
+              "L0"
+            ]
+          ]
+        }
+      ],
+      "camera": {
+        "keys": [
+          {
+            "t": 0,
+            "pos": [
+              0.3,
+              1.9,
+              5.2
+            ],
+            "look": [
+              0.1,
+              1.4,
+              0
+            ],
+            "fov": 52
+          },
+          {
+            "t": "end",
+            "pos": [
+              0,
+              1.85,
+              4.2
+            ],
+            "look": [
+              0,
+              1.45,
+              0
+            ],
+            "fov": 50
+          }
+        ]
+      },
+      "fx": [
+        {
+          "type": "counter",
+          "label": "לחיצות",
+          "from": 312,
+          "to": 999,
+          "at": 0,
+          "dur": "L1.end"
+        },
+        {
+          "type": "clicks",
+          "from": 0,
+          "to": "L1.end",
+          "every": 0.07,
+          "gain": -16
+        }
+      ]
+    },
+    {
+      "name": "999 – הכיף של איתי",
+      "set": "street",
+      "time": "day",
+      "lines": [
+        {
+          "who": "itay",
+          "text": "כל הכבוד, אחי!",
+          "at": 0.3
+        },
+        {
+          "who": "itay",
+          "text": "אופס.",
+          "gap": 1.0
+        }
+      ],
+      "tail": 0.7,
+      "actors": [
+        {
+          "id": "harel",
+          "at": [
+            0.5,
+            0
+          ],
+          "face": [
+            [
+              -30,
+              0
+            ]
+          ],
+          "anim": [
+            [
+              "celebrate",
+              0
+            ],
+            [
+              "holdUp",
+              "L0.end"
+            ],
+            [
+              "surprised",
+              "L0.end+0.45"
+            ]
+          ],
+          "expr": [
+            [
+              "happy",
+              0
+            ],
+            [
+              "shock",
+              "L0.end+0.45"
+            ]
+          ]
+        },
+        {
+          "id": "itay",
+          "at": [
+            -0.95,
+            0.3
+          ],
+          "move": [
+            [
+              -0.5,
+              0.15,
+              "L0.end+0.4"
+            ]
+          ],
+          "face": [
+            [
+              40,
+              0
+            ]
+          ],
+          "anim": [
+            [
+              "celebrate",
+              0
+            ],
+            [
+              "highFive",
+              "L0.end"
+            ],
+            [
+              "facepalm",
+              "L1"
+            ]
+          ],
+          "expr": [
+            [
+              "happy",
+              0
+            ],
+            [
+              "shock",
+              "L0.end+0.45"
+            ],
+            [
+              "worried",
+              "L1"
+            ]
+          ]
+        }
+      ],
+      "camera": {
+        "keys": [
+          {
+            "t": 0,
+            "pos": [
+              0,
+              1.8,
+              4.4
+            ],
+            "look": [
+              -0.1,
+              1.4,
+              0
+            ],
+            "fov": 50
+          },
+          {
+            "t": "end",
+            "pos": [
+              0,
+              1.8,
+              3.8
+            ],
+            "look": [
+              -0.05,
+              1.4,
+              0
+            ],
+            "fov": 50
+          }
+        ]
+      },
+      "fx": [
+        {
+          "type": "counter",
+          "label": "לחיצות",
+          "from": 999,
+          "to": 1000,
+          "at": "L0.end+0.45",
+          "dur": 0.1
+        },
+        {
+          "type": "text",
+          "text": "1000!",
+          "at": "L0.end+0.5",
+          "dur": 1.2,
+          "x": 0.5,
+          "y": 0.3,
+          "sfx": "boing",
+          "sfxGain": -4
+        },
+        {
+          "type": "shake",
+          "at": "L0.end+0.45",
+          "dur": 0.3,
+          "amp": 0.06
+        }
+      ],
+      "sfx": [
+        {
+          "name": "click",
+          "at": "L0.end+0.45",
+          "gain": 0
+        }
+      ]
+    },
+    {
+      "name": "השעון מתאפס – תינוק",
+      "set": "street",
+      "time": "day",
+      "lines": [
+        {
+          "text": "השעון התאפס… וחזרתי להיות תינוק.",
+          "at": 2.1
+        }
+      ],
+      "tail": 0.8,
+      "actors": [
+        {
+          "id": "harel",
+          "at": [
+            0.5,
+            0
+          ],
+          "face": -20,
+          "anim": "surprised",
+          "expr": "dizzy",
+          "grow": [
+            [
+              1,
+              0.2
+            ],
+            [
+              0.6,
+              1.4
+            ]
+          ],
+          "show": [
+            0,
+            1.45
+          ]
+        },
+        {
+          "id": "harelBaby",
+          "at": [
+            0.5,
+            0.1
+          ],
+          "y": -0.2,
+          "face": -20,
+          "anim": [
+            [
+              "sit",
+              0
+            ],
+            [
+              "babyCry",
+              2.4
+            ]
+          ],
+          "expr": [
+            [
+              "shock",
+              0
+            ],
+            [
+              "sad",
+              2.4
+            ]
+          ],
+          "show": [
+            1.45,
+            99
+          ]
+        },
+        {
+          "id": "itay",
+          "at": [
+            -0.6,
+            0.2
+          ],
+          "face": 50,
+          "anim": [
+            [
+              "surprised",
+              0
+            ],
+            [
+              "facepalm",
+              3.0
+            ]
+          ],
+          "expr": "shock"
+        }
+      ],
+      "camera": {
+        "keys": [
+          {
+            "t": 0,
+            "pos": [
+              0,
+              1.7,
+              3.4
+            ],
+            "look": [
+              0,
+              1.2,
+              0
+            ],
+            "fov": 50
+          },
+          {
+            "t": "end",
+            "pos": [
+              0,
+              1.4,
+              2.6
+            ],
+            "look": [
+              0.1,
+              0.9,
+              0
+            ],
+            "fov": 48
+          }
+        ]
+      },
+      "fx": [
+        {
+          "type": "counter",
+          "label": "לחיצות",
+          "from": 1000,
+          "to": 0,
+          "at": 0.1,
+          "dur": 1.3
+        },
+        {
+          "type": "flash",
+          "at": 1.4,
+          "dur": 0.4
+        },
+        {
+          "type": "shake",
+          "at": 0.1,
+          "dur": 1.3,
+          "amp": 0.05
+        }
+      ],
+      "sfx": [
+        {
+          "name": "rewind",
+          "at": 0.1,
+          "gain": -2
+        },
+        {
+          "name": "pop",
+          "at": 1.4,
+          "gain": 0
+        }
+      ]
+    },
+    {
+      "name": "עכשיו אני האח הגדול",
+      "set": "livingroom",
+      "time": "day",
+      "lines": [
+        {
+          "who": "itay",
+          "text": "עכשיו אני האח הגדול!"
+        },
+        {
+          "who": "harelBaby",
+          "text": "בּוּ!",
+          "say": "בּוּ!",
+          "gap": 0.3
+        }
+      ],
+      "lead": 0.4,
+      "tail": 0.8,
+      "props": [
+        {
+          "type": "crib",
+          "at": [
+            0.2,
+            -2.8
+          ]
+        }
+      ],
+      "actors": [
+        {
+          "id": "harelBaby",
+          "at": [
+            0.2,
+            -2.8
+          ],
+          "y": 0.45,
+          "face": 20,
+          "anim": [
+            [
+              "sit",
+              0
+            ],
+            [
+              "babyCry",
+              "L1"
+            ]
+          ],
+          "expr": [
+            [
+              "sad",
+              0
+            ],
+            [
+              "angry",
+              "L1"
+            ]
+          ]
+        },
+        {
+          "id": "itay",
+          "at": [
+            1.55,
+            -2.1
+          ],
+          "face": -60,
+          "hold": "bottle",
+          "anim": "feed",
+          "expr": [
+            [
+              "smug",
+              0
+            ],
+            [
+              "laugh",
+              "L1.end"
+            ]
+          ]
+        }
+      ],
+      "camera": {
+        "keys": [
+          {
+            "t": 0,
+            "pos": [
+              0.6,
+              2.2,
+              1.6
+            ],
+            "look": [
+              0.7,
+              1.2,
+              -2.6
+            ],
+            "fov": 50
+          },
+          {
+            "t": "end",
+            "pos": [
+              0.6,
+              2.1,
+              0.9
+            ],
+            "look": [
+              0.7,
+              1.25,
+              -2.6
+            ],
+            "fov": 48
+          }
+        ]
+      },
+      "sfx": [
+        {
+          "name": "boing",
+          "at": "L1",
+          "gain": -6
+        }
+      ]
+    },
+    {
+      "name": "סבא – יש רק דרך אחת",
+      "set": "livingroom",
+      "time": "day",
+      "lines": [
+        {
+          "who": "grandpa",
+          "text": "יש רק דרך אחת. מישהו צריך לתת להראל לחיצות מהכפתור שלו."
+        }
+      ],
+      "lead": 0.3,
+      "tail": 0.7,
+      "props": [
+        {
+          "type": "crib",
+          "at": [
+            0.2,
+            -2.8
+          ]
+        }
+      ],
+      "actors": [
+        {
+          "id": "grandpa",
+          "at": [
+            -1.4,
+            -2.2
+          ],
+          "face": 40,
+          "anim": "talk",
+          "expr": "neutral"
+        },
+        {
+          "id": "itay",
+          "at": [
+            1.4,
+            -1.9
+          ],
+          "face": -50,
+          "anim": [
+            [
+              "idle",
+              0
+            ],
+            [
+              "think",
+              1.5
+            ]
+          ],
+          "expr": [
+            [
+              "worried",
+              0
+            ],
+            [
+              "determined",
+              "L0.end"
+            ]
+          ]
+        },
+        {
+          "id": "harelBaby",
+          "at": [
+            0.2,
+            -2.8
+          ],
+          "y": 0.45,
+          "face": 0,
+          "anim": "sit",
+          "expr": "sad"
+        }
+      ],
+      "camera": {
+        "keys": [
+          {
+            "t": 0,
+            "pos": [
+              0.0,
+              2.2,
+              2.4
+            ],
+            "look": [
+              0,
+              1.4,
+              -2.4
+            ],
+            "fov": 54
+          },
+          {
+            "t": "end",
+            "pos": [
+              0.0,
+              2.1,
+              1.7
+            ],
+            "look": [
+              0,
+              1.45,
+              -2.3
+            ],
+            "fov": 52
+          }
+        ]
+      }
+    },
+    {
+      "name": "איתי נותן מהזמן שלו",
+      "set": "livingroom",
+      "time": "day",
+      "lines": [
+        {
+          "text": "איתי נתן לי מהזמן שלו.",
+          "at": 2.2
+        }
+      ],
+      "tail": 1.4,
+      "actors": [
+        {
+          "id": "harelBaby",
+          "at": [
+            0.45,
+            -2.3
+          ],
+          "face": -60,
+          "anim": "idle",
+          "expr": [
+            [
+              "surprised",
+              0
+            ],
+            [
+              "happy",
+              2.0
+            ]
+          ],
+          "grow": [
+            [
+              1,
+              0.3
+            ],
+            [
+              1.6,
+              3.3
+            ]
+          ],
+          "show": [
+            0,
+            3.35
+          ]
+        },
+        {
+          "id": "harel",
+          "at": [
+            0.45,
+            -2.3
+          ],
+          "face": -60,
+          "anim": [
+            [
+              "surprised",
+              0
+            ],
+            [
+              "celebrate",
+              3.9
+            ]
+          ],
+          "expr": [
+            [
+              "surprised",
+              0
+            ],
+            [
+              "happy",
+              3.8
+            ]
+          ],
+          "grow": [
+            [
+              0.85,
+              3.35
+            ],
+            [
+              1,
+              3.8
+            ]
+          ],
+          "show": [
+            3.35,
+            99
+          ]
+        },
+        {
+          "id": "itay",
+          "at": [
+            -0.6,
+            -2.2
+          ],
+          "face": 60,
+          "anim": [
+            [
+              "pressFast",
+              0
+            ],
+            [
+              "holdHands",
+              3.3
+            ],
+            [
+              "celebrate",
+              3.9
+            ]
+          ],
+          "expr": [
+            [
+              "determined",
+              0
+            ],
+            [
+              "happy",
+              3.5
+            ]
+          ]
+        }
+      ],
+      "camera": {
+        "keys": [
+          {
+            "t": 0,
+            "pos": [
+              0,
+              1.7,
+              1.2
+            ],
+            "look": [
+              0,
+              1.0,
+              -2.3
+            ],
+            "fov": 50
+          },
+          {
+            "t": "end",
+            "pos": [
+              0,
+              1.9,
+              0.9
+            ],
+            "look": [
+              0,
+              1.4,
+              -2.3
+            ],
+            "fov": 50
+          }
+        ]
+      },
+      "fx": [
+        {
+          "type": "counter",
+          "label": "איתי",
+          "from": 640,
+          "to": 320,
+          "at": 0.3,
+          "dur": 3.0,
+          "top": 70
+        },
+        {
+          "type": "counter",
+          "label": "הראל",
+          "from": 0,
+          "to": 320,
+          "at": 0.3,
+          "dur": 3.0,
+          "top": 165
+        },
+        {
+          "type": "clicks",
+          "from": 0.3,
+          "to": 3.3,
+          "every": 0.08,
+          "gain": -14
+        },
+        {
+          "type": "flash",
+          "at": 3.3,
+          "dur": 0.4
+        }
+      ],
+      "sfx": [
+        {
+          "name": "rise",
+          "at": 0.6,
+          "gain": -4
+        },
+        {
+          "name": "pop",
+          "at": 3.3,
+          "gain": -2
+        }
+      ]
+    },
+    {
+      "name": "תודה, אחי",
+      "set": "livingroom",
+      "time": "day",
+      "lines": [
+        {
+          "who": "harel",
+          "vo": false,
+          "text": "תודה, אחי."
+        },
+        {
+          "who": "itay",
+          "text": "רק אל תגיע שוב לאלף!",
+          "gap": 0.25
+        },
+        {
+          "text": "בעיר שלי, הזמן הכי טוב הוא לא הזמן שאוספים. זה הזמן שנותנים.",
+          "gap": 0.5
+        }
+      ],
+      "lead": 0.3,
+      "tail": 1.0,
+      "actors": [
+        {
+          "id": "harel",
+          "at": [
+            0.42,
+            -2.3
+          ],
+          "face": -55,
+          "anim": [
+            [
+              "idle",
+              0
+            ],
+            [
+              "hug",
+              "L1.end+0.2"
+            ]
+          ],
+          "expr": "happy"
+        },
+        {
+          "id": "itay",
+          "at": [
+            -0.42,
+            -2.3
+          ],
+          "face": 55,
+          "anim": [
+            [
+              "idle",
+              0
+            ],
+            [
+              "point",
+              "L1"
+            ],
+            [
+              "hug",
+              "L1.end+0.25"
+            ]
+          ],
+          "expr": [
+            [
+              "smile",
+              0
+            ],
+            [
+              "smug",
+              "L1"
+            ],
+            [
+              "happy",
+              "L1.end"
+            ]
+          ]
+        }
+      ],
+      "camera": {
+        "keys": [
+          {
+            "t": 0,
+            "pos": [
+              0,
+              1.75,
+              0.8
+            ],
+            "look": [
+              0,
+              1.4,
+              -2.3
+            ],
+            "fov": 50
+          },
+          {
+            "t": "end",
+            "pos": [
+              0,
+              1.75,
+              0.0
+            ],
+            "look": [
+              0,
+              1.45,
+              -2.3
+            ],
+            "fov": 48
+          }
+        ]
+      },
+      "sfx": [
+        {
+          "name": "ding",
+          "at": "L2.end",
+          "gain": -8
+        }
+      ]
+    },
+    {
+      "name": "כרטיס סיום",
+      "card": {
+        "title": "בעיר שלי",
+        "sub": "מה הייתם עושים עם כפתור כזה?",
+        "text": "כתבו לנו בתגובות!"
+      },
+      "dur": 2.8,
+      "sfx": [
+        {
+          "name": "pop",
+          "at": 0.05,
+          "gain": -2
+        }
+      ]
+    }
+  ],
+  "thumbnail": {
+    "at": 1.2,
+    "shot": {
+      "name": "תמונה ממוזערת",
+      "set": "street",
+      "time": "day",
+      "dur": 2.0,
+      "actors": [
+        {
+          "id": "harel",
+          "at": [
+            0.45,
+            0.3
+          ],
+          "face": -15,
+          "anim": "pressFast",
+          "expr": "laugh",
+          "phase": 0.5
+        },
+        {
+          "id": "itay",
+          "at": [
+            -0.75,
+            0.0
+          ],
+          "face": 30,
+          "anim": "surprised",
+          "expr": "shock",
+          "phase": 0.5
+        }
+      ],
+      "camera": {
+        "keys": [
+          {
+            "t": 0,
+            "pos": [
+              0,
+              1.6,
+              3.6
+            ],
+            "look": [
+              0,
+              1.75,
+              0
+            ],
+            "fov": 52
+          }
+        ]
+      },
+      "fx": [
+        {
+          "type": "counter",
+          "label": "לחיצות",
+          "from": 999,
+          "to": 999,
+          "at": 0,
+          "dur": 0.1
+        },
+        {
+          "type": "text",
+          "style": "label",
+          "text": "בעיר שלי יש חוק:",
+          "at": 0,
+          "dur": 9,
+          "x": 0.5,
+          "y": 0.185,
+          "rot": -3,
+          "size": 42
+        },
+        {
+          "type": "text",
+          "style": "comic",
+          "text": "1000 לחיצות = איפוס!",
+          "at": 0,
+          "dur": 9,
+          "x": 0.5,
+          "y": 0.255,
+          "rot": -4,
+          "size": 44
+        }
+      ]
+    }
+  }
+}

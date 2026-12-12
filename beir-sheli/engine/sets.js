@@ -27,7 +27,14 @@ export function textTexture(text, { w = 1024, h = 256, bg = '#fff', fg = '#111',
     g.font = `${weight} ${size}px Rubik, sans-serif`;
     const lines = String(text).split('\n');
     const lh = size * 1.1;
-    lines.forEach((ln, i) => (g.direction = /[\u0590-\u05FF]/.test(ln) ? 'rtl' : 'ltr', g.fillText(ln, w / 2, h / 2 + (i - (lines.length - 1) / 2) * lh + (sub ? -size * 0.25 : 0))));
+    lines.forEach((ln, i) => {
+      g.direction = /[\u0590-\u05FF]/.test(ln) ? 'rtl' : 'ltr';
+      // התאמה אוטומטית: אם השורה רחבה מהשלט – מקטינים את הגופן
+      g.font = `${weight} ${size}px Rubik, sans-serif`;
+      const wd = g.measureText(ln).width;
+      if (wd > w * 0.9) g.font = `${weight} ${Math.floor(size * (w * 0.9) / wd)}px Rubik, sans-serif`;
+      g.fillText(ln, w / 2, h / 2 + (i - (lines.length - 1) / 2) * lh + (sub ? -size * 0.25 : 0));
+    });
     if (sub) { g.font = `700 ${size * 0.42}px Rubik, sans-serif`; g.fillText(sub, w / 2, h - size * 0.45); }
   });
 }
@@ -659,6 +666,15 @@ export function coinPile(n = 40, seed = 1) {
 export function propMesh(p) {
   switch (p.type) {
     case 'kiosk': return kioskBooth(0, 0, p.price);
+    case 'crib': { const g = new THREE.Group(); g.add(box(1.6, 0.12, 1.0, '#f2e6d0', 0, 0.55, 0)); g.add(box(1.5, 0.15, 0.9, '#bfe3ff', 0, 0.66, 0, 0.05));
+      for (let i = 0; i <= 8; i++) for (const z of [-0.5, 0.5]) g.add(box(0.05, 0.6, 0.05, '#f2e6d0', -0.8 + i * 0.2, 0.9, z));
+      for (const z of [-0.5, 0.5]) g.add(box(1.65, 0.07, 0.07, '#f2e6d0', 0, 1.2, z));
+      for (const x of [-0.8, 0.8]) { g.add(box(0.08, 1.25, 1.05, '#e8d8b8', x, 0.62, 0)); }
+      for (const [x, z] of [[-0.75, -0.45], [0.75, -0.45], [-0.75, 0.45], [0.75, 0.45]]) g.add(box(0.07, 0.55, 0.07, '#e8d8b8', x, 0.27, z));
+      return g; }
+    case 'bottle': { const g = new THREE.Group(); const b = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.07, 0.3, 12), new THREE.MeshStandardMaterial({ color: '#ffffff', transparent: true, opacity: 0.85 })); g.add(b);
+      const milk = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.2, 12), mat('#fffaf0')); milk.position.y = -0.04; g.add(milk);
+      const nip = new THREE.Mesh(new THREE.ConeGeometry(0.05, 0.1, 10), mat('#f5c38a')); nip.position.y = 0.2; g.add(nip); return g; }
     case 'coinpile': return coinPile(p.n || 60, p.seed || 3);
     case 'sign': { const s = sign(p.text, p.w || 2, p.h || 1, p.style || {}); s.position.y = p.y ?? 1.5; return s; }
     case 'tree': return tree(0, 0, p.scale || 1);

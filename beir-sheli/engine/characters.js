@@ -218,6 +218,17 @@ export function makeCharacter(look) {
     for (const sx of [-0.22, 0.22]) for (const [y, h] of [[0.35, 0.9], [2.2, 0.6]]) { const l = box(0.03, h, 0.03, mat('#e0b020'), 0); l.position.set(sx, y, R - 0.01); torso.add(l); }
     head.position.z = 0.2;
   }
+  if (look.wristButton) { // כפתור זוהר על פרק היד השמאלי
+    const band = new THREE.Mesh(new THREE.TorusGeometry(armW / 2 + 0.02, 0.04, 6, 20), mat('#2b2d36'));
+    band.rotation.x = Math.PI / 2; band.position.y = -(torsoH - 0.12) + 0.34; arms[0].add(band);
+    const btn = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, 0.07, 18), new THREE.MeshStandardMaterial({ color: look.wristButton, emissive: look.wristButton, emissiveIntensity: 0.9 }));
+    btn.rotation.x = Math.PI / 2; btn.position.set(0, -(torsoH - 0.12) + 0.34, armW / 2 + 0.05); arms[0].add(btn);
+  }
+  if (look.pacifier) { // מוצץ
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(0.07 * hs, 0.018 * hs, 6, 16), mat('#ff8fc8'));
+    ring.position.set(0, -0.15 * hs, 0.33 * hs + 0.05); head.add(ring);
+    const disk = new THREE.Mesh(new THREE.CylinderGeometry(0.1 * hs, 0.1 * hs, 0.03, 16), mat('#7fd3ff')); disk.rotation.x = Math.PI / 2; disk.position.set(0, -0.15 * hs, 0.33 * hs + 0.02); head.add(disk);
+  }
   if (look.bracelet) { // צמיד חוט על יד שמאל
     const br = new THREE.Mesh(new THREE.TorusGeometry(armW / 2 + 0.02, 0.035, 6, 20), mat(look.bracelet));
     br.rotation.x = Math.PI / 2; br.position.y = -(torsoH - 0.12) + 0.36; arms[0].add(br);
@@ -321,6 +332,12 @@ export const ANIMS = {
   sitCoverEyes(t, g) { const p = ANIMS.coverEyes(t, g); p.legL = [-1.5, 0, 0]; p.legR = [-1.5, 0, 0]; p.y = -0.3; return p; },
   sitWatch(t, g) { const p = ANIMS.sit(t, g); p.armL = [-0.6, 0, -0.1]; p.armR = [-0.6, 0, 0.1]; p.head[0] = -0.05; return p; },
   lookAround(t, g) { const p = ANIMS.idle(t, g); p.head[1] = 0.6 * sin(g * 1.6); return p; },
+  press(t, g) { const p = ANIMS.idle(t, g); const tap = Math.max(0, sin(g * 9)); p.armL = [-1.3, 0, 0.45]; p.armR = [-1.15 - 0.15 * tap, 0, -0.75]; p.head[0] = 0.25; return p; },
+  pressFast(t, g) { const p = ANIMS.idle(t, g); const tap = Math.max(0, sin(g * 30)); p.armL = [-1.3, 0, 0.45]; p.armR = [-1.15 - 0.18 * tap, 0, -0.75]; p.head[0] = 0.25; p.y = 0.015 * tap; p.torso[2] = 0.03 * tap; return p; },
+  highFive(t, g) { const p = ANIMS.idle(t, g); const k = Math.min(1, t * 4); p.armR = [-2.4 * k + (t > 0.35 ? 1.1 * Math.min(1, (t - 0.35) * 6) : 0), 0, 0.2]; p.y = 0.15 * Math.max(0, sin(Math.min(t, 0.5) * 6.28)); return p; },
+  feed(t, g) { const p = ANIMS.idle(t, g); p.armR = [-1.25, 0, -0.25 + 0.05 * sin(g * 3)]; p.armL = [-0.9, 0, -0.1]; p.torso[0] = 0.15; return p; },
+  babyCry(t, g) { const p = ANIMS.sit(t, g); const b = sin(g * 14); p.armL = [-0.3, 0, -1.0 - 0.3 * b]; p.armR = [-0.3, 0, 1.0 + 0.3 * b]; p.head[0] = -0.2; return p; },
+  holdHands(t, g) { const p = ANIMS.idle(t, g); p.armR = [-0.9, 0, -0.35]; p.armL = [-1.2, 0, 0.4]; return p; },
   lie(t, g) { const p = ANIMS.idle(t, g); return p; },
 };
 

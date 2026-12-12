@@ -233,6 +233,7 @@ def build_timeline(ep_dir, ep, cast, cache_dir, lex=None):
                 "move": [[p[0], p[1], T(p[2])] for p in a.get("move", [])],
                 "lift": [[v, T(t)] for v, t in a.get("lift", [])], "linear": a.get("linear", False),
                 "show": [T(a["show"][0]), T(a["show"][1])] if "show" in a else None,
+                "grow": [[v, T(t)] for v, t in a.get("grow", [])],
                 "hold": a.get("hold"), "speak": speak, "phase": a.get("phase", rng.random() * 3),
             })
 
@@ -261,6 +262,13 @@ def build_timeline(ep_dir, ep, cast, cache_dir, lex=None):
                 tt = T(f.get("at", 0))
                 fx_out.append({"type": "coin", "on": f["on"], "t": tt, "floater": f.get("floater", "+1₪"), "dx": 0})
                 shot_sfx.append({"name": "coin", "at": tt, "gain": f.get("gain", -5)})
+                continue
+            if typ == "clicks":  # רצף לחיצות (רק צליל)
+                t0, t1, every = T(f.get("from", 0)), T(f.get("to", "end")), f.get("every", 0.08)
+                k = t0
+                while k < t1:
+                    shot_sfx.append({"name": f.get("sound", "click"), "at": k, "gain": f.get("gain", -10)})
+                    k += every
                 continue
             if typ == "rain":
                 t0, t1, rate = T(f.get("from", 0)), T(f.get("to", "end")), f.get("rate", 14)
