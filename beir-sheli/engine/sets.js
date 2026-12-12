@@ -365,6 +365,12 @@ function stairwell(scene, opts) {
   for (const [x, z, w, d] of walls) { const m = new THREE.Mesh(new THREE.BoxGeometry(w, H, d), wallM); m.position.set(x, yBot + H / 2, z); m.receiveShadow = true; scene.add(m); }
   // רצפה בתחתית
   const fl = new THREE.Mesh(new THREE.BoxGeometry(5.1, 0.2, 5.1), concrete); fl.position.set(0, yBot - 0.1, 0); scene.add(fl);
+  if (opts.cap != null) { // הקומה האחרונה: רצפה מלאה ותקרה
+    const cy = opts.cap * FLOOR_H;
+    const top = new THREE.Mesh(new THREE.BoxGeometry(5.0, 0.3, 5.0), concrete); top.position.set(0, cy - 0.15, 0); top.receiveShadow = true; scene.add(top);
+    const ceil = new THREE.Mesh(new THREE.BoxGeometry(5.1, 0.3, 5.1), wallM); ceil.position.set(0, cy + 4.2, 0); scene.add(ceil);
+    const glow = new THREE.PointLight('#ffd0d8', 6, 9); glow.position.set(0, cy + 3.2, 0.5); scene.add(glow);
+  }
   // מדרגות ונחיתות (Instanced)
   const stepGeo = new THREE.BoxGeometry(1, 1, 1);
   const steps = new THREE.InstancedMesh(stepGeo, concrete, n * 4 * 4 + n * 4);
@@ -375,6 +381,7 @@ function stairwell(scene, opts) {
   let ri = 0;
   for (let f = fMin; f <= fMax; f++) {
     const base = f * FLOOR_H;
+    if (opts.cap != null && f >= opts.cap) continue;
     for (let c = 0; c < 4; c++) {
       const [cx, cz] = CORNERS[c]; const y = base + c * 0.8;
       d.position.set(cx, y - 0.15, cz); d.rotation.set(0, 0, 0); d.scale.set(1.5, 0.3, 1.5); d.updateMatrix(); steps.setMatrixAt(si++, d.matrix);
@@ -436,7 +443,7 @@ function stairwell(scene, opts) {
   const lampM = new THREE.MeshBasicMaterial({ color: '#fff2b0' });
   for (let f = fMin; f <= fMax; f++) {
     const num = f + label0;
-    const txt = 'קומה \u200E' + num;
+    const txt = opts.cap != null && f === opts.cap && opts.topLabel ? opts.topLabel : 'קומה \u200E' + num;
     const sg = sign(txt, 1.3, 0.5, { bg: '#f2ede2', fg: num > 10 && opts.redLabels ? '#b00020' : '#222', size: 150, border: '#333' });
     sg.position.set(2.44, f * FLOOR_H + 1.75, 0.9); sg.rotation.y = -Math.PI / 2; scene.add(sg);
     const lamp = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.18, 0.5), lampM); lamp.position.set(2.42, f * FLOOR_H + 2.6, 0.9); scene.add(lamp);
@@ -473,6 +480,36 @@ function drone() {
   const led = new THREE.Mesh(new THREE.SphereGeometry(0.03, 8, 6), new THREE.MeshBasicMaterial({ color: '#ff2020' })); led.position.set(0, 0.07, 0.2); g.add(led);
   g.userData.rotors = rotors; g.userData.led = led;
   return g;
+}
+
+function juiceMachine() {
+  const g = new THREE.Group();
+  g.add(box(2.2, 2.0, 1.4, '#e23d5b', 0, 1.0, 0, 0.1));
+  g.add(box(2.3, 0.15, 1.5, '#9b1d33', 0, 2.05, 0, 0.04));
+  const glass = new THREE.Mesh(new THREE.BoxGeometry(1.8, 1.0, 1.1), new THREE.MeshStandardMaterial({ color: '#ffffff', transparent: true, opacity: 0.28, roughness: 0.05 }));
+  glass.position.set(0, 2.62, 0); g.add(glass);
+  g.add(box(1.7, 0.72, 1.0, '#c8102e', 0, 2.47, 0));
+  for (const x of [-0.5, 0.5]) { const pipe = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, 1.2, 12), mat('#8a90a0', { metalness: 0.6, roughness: 0.3 })); pipe.position.set(x, 3.7, 0); g.add(pipe); }
+  const lbl = sign('מיץ פטל', 1.7, 0.6, { bg: '#fff3f5', fg: '#c8102e', size: 230, border: '#c8102e' }); lbl.position.set(0, 1.35, 0.71); g.add(lbl);
+  const yr = sign('מאז 1924', 1.0, 0.28, { bg: '#e23d5b', fg: '#fff', size: 190 }); yr.position.set(0, 0.85, 0.71); g.add(yr);
+  const tap = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 0.4, 12), mat('#c0c4cc', { metalness: 0.7, roughness: 0.25 })); tap.rotation.x = Math.PI / 2; tap.position.set(0.55, 0.6, 0.85); g.add(tap);
+  const stream = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.06, 0.55, 10), new THREE.MeshStandardMaterial({ color: '#d0102e', roughness: 0.1 }));
+  stream.position.set(0.55, 0.32, 1.03); g.add(stream);
+  const bucket = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.22, 0.32, 16, 1, true), mat('#4a6fa5', { side: THREE.DoubleSide })); bucket.position.set(0.55, 0.16, 1.05); g.add(bucket);
+  const pud = new THREE.Mesh(new THREE.CylinderGeometry(1.25, 1.25, 0.02, 28), new THREE.MeshStandardMaterial({ color: '#c8102e', roughness: 0.12 })); pud.scale.set(1, 1, 0.75); pud.position.set(0.7, 0.012, 1.6); g.add(pud);
+  const valve = new THREE.Group(); valve.position.set(1.16, 1.3, 0);
+  const wheel = new THREE.Mesh(new THREE.TorusGeometry(0.32, 0.05, 8, 24), mat('#ffd23f', { metalness: 0.4, roughness: 0.4 })); wheel.rotation.y = Math.PI / 2; valve.add(wheel);
+  for (const a of [0, Math.PI / 2]) { const sp = box(0.04, 0.6, 0.04, '#ffd23f', 0, 0, 0); sp.rotation.x = a; valve.add(sp); }
+  g.add(valve);
+  g.userData.valve = valve; g.userData.stream = stream;
+  return g;
+}
+
+function yarnBall(color = '#3a86ff') {
+  const t = canvasTex(128, 64, (g, W, H) => { g.fillStyle = color; g.fillRect(0, 0, W, H); g.strokeStyle = 'rgba(255,255,255,.35)'; g.lineWidth = 3; for (let i = -64; i < 128; i += 10) { g.beginPath(); g.moveTo(i, 0); g.lineTo(i + 40, H); g.stroke(); } });
+  const m = new THREE.Mesh(new THREE.SphereGeometry(0.2, 16, 12), new THREE.MeshStandardMaterial({ map: t, roughness: 0.9 }));
+  m.castShadow = true;
+  const g = new THREE.Group(); g.add(m); return g;
 }
 
 function remote() {
@@ -532,6 +569,8 @@ export function propMesh(p) {
     case 'tower': return tower(p);
     case 'drone': return drone();
     case 'remote': return remote();
+    case 'juicemachine': return juiceMachine();
+    case 'yarnball': return yarnBall(p.color);
     case 'door': { const g = new THREE.Group(); g.add(box(1.5, 2.6, 0.12, '#ffffff', 0, 1.3, 0)); g.add(box(1.25, 2.4, 0.14, p.color || '#b9794a', 0, 1.2, 0.03)); g.add(box(0.1, 0.1, 0.12, '#ffd34d', 0.45, 1.2, 0.12)); return g; }
     case 'bed': return bed(p.color);
     case 'box': return box(p.w || 1, p.h || 1, p.d || 1, p.color || '#ccc', 0, (p.h || 1) / 2, 0);

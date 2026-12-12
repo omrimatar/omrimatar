@@ -56,6 +56,7 @@ function buildShot(shot) {
       const p = a.hold === 'pillow' ? pillow() : propMesh({ type: a.hold });
       if (a.hold === 'pillow') { p.position.set(0.25, -0.2, 0.1); }
       if (a.hold === 'coinbag') { p.position.set(0, -0.3, 0); }
+      if (a.hold === 'yarnball') { p.position.set(0, -0.15, 0.12); }
       if (a.hold === 'remote') { p.position.set(0, -0.12, 0.12); p.rotation.x = Math.PI / 2; }
       tip.add(p);
     }
@@ -186,6 +187,12 @@ function updateActors(s, t) {
     if (p.hover) m.position.y += 0.04 * Math.sin(t * 6);
     if (m.userData.rotors) for (const r of m.userData.rotors) r.rotation.y = t * (p.spin ?? 60);
     if (m.userData.led) m.userData.led.visible = (t * 2) % 1 < 0.5;
+    if (m.userData.valve && p.closeAt != null) {
+      const k = clamp((t - (p.closeAt - 0.9)) / 0.9);
+      m.userData.valve.rotation.x = k * Math.PI * 4;
+      m.userData.stream.visible = t < p.closeAt;
+      m.userData.stream.scale.x = m.userData.stream.scale.z = 1 + 0.15 * Math.sin(t * 40);
+    }
   }
   // מסכי מחשב לפי הזמן
   for (const { m, p } of s.propObjs) {
@@ -276,6 +283,28 @@ function updateFx(s, t, html) {
       d.updateMatrix(); s.dropMesh.setMatrixAt(i, d.matrix);
     });
     s.dropMesh.instanceMatrix.needsUpdate = true;
+  }
+  // חוט צמר: מנקודת עיגון, לאורך המסלול שהדמות עברה, עד החגורה שלה
+  for (const f of s.shot.fx) {
+    if (f.type !== 'yarn') continue;
+    const a = s.actors.get(f.on); if (!a) continue;
+    s.yarns = s.yarns || new Map();
+    let ym = s.yarns.get(f);
+    if (!ym) { ym = new THREE.Mesh(new THREE.BufferGeometry(), new THREE.MeshStandardMaterial({ color: f.color || '#3a86ff', roughness: 0.8 })); s.scene.add(ym); s.yarns.set(f, ym); }
+    const t0 = f.from || 0;
+    if (t < t0) { ym.visible = false; continue; }
+    ym.visible = true;
+    const pts = [new THREE.Vector3(...f.anchor)];
+    const sp = a.spec;
+    const yAt = (tt) => (sp.lift && sp.lift.length ? interpKeys(sp.lift, tt, sp.y || 0, sp.linear) : (sp.y || 0));
+    for (let tt = t0; tt < t - 0.15; tt += 0.12) { const [x, z] = actorPos(a, tt); pts.push(new THREE.Vector3(x, yAt(tt) + 0.04, z)); }
+    const belt = a.obj.position.clone(); belt.y += 0.72 * a.obj.scale.y;
+    pts.push(belt);
+    const clean = [pts[0]]; for (const q of pts.slice(1)) if (q.distanceTo(clean[clean.length - 1]) > 0.06) clean.push(q);
+    if (clean.length < 2) { ym.visible = false; continue; }
+    const curve = new THREE.CatmullRomCurve3(clean);
+    ym.geometry.dispose();
+    ym.geometry = new THREE.TubeGeometry(curve, Math.min(400, clean.length * 4), f.radius || 0.025, 5, false);
   }
   // התזות
   for (const sp of s.splashes) {

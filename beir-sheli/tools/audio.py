@@ -201,6 +201,14 @@ def sfx_heartbeat():
     return out * 0.9
 
 
+def sfx_rumble():
+    """רעידת אדמה / המדרגות מתקפלות."""
+    d = 2.2
+    t = _t(d)
+    x = _filt(_noise(d), "lowpass", 180) * 3 + np.sin(2 * np.pi * 38 * t) * 0.5
+    return x * np.sin(np.pi * t / d) ** 0.7 * 0.6
+
+
 def sfx_rise():
     d = 0.8
     x = _filt(_noise(d), "bandpass", [800, 5000]) * np.linspace(0, 1, int(SR * d)) ** 2

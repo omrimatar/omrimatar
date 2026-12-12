@@ -298,7 +298,8 @@ def build_timeline(ep_dir, ep, cast, cache_dir, lex=None):
             "actors": actors, "camera": {"keys": keys, "ease": cam.get("ease", "inout")},
             "fx": fx_out,
             "props": [dict(p, **({"screen": [[n, T(t)] for n, t in p["screen"]]} if isinstance(p.get("screen"), list) else {}),
-                           **({"move": [[m[0], m[1], m[2], T(m[3])] for m in p["move"]]} if isinstance(p.get("move"), list) else {}))
+                           **({"move": [[m[0], m[1], m[2], T(m[3])] for m in p["move"]]} if isinstance(p.get("move"), list) else {}),
+                           **({"closeAt": T(p["closeAt"])} if "closeAt" in p else {}))
                       for p in shot.get("props", [])], "captions": captions, "card": shot.get("card"),
         })
         t_global += shot["_dur"]

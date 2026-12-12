@@ -285,6 +285,9 @@ export const ANIMS = {
   climbTired(t, g) { const p = ANIMS.climb(t, g * 0.55); p.torso[0] = 0.45; p.head[0] = 0.25; p.armL[2] = -0.1; p.armR[2] = 0.1; return p; },
   walkDown(t, g) { const p = ANIMS.walk(t, g * 0.9); p.torso[0] = -0.08; p.head[0] = 0.2; return p; },
   lookUp(t, g) { const p = ANIMS.idle(t, g); p.head[0] = -0.55; p.torso[0] = -0.1; return p; },
+  turnValve(t, g) { const p = ANIMS.idle(t, g); const w = sin(g * 7); p.armL = [-1.35 + 0.25 * w, 0, -0.15]; p.armR = [-1.35 - 0.25 * w, 0, 0.15]; p.torso[1] = 0.15 * w; p.torso[0] = 0.1; return p; },
+  hug(t, g) { const p = ANIMS.idle(t, g); const k = Math.min(1, t * 4); p.armL = [-1.3 * k, -0.6 * k, 0.35 * k]; p.armR = [-1.3 * k, 0.6 * k, -0.35 * k]; p.head[2] = 0.15 * k; p.y = 0.03 * Math.abs(sin(g * 3)); return p; },
+  offerHand(t, g) { const p = ANIMS.idle(t, g); p.armR = [-1.1, 0, -0.1]; p.torso[0] = 0.12; return p; },
   lie(t, g) { const p = ANIMS.idle(t, g); return p; },
 };
 

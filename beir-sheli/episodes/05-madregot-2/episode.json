@@ -1,0 +1,1491 @@
+{
+  "id": "05-madregot-2",
+  "title": "המדרגות האינסופיות – חלק 2: החוט של איתי",
+  "narrator": "itay",
+  "fps": 30,
+  "music": true,
+  "musicStyle": "mystery",
+  "musicGain": -15,
+  "youtube": {
+    "title": "המדרגות האינסופיות – חלק 2: החוט של איתי 🧶 #shorts",
+    "description": "חלק 2! הראל עלה במדרגות האינסופיות… ולא חזר. 😱\nאז איתי לקח כדור צמר ונכנס להציל אותו 🧶\nומה היה האדום על המדרגות? תצפו עד הסוף 😂\n\nאיזה חוק יהיה בפרק הבא? 👇\n\n#בעירשלי #shorts #מדרגותאינסופיות #חברות #אנימציה #ילדים",
+    "tags": [
+      "בעיר שלי",
+      "מדרגות אינסופיות",
+      "חלק 2",
+      "מיץ פטל",
+      "חברות",
+      "אנימציה",
+      "סרטון לילדים",
+      "shorts",
+      "הראל",
+      "איתי"
+    ],
+    "categoryId": "1",
+    "privacyStatus": "public",
+    "madeForKids": true,
+    "language": "he"
+  },
+  "shots": [
+    {
+      "name": "פתיחה – חלק 2",
+      "set": "stairwell",
+      "setOpts": {
+        "floorMin": -14,
+        "floorMax": 8,
+        "floorStart": 1,
+        "red": 1.0,
+        "redGrow": 0.1,
+        "redFrom": -14,
+        "redLabels": true
+      },
+      "lines": [
+        {
+          "text": "בעיר שלי יש חוק: מי שעולה במדרגות של הבניין הישן – לא חוזר. והחבר הכי טוב שלי… עלה."
+        }
+      ],
+      "lead": 0.6,
+      "tail": 0.6,
+      "camera": {
+        "keys": [
+          {
+            "t": 0,
+            "pos": [
+              0.3,
+              2.0,
+              7.6
+            ],
+            "look": [
+              0,
+              -6,
+              0
+            ],
+            "fov": 56
+          },
+          {
+            "t": "end",
+            "pos": [
+              0.3,
+              -2.5,
+              7.8
+            ],
+            "look": [
+              0,
+              -14,
+              0
+            ],
+            "fov": 56
+          }
+        ]
+      },
+      "fx": [
+        {
+          "type": "text",
+          "style": "comic",
+          "text": "חלק 2",
+          "at": 0.1,
+          "dur": 2.6,
+          "x": 0.5,
+          "y": 0.22,
+          "rot": -5,
+          "size": 96,
+          "sfx": "stinger",
+          "sfxGain": -2
+        }
+      ],
+      "sfx": [
+        {
+          "name": "heartbeat",
+          "at": "W0.12",
+          "gain": -3
+        }
+      ]
+    },
+    {
+      "name": "החוט – מאיה מחזיקה",
+      "set": "street",
+      "time": "sunset",
+      "setOpts": {
+        "gap": [
+          -4.5,
+          4.5
+        ],
+        "bunting": false
+      },
+      "lines": [
+        {
+          "who": "itay",
+          "vo": false,
+          "text": "מאיה, תחזיקי את החוט. ואל תעזבי, לא משנה מה!"
+        },
+        {
+          "who": "maya",
+          "text": "בהצלחה, איתי.",
+          "gap": 0.25
+        }
+      ],
+      "lead": 0.3,
+      "tail": 2.0,
+      "props": [
+        {
+          "type": "tower",
+          "at": [
+            0,
+            -7
+          ],
+          "floors": 10
+        },
+        {
+          "type": "sign",
+          "at": [
+            0.75,
+            -4.85
+          ],
+          "y": 2.55,
+          "w": 2.0,
+          "h": 0.6,
+          "text": "אסור לעלות!",
+          "style": {
+            "bg": "#ffffff",
+            "fg": "#c8102e",
+            "size": 190,
+            "border": "#c8102e"
+          }
+        }
+      ],
+      "actors": [
+        {
+          "id": "maya",
+          "at": [
+            -0.55,
+            -3.1
+          ],
+          "face": 25,
+          "anim": "hold",
+          "expr": [
+            [
+              "worried",
+              0
+            ],
+            [
+              "smile",
+              "L1"
+            ]
+          ]
+        },
+        {
+          "id": "itay",
+          "at": [
+            0.45,
+            -3.25
+          ],
+          "move": [
+            [
+              0.45,
+              -3.25,
+              "L1.end"
+            ],
+            [
+              0.75,
+              -5.8,
+              "L1.end+1.9"
+            ]
+          ],
+          "face": [
+            [
+              "maya",
+              0
+            ],
+            [
+              175,
+              "L1.end"
+            ]
+          ],
+          "hold": "yarnball",
+          "anim": [
+            [
+              "talk",
+              0
+            ],
+            [
+              "idle",
+              "L0.end"
+            ],
+            [
+              "walk",
+              "L1.end"
+            ]
+          ],
+          "expr": "determined"
+        }
+      ],
+      "camera": {
+        "keys": [
+          {
+            "t": 0,
+            "pos": [
+              0.1,
+              2.0,
+              1.9
+            ],
+            "look": [
+              0,
+              1.45,
+              -3.2
+            ],
+            "fov": 54
+          },
+          {
+            "t": "L1.end",
+            "pos": [
+              0.1,
+              2.0,
+              2.2
+            ],
+            "look": [
+              0.2,
+              1.5,
+              -3.6
+            ],
+            "fov": 54
+          },
+          {
+            "t": "end",
+            "pos": [
+              0.2,
+              2.2,
+              2.6
+            ],
+            "look": [
+              0.5,
+              1.5,
+              -5.0
+            ],
+            "fov": 54
+          }
+        ]
+      },
+      "fx": [
+        {
+          "type": "yarn",
+          "on": "itay",
+          "from": 0,
+          "anchor": [
+            -0.3,
+            0.95,
+            -2.8
+          ]
+        }
+      ],
+      "sfx": [
+        {
+          "name": "creak",
+          "at": "L1.end+1.6",
+          "gain": -6
+        }
+      ]
+    },
+    {
+      "name": "איתי מטפס עם החוט",
+      "set": "stairwell",
+      "setOpts": {
+        "floorMin": 6,
+        "floorMax": 34,
+        "floorStart": 290,
+        "red": 1.3,
+        "redGrow": 0.18,
+        "redLabels": true
+      },
+      "lines": [
+        {
+          "text": "עליתי ועליתי, והחוט נמתח מאחוריי. קומה אחרי קומה."
+        }
+      ],
+      "lead": 0.3,
+      "tail": 0.4,
+      "actors": [
+        {
+          "id": "itay",
+          "at": [
+            1.65,
+            -1.65
+          ],
+          "y": 31.2,
+          "move": [
+            [
+              1.65,
+              1.65,
+              1.8
+            ],
+            [
+              -1.6,
+              1.65,
+              3.9
+            ]
+          ],
+          "lift": [
+            [
+              32.0,
+              1.8
+            ],
+            [
+              32.8,
+              3.9
+            ]
+          ],
+          "linear": true,
+          "face": [
+            [
+              0,
+              0
+            ],
+            [
+              -90,
+              1.8
+            ]
+          ],
+          "anim": "climb",
+          "expr": "determined"
+        }
+      ],
+      "camera": {
+        "keys": [
+          {
+            "t": 0,
+            "pos": [
+              0.7,
+              33.3,
+              6.8
+            ],
+            "look": [
+              0.6,
+              32.6,
+              0
+            ],
+            "fov": 50
+          },
+          {
+            "t": "end",
+            "pos": [
+              -0.4,
+              33.8,
+              6.8
+            ],
+            "look": [
+              -0.5,
+              33.2,
+              0
+            ],
+            "fov": 50
+          }
+        ]
+      },
+      "fx": [
+        {
+          "type": "yarn",
+          "on": "itay",
+          "from": 0,
+          "anchor": [
+            1.65,
+            29.4,
+            -2.1
+          ]
+        },
+        {
+          "type": "counter",
+          "label": "קומה",
+          "from": 299,
+          "to": 301,
+          "at": 0,
+          "dur": "end",
+          "top": 165
+        },
+        {
+          "type": "timer",
+          "from": 70,
+          "to": 74,
+          "at": 0,
+          "dur": "end"
+        }
+      ],
+      "sfx": [
+        {
+          "name": "steps",
+          "at": 0,
+          "gain": -6
+        }
+      ]
+    },
+    {
+      "name": "מוצא את הראל בקומה 500",
+      "set": "stairwell",
+      "setOpts": {
+        "floorMin": 6,
+        "floorMax": 34,
+        "floorStart": 490,
+        "red": 1.6,
+        "redGrow": 0.2,
+        "redLabels": true
+      },
+      "lines": [
+        {
+          "who": "harel",
+          "vo": false,
+          "text": "איתי?! איך הגעת לפה?",
+          "at": 1.8
+        },
+        {
+          "who": "itay",
+          "vo": false,
+          "text": "עקבתי אחרי האדום.",
+          "gap": 0.2
+        },
+        {
+          "who": "harel",
+          "vo": false,
+          "text": "אבל למדרגות האלה אין סוף!",
+          "gap": 0.2
+        },
+        {
+          "who": "itay",
+          "vo": false,
+          "text": "לכל דבר יש סוף. בוא.",
+          "gap": 0.25
+        }
+      ],
+      "tail": 0.8,
+      "actors": [
+        {
+          "id": "harel",
+          "at": [
+            1.55,
+            1.5
+          ],
+          "y": 31.55,
+          "face": [
+            [
+              -20,
+              0
+            ],
+            [
+              -55,
+              1.7
+            ]
+          ],
+          "anim": [
+            [
+              "sit",
+              0
+            ],
+            [
+              "idle",
+              "L3.end+0.1"
+            ]
+          ],
+          "lift": [
+            [
+              31.55,
+              "L3.end"
+            ],
+            [
+              32.0,
+              "L3.end+0.15"
+            ]
+          ],
+          "expr": [
+            [
+              "sad",
+              0
+            ],
+            [
+              "shock",
+              1.6
+            ],
+            [
+              "worried",
+              "L2"
+            ],
+            [
+              "smile",
+              "L3.end"
+            ]
+          ]
+        },
+        {
+          "id": "itay",
+          "at": [
+            1.65,
+            -1.65
+          ],
+          "y": 31.2,
+          "move": [
+            [
+              0.45,
+              1.05,
+              1.7
+            ]
+          ],
+          "lift": [
+            [
+              32.0,
+              1.6
+            ]
+          ],
+          "linear": true,
+          "face": [
+            [
+              0,
+              0
+            ],
+            [
+              55,
+              1.7
+            ]
+          ],
+          "anim": [
+            [
+              "climb",
+              0
+            ],
+            [
+              "idle",
+              1.6
+            ],
+            [
+              "talk",
+              "L1"
+            ],
+            [
+              "offerHand",
+              "L3"
+            ]
+          ],
+          "expr": [
+            [
+              "determined",
+              0
+            ],
+            [
+              "smile",
+              "L1"
+            ]
+          ]
+        }
+      ],
+      "camera": {
+        "keys": [
+          {
+            "t": 0,
+            "pos": [
+              1.0,
+              33.4,
+              7.4
+            ],
+            "look": [
+              1.0,
+              32.9,
+              0.8
+            ],
+            "fov": 52
+          },
+          {
+            "t": "end",
+            "pos": [
+              1.0,
+              33.3,
+              6.6
+            ],
+            "look": [
+              1.0,
+              32.95,
+              1.0
+            ],
+            "fov": 50
+          }
+        ]
+      },
+      "fx": [
+        {
+          "type": "yarn",
+          "on": "itay",
+          "from": 0,
+          "anchor": [
+            1.65,
+            29.4,
+            -2.1
+          ]
+        },
+        {
+          "type": "counter",
+          "label": "קומה",
+          "from": 500,
+          "to": 500,
+          "at": 0,
+          "dur": 0.1,
+          "top": 165
+        },
+        {
+          "type": "timer",
+          "from": 160,
+          "to": 162,
+          "at": 0,
+          "dur": "end"
+        }
+      ],
+      "sfx": [
+        {
+          "name": "steps",
+          "at": 0,
+          "gain": -6
+        }
+      ]
+    },
+    {
+      "name": "קומה אינסוף – מכונת הפטל",
+      "set": "stairwell",
+      "setOpts": {
+        "floorMin": 4,
+        "floorMax": 10,
+        "floorStart": 990,
+        "cap": 10,
+        "topLabel": "קומה אינסוף",
+        "red": 1.8,
+        "redGrow": 0.2,
+        "redLabels": true
+      },
+      "lines": [
+        {
+          "who": "harel",
+          "vo": false,
+          "text": "מה… זה?!",
+          "at": 1.0
+        },
+        {
+          "who": "itay",
+          "vo": false,
+          "text": "מכונת מיץ פטל! אמרתי לך שזה פטל!",
+          "gap": 0.2
+        },
+        {
+          "text": "המכונה דלפה כבר מאה שנה… וכל המיץ זרם במדרגות.",
+          "gap": 0.4
+        }
+      ],
+      "tail": 0.5,
+      "props": [
+        {
+          "type": "juicemachine",
+          "at": [
+            -0.55,
+            -1.25
+          ],
+          "y": 32.0
+        }
+      ],
+      "actors": [
+        {
+          "id": "harel",
+          "at": [
+            1.25,
+            0.3
+          ],
+          "y": 32.0,
+          "face": -70,
+          "anim": [
+            [
+              "idle",
+              0
+            ],
+            [
+              "surprised",
+              1.0
+            ],
+            [
+              "laugh",
+              "L1.end"
+            ]
+          ],
+          "expr": [
+            [
+              "neutral",
+              0
+            ],
+            [
+              "shock",
+              1.0
+            ],
+            [
+              "laugh",
+              "L1.end"
+            ]
+          ]
+        },
+        {
+          "id": "itay",
+          "at": [
+            -1.45,
+            0.45
+          ],
+          "y": 32.0,
+          "face": [
+            [
+              70,
+              0
+            ],
+            [
+              40,
+              "L1"
+            ]
+          ],
+          "anim": [
+            [
+              "idle",
+              0
+            ],
+            [
+              "point",
+              "L1"
+            ],
+            [
+              "laugh",
+              "L1.end"
+            ]
+          ],
+          "expr": [
+            [
+              "surprised",
+              0
+            ],
+            [
+              "smug",
+              "L1"
+            ],
+            [
+              "laugh",
+              "L1.end"
+            ]
+          ]
+        }
+      ],
+      "camera": {
+        "keys": [
+          {
+            "t": 0,
+            "pos": [
+              0.0,
+              35.4,
+              7.8
+            ],
+            "look": [
+              -0.2,
+              33.6,
+              -0.9
+            ],
+            "fov": 56
+          },
+          {
+            "t": 1.0,
+            "pos": [
+              0.0,
+              34.6,
+              7.2
+            ],
+            "look": [
+              -0.2,
+              33.3,
+              -0.9
+            ],
+            "fov": 56
+          },
+          {
+            "t": "end",
+            "pos": [
+              0.0,
+              34.4,
+              6.6
+            ],
+            "look": [
+              -0.2,
+              33.3,
+              -0.8
+            ],
+            "fov": 56
+          }
+        ]
+      },
+      "fx": [
+        {
+          "type": "yarn",
+          "on": "itay",
+          "from": 0,
+          "anchor": [
+            1.9,
+            31.0,
+            -2.2
+          ]
+        }
+      ],
+      "sfx": [
+        {
+          "name": "splash",
+          "at": 0.2,
+          "gain": -10
+        },
+        {
+          "name": "ding",
+          "at": "L1",
+          "gain": -8
+        }
+      ]
+    },
+    {
+      "name": "סוגרים את הברז",
+      "set": "stairwell",
+      "setOpts": {
+        "floorMin": 4,
+        "floorMax": 10,
+        "floorStart": 990,
+        "cap": 10,
+        "topLabel": "קומה אינסוף",
+        "red": 1.8,
+        "redGrow": 0.2,
+        "redLabels": true
+      },
+      "lines": [
+        {
+          "who": "itay",
+          "vo": false,
+          "text": "הראל, תסגור את הברז!"
+        },
+        {
+          "who": "harel",
+          "vo": false,
+          "text": "יש!",
+          "gap": 1.25
+        }
+      ],
+      "lead": 0.2,
+      "tail": 1.9,
+      "props": [
+        {
+          "type": "juicemachine",
+          "at": [
+            -0.55,
+            -1.25
+          ],
+          "y": 32.0,
+          "closeAt": "L0.end+1.1"
+        }
+      ],
+      "actors": [
+        {
+          "id": "harel",
+          "at": [
+            1.25,
+            0.3
+          ],
+          "y": 32.0,
+          "move": [
+            [
+              1.3,
+              -1.2,
+              "L0.end"
+            ]
+          ],
+          "face": [
+            [
+              -125,
+              0
+            ],
+            [
+              -90,
+              "L0.end"
+            ]
+          ],
+          "anim": [
+            [
+              "walk",
+              0
+            ],
+            [
+              "turnValve",
+              "L0.end+0.1"
+            ],
+            [
+              "celebrate",
+              "L1"
+            ]
+          ],
+          "expr": [
+            [
+              "determined",
+              0
+            ],
+            [
+              "happy",
+              "L1"
+            ]
+          ]
+        },
+        {
+          "id": "itay",
+          "at": [
+            -1.45,
+            0.45
+          ],
+          "y": 32.0,
+          "face": [
+            [
+              50,
+              0
+            ]
+          ],
+          "anim": [
+            [
+              "point",
+              0
+            ],
+            [
+              "celebrate",
+              "L1"
+            ]
+          ],
+          "expr": [
+            [
+              "determined",
+              0
+            ],
+            [
+              "happy",
+              "L1"
+            ]
+          ]
+        }
+      ],
+      "camera": {
+        "keys": [
+          {
+            "t": 0,
+            "pos": [
+              0.4,
+              34.3,
+              6.0
+            ],
+            "look": [
+              0.1,
+              33.3,
+              -0.9
+            ],
+            "fov": 54
+          },
+          {
+            "t": "end",
+            "pos": [
+              0.4,
+              34.1,
+              5.4
+            ],
+            "look": [
+              0.2,
+              33.3,
+              -0.9
+            ],
+            "fov": 54
+          }
+        ]
+      },
+      "fx": [
+        {
+          "type": "yarn",
+          "on": "itay",
+          "from": 0,
+          "anchor": [
+            1.9,
+            31.0,
+            -2.2
+          ]
+        },
+        {
+          "type": "shake",
+          "at": "L1.end+0.1",
+          "dur": 1.4,
+          "amp": 0.16
+        },
+        {
+          "type": "flash",
+          "at": "L1.end+1.2",
+          "dur": 0.7
+        }
+      ],
+      "sfx": [
+        {
+          "name": "creak",
+          "at": "L0.end+0.1",
+          "gain": -4
+        },
+        {
+          "name": "rumble",
+          "at": "L1.end",
+          "gain": 0
+        },
+        {
+          "name": "whoosh",
+          "at": "L1.end+1.1",
+          "gain": -2
+        }
+      ]
+    },
+    {
+      "name": "בחוץ – רק חמש דקות",
+      "set": "street",
+      "time": "sunset",
+      "setOpts": {
+        "gap": [
+          -4.5,
+          4.5
+        ],
+        "bunting": false
+      },
+      "lines": [
+        {
+          "who": "maya",
+          "text": "כבר חזרתם? נכנסתם לפני חמש דקות!",
+          "at": 0.9
+        },
+        {
+          "who": "harel",
+          "vo": false,
+          "text": "חמש… דקות?!",
+          "gap": 0.3
+        }
+      ],
+      "tail": 0.9,
+      "props": [
+        {
+          "type": "tower",
+          "at": [
+            0,
+            -7
+          ],
+          "floors": 10,
+          "drops": 0
+        },
+        {
+          "type": "sign",
+          "at": [
+            0.75,
+            -4.85
+          ],
+          "y": 2.55,
+          "w": 2.0,
+          "h": 0.6,
+          "text": "אסור לעלות!",
+          "style": {
+            "bg": "#ffffff",
+            "fg": "#c8102e",
+            "size": 190,
+            "border": "#c8102e"
+          }
+        }
+      ],
+      "actors": [
+        {
+          "id": "maya",
+          "at": [
+            -0.6,
+            -2.9
+          ],
+          "face": 20,
+          "anim": [
+            [
+              "hold",
+              0
+            ],
+            [
+              "shrug",
+              "L0"
+            ]
+          ],
+          "expr": "surprised"
+        },
+        {
+          "id": "harel",
+          "at": [
+            0.9,
+            -4.5
+          ],
+          "face": -10,
+          "anim": [
+            [
+              "idle",
+              0
+            ],
+            [
+              "surprised",
+              "L1"
+            ],
+            [
+              "laugh",
+              "L1.end+0.3"
+            ]
+          ],
+          "expr": [
+            [
+              "dizzy",
+              0
+            ],
+            [
+              "shock",
+              "L0"
+            ],
+            [
+              "laugh",
+              "L1.end+0.3"
+            ]
+          ]
+        },
+        {
+          "id": "itay",
+          "at": [
+            0.0,
+            -4.3
+          ],
+          "face": 10,
+          "anim": [
+            [
+              "idle",
+              0
+            ],
+            [
+              "laugh",
+              "L1.end+0.4"
+            ]
+          ],
+          "expr": [
+            [
+              "dizzy",
+              0
+            ],
+            [
+              "shock",
+              "L0.end"
+            ],
+            [
+              "laugh",
+              "L1.end+0.4"
+            ]
+          ]
+        }
+      ],
+      "camera": {
+        "keys": [
+          {
+            "t": 0,
+            "pos": [
+              0.2,
+              2.0,
+              1.6
+            ],
+            "look": [
+              0.2,
+              1.5,
+              -3.8
+            ],
+            "fov": 54
+          },
+          {
+            "t": "end",
+            "pos": [
+              0.2,
+              2.0,
+              0.9
+            ],
+            "look": [
+              0.25,
+              1.55,
+              -3.8
+            ],
+            "fov": 52
+          }
+        ]
+      },
+      "fx": [
+        {
+          "type": "flash",
+          "at": 0,
+          "dur": 0.6
+        },
+        {
+          "type": "yarn",
+          "on": "itay",
+          "from": 0,
+          "anchor": [
+            -0.4,
+            0.95,
+            -2.55
+          ]
+        },
+        {
+          "type": "timer",
+          "from": 300,
+          "to": 300,
+          "at": "L0",
+          "dur": 0.1
+        }
+      ],
+      "sfx": [
+        {
+          "name": "pop",
+          "at": 0.05,
+          "gain": -4
+        },
+        {
+          "name": "boing",
+          "at": "L1.end",
+          "gain": -6
+        }
+      ]
+    },
+    {
+      "name": "סיום – חבר עם חוט",
+      "set": "street",
+      "time": "sunset",
+      "setOpts": {
+        "gap": [
+          -4.5,
+          4.5
+        ],
+        "bunting": false
+      },
+      "lines": [
+        {
+          "text": "בעיר שלי, מי שעולה במדרגות לא חוזר… אלא אם יש לו חבר עם חוט.",
+          "at": 0.5
+        }
+      ],
+      "tail": 1.0,
+      "props": [
+        {
+          "type": "tower",
+          "at": [
+            0,
+            -7
+          ],
+          "floors": 10,
+          "drops": 0
+        }
+      ],
+      "actors": [
+        {
+          "id": "harel",
+          "at": [
+            0.4,
+            -3.25
+          ],
+          "face": -55,
+          "anim": [
+            [
+              "idle",
+              0
+            ],
+            [
+              "hug",
+              0.3
+            ]
+          ],
+          "expr": "happy"
+        },
+        {
+          "id": "itay",
+          "at": [
+            -0.4,
+            -3.25
+          ],
+          "face": 55,
+          "anim": [
+            [
+              "idle",
+              0
+            ],
+            [
+              "hug",
+              0.35
+            ]
+          ],
+          "expr": "happy"
+        },
+        {
+          "id": "maya",
+          "at": [
+            -1.7,
+            -2.6
+          ],
+          "face": 30,
+          "anim": "celebrate",
+          "expr": "happy"
+        }
+      ],
+      "camera": {
+        "keys": [
+          {
+            "t": 0,
+            "pos": [
+              0.0,
+              1.95,
+              1.4
+            ],
+            "look": [
+              0,
+              1.5,
+              -3.3
+            ],
+            "fov": 50
+          },
+          {
+            "t": "end",
+            "pos": [
+              0.0,
+              1.9,
+              0.3
+            ],
+            "look": [
+              0,
+              1.55,
+              -3.3
+            ],
+            "fov": 48
+          }
+        ]
+      },
+      "sfx": [
+        {
+          "name": "ding",
+          "at": "L0.end",
+          "gain": -8
+        }
+      ]
+    },
+    {
+      "name": "כרטיס סיום",
+      "card": {
+        "title": "בעיר שלי",
+        "sub": "איזה חוק יהיה בפרק הבא?",
+        "text": "כתבו לנו בתגובות!"
+      },
+      "dur": 2.8,
+      "sfx": [
+        {
+          "name": "pop",
+          "at": 0.05,
+          "gain": -2
+        }
+      ]
+    }
+  ],
+  "thumbnail": {
+    "at": 1.2,
+    "shot": {
+      "name": "תמונה ממוזערת",
+      "set": "stairwell",
+      "dur": 2.0,
+      "setOpts": {
+        "floorMin": 4,
+        "floorMax": 10,
+        "floorStart": 990,
+        "cap": 10,
+        "topLabel": "קומה אינסוף",
+        "red": 1.8,
+        "redGrow": 0.2,
+        "redLabels": true
+      },
+      "props": [
+        {
+          "type": "juicemachine",
+          "at": [
+            -0.55,
+            -1.25
+          ],
+          "y": 32.0
+        }
+      ],
+      "actors": [
+        {
+          "id": "harel",
+          "at": [
+            1.3,
+            0.5
+          ],
+          "y": 32.0,
+          "face": -45,
+          "anim": "surprised",
+          "expr": "shock",
+          "phase": 0.5
+        },
+        {
+          "id": "itay",
+          "at": [
+            -1.45,
+            0.6
+          ],
+          "y": 32.0,
+          "face": 45,
+          "anim": "laugh",
+          "expr": "laugh",
+          "phase": 0.5
+        }
+      ],
+      "camera": {
+        "keys": [
+          {
+            "t": 0,
+            "pos": [
+              0.0,
+              34.0,
+              6.9
+            ],
+            "look": [
+              -0.15,
+              33.8,
+              -0.8
+            ],
+            "fov": 58
+          }
+        ]
+      },
+      "fx": [
+        {
+          "type": "yarn",
+          "on": "itay",
+          "from": 0,
+          "anchor": [
+            1.9,
+            31.0,
+            -2.2
+          ]
+        },
+        {
+          "type": "text",
+          "style": "label",
+          "text": "המדרגות האינסופיות – חלק 2",
+          "at": 0,
+          "dur": 9,
+          "x": 0.5,
+          "y": 0.1,
+          "rot": -3,
+          "size": 40
+        },
+        {
+          "type": "text",
+          "style": "comic",
+          "text": "גילינו מה האדום!",
+          "at": 0,
+          "dur": 9,
+          "x": 0.5,
+          "y": 0.19,
+          "rot": -4,
+          "size": 62
+        }
+      ]
+    }
+  }
+}
