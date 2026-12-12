@@ -75,7 +75,7 @@ function faceTexture(expr, mouthOpen, blink, style = {}) {
     g.beginPath(); g.arc(expr === 'smug' ? 138 : 128, my - 22, 30, Math.PI * 0.2, Math.PI * 0.8); g.stroke();
   } else if (expr === 'happy' || expr === 'laugh') {
     g.fillStyle = '#3a0a0a'; g.beginPath(); g.moveTo(92, my - 12); g.quadraticCurveTo(128, my + 40, 164, my - 12); g.closePath(); g.fill();
-    g.fillStyle = '#fff'; g.fillRect(100, my - 12, 56, style.gap ? 13 : 9);
+    g.fillStyle = '#fff'; g.beginPath(); g.roundRect(99, my - 12, 58, style.gap ? 13 : 11, [0, 0, 5, 5]); g.fill();
     if (style.gap) { g.fillStyle = '#3a0a0a'; g.fillRect(122, my - 12, 11, 13); } // השן שנפלה
   } else if (expr === 'smile' && style.gap) {
     g.fillStyle = '#3a0a0a'; g.beginPath(); g.moveTo(100, my - 8); g.quadraticCurveTo(128, my + 22, 156, my - 8); g.closePath(); g.fill();

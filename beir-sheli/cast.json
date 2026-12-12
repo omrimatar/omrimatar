@@ -10,7 +10,7 @@
     "shirt": "#4f6f9f",
     "pants": "#c8c8c2",
     "shoes": "#2b2b30",
-    "gapTooth": true,
+    "gapTooth": false,
     "freckles": true,
     "thickBrows": true,
     "voice": {
