@@ -20,7 +20,7 @@ function box(w, h, d, m, r = 0.04) {
 const faceCache = new Map();
 // style: { gap: חסרה שן קדמית, freckles: נמשים, big: עיניים גדולות ועגולות, brows: גבות עבות }
 function faceTexture(expr, mouthOpen, blink, style = {}) {
-  const key = `${expr}|${mouthOpen}|${blink}|${style.gap ? 1 : 0}${style.freckles ? 1 : 0}${style.big ? 1 : 0}${style.brows ? 1 : 0}`;
+  const key = `${expr}|${mouthOpen}|${blink}|${style.gap ? 1 : 0}${style.freckles ? 1 : 0}${style.big ? 1 : 0}${style.brows ? 1 : 0}${style.stache ? 1 : 0}`;
   if (faceCache.has(key)) return faceCache.get(key);
   const c = document.createElement('canvas'); c.width = c.height = 256;
   const g = c.getContext('2d');
@@ -90,6 +90,11 @@ function faceTexture(expr, mouthOpen, blink, style = {}) {
     g.beginPath(); g.moveTo(104, my); g.lineTo(152, my - 4); g.stroke();
   } else {
     g.beginPath(); g.moveTo(110, my); g.quadraticCurveTo(128, my + 8, 146, my); g.stroke();
+  }
+  if (style.stache) { // שפם
+    g.fillStyle = '#2a1a10';
+    g.beginPath(); g.moveTo(128, 150); g.quadraticCurveTo(92, 132, 66, 168); g.quadraticCurveTo(70, 178, 82, 174); g.quadraticCurveTo(104, 168, 128, 172);
+    g.quadraticCurveTo(152, 168, 174, 174); g.quadraticCurveTo(186, 178, 190, 168); g.quadraticCurveTo(164, 132, 128, 150); g.fill();
   }
   if (style.freckles) {
     g.fillStyle = 'rgba(150,90,60,.55)';
@@ -241,7 +246,7 @@ export function makeCharacter(look) {
     const br = box(0.08 * hs, 0.02 * hs, 0.02 * hs, gm, 0); br.position.set(0, 0.06 * hs, 0.31 * hs); head.add(br);
   }
   root.scale.setScalar(S);
-  root.userData = { faceStyle: { gap: !!look.gapTooth, freckles: !!look.freckles, big: !!look.bigEyes, brows: !!look.thickBrows }, banana, body, hips, torso, legs, arms, head, neck, faceMat, S, kid, heightTop: (legH + torsoH + 0.7 * hs) * S };
+  root.userData = { faceStyle: { gap: !!look.gapTooth, freckles: !!look.freckles, big: !!look.bigEyes, brows: !!look.thickBrows, stache: !!look.mustache }, banana, body, hips, torso, legs, arms, head, neck, faceMat, S, kid, heightTop: (legH + torsoH + 0.7 * hs) * S };
   return root;
 }
 
@@ -338,6 +343,8 @@ export const ANIMS = {
   feed(t, g) { const p = ANIMS.idle(t, g); p.armR = [-1.25, 0, -0.25 + 0.05 * sin(g * 3)]; p.armL = [-0.9, 0, -0.1]; p.torso[0] = 0.15; return p; },
   babyCry(t, g) { const p = ANIMS.sit(t, g); const b = sin(g * 14); p.armL = [-0.3, 0, -1.0 - 0.3 * b]; p.armR = [-0.3, 0, 1.0 + 0.3 * b]; p.head[0] = -0.2; return p; },
   holdHands(t, g) { const p = ANIMS.idle(t, g); p.armR = [-0.9, 0, -0.35]; p.armL = [-1.2, 0, 0.4]; return p; },
+  peek(t, g) { const p = ANIMS.idle(t, g); p.torso[0] = 0.45; p.head[0] = -0.25; p.armR = [-1.2, 0, 0.3]; p.armL = [-0.4, 0, -0.2]; return p; },
+  shout(t, g) { const p = ANIMS.idle(t, g); p.armL = [-2.0, 0.3, 0.7]; p.armR = [-2.0, -0.3, -0.7]; p.head[0] = -0.1 + 0.05 * sin(g * 8); p.torso[0] = 0.15; return p; },
   lie(t, g) { const p = ANIMS.idle(t, g); return p; },
 };
 

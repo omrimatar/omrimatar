@@ -60,6 +60,7 @@ const SKIES = {
   night: { sky: [[0, '#0a1030'], [1, '#2a3a7a']], hemi: ['#7080c0', '#202030', 0.9], sun: ['#a0b4ff', 0.9], sunPos: [5, 10, 5], fog: '#1a2450' },
   stairs: { sky: [[0, '#06070c'], [1, '#14161f']], hemi: ['#d8d2c4', '#2a2420', 1.25], sun: ['#fff0d0', 1.1], sunPos: [3, 40, 8], fog: '#0b0c12', fogNear: 7, fogFar: 26, noShadow: true },
   tvworld: { sky: [[0, '#1a1a1a'], [0.6, '#4a4a4a'], [1, '#8a8a8a']], hemi: ['#dddddd', '#333333', 1.3], sun: ['#ffffff', 1.4], sunPos: [2, 12, 6], fog: '#6a6a6a', fogNear: 8, fogFar: 30 },
+  clockhouse: { sky: [[0, '#140d1f'], [1, '#2a1d3d']], hemi: ['#c9b7ff', '#2a1d3d', 1.1], sun: ['#e8dcff', 0.8], sunPos: [2, 10, 6], fog: '#1a1228', fogNear: 9, fogFar: 32, noShadow: true },
   indoorNight: { sky: [[0, '#0b1230'], [1, '#1d2a5a']], hemi: ['#8f9ee0', '#2a2a40', 1.15], sun: ['#9fb4ff', 0.9], sunPos: [-5, 8, 6], fog: null },
   indoor: { sky: [[0, '#cfd8ff'], [1, '#f2f2ff']], hemi: ['#ffffff', '#9a8a7a', 1.7], sun: ['#fff2e0', 2.0], sunPos: [4, 9, 7], fog: null },
 };
@@ -591,6 +592,73 @@ function tvworld(scene, opts) {
   scene.userData.crts = crts; scene.userData.portal = big;
 }
 
+// ---------- הבית של עשר השנים ----------
+function clockFace(r = 0.45, ring = '#6b4a2a') {
+  const g = new THREE.Group();
+  const face = canvasTex(256, 256, (c, W) => {
+    c.fillStyle = '#f6eedb'; c.beginPath(); c.arc(128, 128, 124, 0, Math.PI * 2); c.fill();
+    c.fillStyle = '#3a2a1a'; c.font = '700 34px Rubik, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.direction = 'ltr';
+    for (let i = 1; i <= 12; i++) { const a = (i / 12) * Math.PI * 2; c.fillText(String(i), 128 + Math.sin(a) * 96, 128 - Math.cos(a) * 96); }
+  });
+  const disc = new THREE.Mesh(new THREE.CircleGeometry(r, 32), new THREE.MeshStandardMaterial({ map: face, roughness: 0.7 })); g.add(disc);
+  const rim = new THREE.Mesh(new THREE.TorusGeometry(r, r * 0.08, 8, 32), mat(ring)); g.add(rim);
+  const hands = [];
+  for (const [len, w, col] of [[r * 0.55, 0.035, '#222'], [r * 0.8, 0.022, '#b00020']]) {
+    const h = new THREE.Group(); const b = box(w, len, 0.01, col, 0, len / 2, 0.01); h.add(b); h.position.z = 0.01; g.add(h); hands.push(h);
+  }
+  g.userData.hands = hands;
+  return g;
+}
+
+function oldHouse(p) {
+  const g = new THREE.Group();
+  const wood = mat('#5b4a5e'), dark = mat('#2d2433');
+  g.add(box(7, 6, 5, wood, 0, 3, 0, 0.05));
+  const roof = new THREE.Mesh(new THREE.ConeGeometry(5.4, 3.4, 4), dark); roof.position.set(0.2, 7.6, 0); roof.rotation.y = Math.PI / 4; roof.rotation.z = 0.06; roof.castShadow = true; g.add(roof);
+  const glow = new THREE.MeshBasicMaterial({ color: '#ffd76a' });
+  for (const [x, y] of [[-2.3, 4.2], [2.3, 4.2], [-2.3, 1.8], [2.3, 1.8]]) {
+    g.add(box(1.1, 1.2, 0.1, '#1a141f', x, y, 2.52)); const w = new THREE.Mesh(new THREE.PlaneGeometry(0.9, 1.0), glow); w.position.set(x, y, 2.58); g.add(w);
+    g.add(box(0.08, 1.0, 0.04, '#1a141f', x, y, 2.6)); g.add(box(0.9, 0.08, 0.04, '#1a141f', x, y, 2.6));
+  }
+  g.add(box(1.7, 2.7, 0.12, '#1a141f', 0, 1.35, 2.52));
+  const door = new THREE.Group(); door.position.set(-0.7, 0, 2.6);
+  const dp = box(1.4, 2.5, 0.1, '#7a3a2a', 0.7, 1.25, 0); door.add(dp);
+  door.add(box(0.12, 0.12, 0.12, '#ffd34d', 1.2, 1.25, 0.08));
+  g.add(door);
+  const inside = new THREE.Mesh(new THREE.PlaneGeometry(1.4, 2.5), new THREE.MeshBasicMaterial({ color: '#c9a7ff' })); inside.position.set(0, 1.25, 2.55); g.add(inside);
+  const clk = clockFace(0.7, '#d4af37'); clk.position.set(0, 3.6, 2.56); g.add(clk);
+  const sg = sign('אסור להיכנס!', 2.2, 0.55, { bg: '#fff', fg: '#b00020', size: 170, border: '#b00020' }); sg.position.set(0, 2.95, 2.6); g.add(sg);
+  for (let i = -5; i <= 5; i++) if (Math.abs(i) > 1) g.add(box(0.12, 1.0, 0.12, '#3a2a30', i * 0.75, 0.5, 5.2));
+  g.add(box(3.4, 0.08, 0.08, '#3a2a30', -2.6, 0.85, 5.2)); g.add(box(3.4, 0.08, 0.08, '#3a2a30', 2.6, 0.85, 5.2));
+  g.userData.door = door; g.userData.clocks = [clk];
+  return g;
+}
+
+function clockhouse(scene, opts) {
+  // מסדרון ארוך עם דלתות "שנה 1..10" ושעונים שרצים מהר
+  const L = 34;
+  const fl = new THREE.Mesh(new THREE.PlaneGeometry(6, L + 8), new THREE.MeshStandardMaterial({ map: canvasTex(128, 128, (g) => { for (let y = 0; y < 8; y++) for (let x = 0; x < 8; x++) { g.fillStyle = (x + y) % 2 ? '#3b2a4a' : '#5a4470'; g.fillRect(x * 16, y * 16, 16, 16); } }, [4, 20]), roughness: 0.8 }));
+  fl.rotation.x = -Math.PI / 2; fl.position.z = -L / 2 + 2; fl.receiveShadow = true; scene.add(fl);
+  const wallM = mat('#4a3a5e');
+  for (const x of [-3, 3]) { const w = new THREE.Mesh(new THREE.BoxGeometry(0.2, 6, L + 8), wallM); w.position.set(x, 3, -L / 2 + 2); scene.add(w); }
+  const ceil = new THREE.Mesh(new THREE.BoxGeometry(6.2, 0.2, L + 8), mat('#2a2036')); ceil.position.set(0, 6, -L / 2 + 2); scene.add(ceil);
+  const clocks = [];
+  for (let i = 0; i < 10; i++) {
+    const z = -2 - i * 3.2, side = i % 2 ? 1 : -1;
+    const fr = box(0.15, 2.7, 1.6, '#1a141f', side * 2.9, 1.35, z); scene.add(fr);
+    const d = box(0.1, 2.5, 1.4, ['#7a3a2a', '#2f6fd6', '#2fae6a', '#c9a24a', '#9b3fc4'][i % 5], side * 2.85, 1.25, z); scene.add(d);
+    const sg = sign('שנה ' + (i + 1), 1.4, 0.45, { bg: '#f6eedb', fg: '#3a2a1a', size: 170, border: '#3a2a1a' });
+    sg.position.set(side * 2.78, 2.95, z); sg.rotation.y = -side * Math.PI / 2; scene.add(sg);
+    for (const dz of [-1.3, 1.3]) {
+      const c = clockFace(0.32 + ((i * 7 + dz * 3) % 3) * 0.06); c.position.set(-side * 2.88, 3.2 + (i % 3) * 0.5, z + dz); c.rotation.y = side * Math.PI / 2; scene.add(c); clocks.push(c);
+    }
+    const lamp = new THREE.PointLight('#c9a7ff', 3, 7); lamp.position.set(0, 5.2, z); scene.add(lamp);
+  }
+  // דלת הכניסה מאחור (מאיפה שנכנסים)
+  scene.add(box(1.7, 2.7, 0.12, '#1a141f', 0, 1.35, 3.0)); const ent = new THREE.Mesh(new THREE.PlaneGeometry(1.4, 2.5), new THREE.MeshBasicMaterial({ color: '#ffe9b0' })); ent.position.set(0, 1.25, 2.93); ent.rotation.y = Math.PI; scene.add(ent);
+  scene.userData.clocks = clocks;
+}
+
 function juiceMachine() {
   const g = new THREE.Group();
   g.add(box(2.2, 2.0, 1.4, '#e23d5b', 0, 1.0, 0, 0.1));
@@ -688,6 +756,8 @@ export function propMesh(p) {
     case 'drone': return drone();
     case 'remote': return remote();
     case 'juicemachine': return juiceMachine();
+    case 'oldhouse': return oldHouse(p);
+    case 'clock': return clockFace(p.r || 0.5);
     case 'tv': return tvSet(p.state);
     case 'crt': return crt();
     case 'couch': return couch(p.color);
@@ -700,12 +770,12 @@ export function propMesh(p) {
   }
 }
 
-export const SETS = { street, kitchen, classroom, dentist, bedroom, stairwell, livingroom, tvworld };
+export const SETS = { street, kitchen, classroom, dentist, bedroom, stairwell, livingroom, tvworld, clockhouse };
 export { screenTex };
 
 export function buildSet(scene, name, time, opts = {}) {
   const indoor = ['kitchen', 'classroom', 'dentist', 'bedroom', 'livingroom'].includes(name);
-  lights(scene, name === 'stairwell' ? 'stairs' : name === 'tvworld' ? 'tvworld' : indoor ? (time === 'night' ? 'indoorNight' : 'indoor') : time);
+  lights(scene, name === 'stairwell' ? 'stairs' : name === 'tvworld' ? 'tvworld' : name === 'clockhouse' ? 'clockhouse' : indoor ? (time === 'night' ? 'indoorNight' : 'indoor') : time);
   if (scene.fog && opts.fogNear != null) { scene.fog.near = opts.fogNear; scene.fog.far = opts.fogFar ?? scene.fog.far; }
   scene.traverse((o) => { if (o.isLight) o.layers.enableAll(); });
   const fn = SETS[name];

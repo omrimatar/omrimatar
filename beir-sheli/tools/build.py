@@ -179,7 +179,7 @@ def build_timeline(ep_dir, ep, cast, cache_dir, lex=None):
             elif li > 0:
                 cursor += ln.get("gap", d["gap"])
             lines.append({"who": who, "text": ln["text"], "t": cursor, "dur": dur, "words": words, "offset": offset,
-                          "vo": ln.get("vo", who == narrator), "path": path, "gain": ln.get("gain", 0)})
+                          "vo": ln.get("vo", who == narrator), "path": path, "gain": ln.get("gain", 0), "echo": ln.get("echo", False)})
             cursor += dur
         dur = shot.get("dur")
         if dur is None:
@@ -199,7 +199,7 @@ def build_timeline(ep_dir, ep, cast, cache_dir, lex=None):
                 e = ln["t"] + (groups[gi + 1][0]["s"] if gi + 1 < len(groups) else ln["dur"] + 0.2)
                 captions.append({"text": " ".join(x["w"] for x in g), "s": s, "e": min(e, shot["_dur"]),
                                  "style": "vo" if ln["vo"] else "say", "who": cast.get(ln["who"], {}).get("name", "")})
-            voices.append((ln["path"], t_global + ln["t"] - ln["offset"], ln["gain"]))
+            voices.append((ln["path"], t_global + ln["t"] - ln["offset"], ln["gain"], ln["echo"]))
 
         # 3) שחקנים
         actors = []
@@ -287,6 +287,8 @@ def build_timeline(ep_dir, ep, cast, cache_dir, lex=None):
                     f[key] = T(f[key])
             if "dur" in f and isinstance(f["dur"], str):
                 f["dur"] = T(f["dur"]) - f.get("at", 0)
+            if typ == "yarn" and "vanishAt" in f:
+                f["vanishAt"] = T(f["vanishAt"])
             if typ == "blackout" and isinstance(f.get("eyesOff"), dict):
                 f["eyesOff"] = {k: T(v) for k, v in f["eyesOff"].items()}
             if typ == "freeze":  # הקפאת זמן: צליל, הבזק ושחרור
@@ -312,7 +314,8 @@ def build_timeline(ep_dir, ep, cast, cache_dir, lex=None):
             "props": [dict(p, **({"screen": [[n, T(t)] for n, t in p["screen"]]} if isinstance(p.get("screen"), list) else {}),
                            **({"move": [[m[0], m[1], m[2], T(m[3])] for m in p["move"]]} if isinstance(p.get("move"), list) else {}),
                            **({"closeAt": T(p["closeAt"])} if "closeAt" in p else {}),
-                           **({"texts": [[v, T(t)] for v, t in p["texts"]]} if isinstance(p.get("texts"), list) else {}))
+                           **({"texts": [[v, T(t)] for v, t in p["texts"]]} if isinstance(p.get("texts"), list) else {}),
+                           **({"open": [[T(a), T(b)] for a, b in p["open"]]} if isinstance(p.get("open"), list) else {}))
                       for p in shot.get("props", [])], "captions": captions, "card": shot.get("card"),
         })
         t_global += shot["_dur"]

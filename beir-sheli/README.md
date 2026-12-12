@@ -21,6 +21,10 @@ out/01-rikud-shekel.mp4                 ← הסרטון המוכן
 | 1 | בעיר שלי יש חוק: על כל ריקוד פורטנייט – מקבלים שקל | `episodes/01-rikud-shekel` |
 | 2 | בעיר שלי, מי שאומר "עוד חמש דקות" – הזמן עוצר | `episodes/02-od-hamesh-dakot` |
 | 3 | בעיר שלי, מי שמפסיד במשחק – בא לבית הספר כבננה | `episodes/03-banana` |
+| 4–5 | המדרגות האינסופיות (חלק 1, חלק 2: החוט של איתי) | `episodes/04-madregot`, `episodes/05-madregot-2` |
+| 6 | בעיר שלי, אסור לראות טלוויזיה בחצות | `episodes/06-televizia` |
+| 7 | בעיר שלי, כל אחד נולד עם כפתור | `episodes/07-kaftor` |
+| 8–9 | הבית של עשר השנים (חלק 1, חלק 2: הקול של איתי) | `episodes/08-bayit`, `episodes/09-bayit-2` |
 
 רעיונות לפרקים הבאים: [`episodes/IDEAS.md`](episodes/IDEAS.md)
 
@@ -143,6 +147,12 @@ npm run preview     # ואז לפתוח את הקישור שמודפס
 `"sfx": [{"name": "whoosh", "at": 0, "gain": -6}]`. צלילים קיימים: `freeze` `unfreeze` `snore` `coin` `pop` `whoosh` `scratch` `impact` `boing` `ding` `cash` `tick` `splash` `stinger` `fail` `rise`.
 מוזיקת הרקע מתנמכת אוטומטית כשמדברים. `"music": false` בשוט משתיק אותה לרגע דרמטי.
 להאזנה לכל הצלילים: `python3 tools/audio.py build/sfx-test`.
+
+### יוטיוב: תזמון, קישורים ופלייליסטים
+- `python3 tools/youtube_upload.py --all --dry-run` מראה מתי כל פרק יעלה: ימים א'–ה' בשעה 15:00 שעון ישראל, פרק אחד ביום, לפי הסדר.
+- `python3 tools/youtube_upload.py --all` מעלה מתוזמן את כל מה שעוד לא עלה. הוא שומר ב-`youtube_state.json`, מעלה גם את התמונות הממוזערות, מוסיף לתיאור של כל חלק קישורים לחלקים האחרים בסדרה (לפי `"series"` בתסריט), ויוצר פלייליסט לכל סדרה ופלייליסט של כל הפרקים.
+- **חשוב:** בשורטס יוטיוב לא מאפשרת ללחוץ על קישורים בתיאור. כדי לקשר חלק 1 לחלק 2 בצורה לחיצה, מגדירים באפליקציה **"סרטון קשור" (Related video)**: ביוטיוב סטודיו או באפליקציה, עריכת השורט ← סרטון קשור ← בחירת החלק הבא.
+- הרשאה: טוקן OAuth עם `https://www.googleapis.com/auth/youtube`.
 
 ### תמונה ממוזערת ויוטיוב
 - `"thumbnail": {"at": 1.2, "shot": {...}}` בתסריט מגדיר שוט מיוחד לתמונה. מייצרים אותו עם `python3 tools/build.py episodes/<פרק> --thumbnail`, והתוצאה נשמרת ב-`out/<id>-thumbnail.jpg`.

@@ -201,6 +201,13 @@ function updateActors(s, t) {
     if (m.userData.clockFace && Array.isArray(p.texts)) { let tx = p.texts[0][0]; for (const [v, at] of p.texts) if (t >= at) tx = v; m.userData.clockFace.material.map = clockTex(tx); }
     if (m.userData.glow && Array.isArray(p.screen)) { let st = p.screen[0][0]; for (const [n, at] of p.screen) if (t >= at) st = n; m.userData.glow.visible = st !== 'off'; }
   }
+  const spinClocks = (list, speed) => list.forEach((c, i) => { const [h, m] = c.userData.hands; m.rotation.z = -t * speed * (1 + (i % 3) * 0.3); h.rotation.z = -t * speed / 12; });
+  if (s.scene.userData.clocks) spinClocks(s.scene.userData.clocks, s.shot.setOpts.clockSpeed ?? 6);
+  for (const { m, p } of s.propObjs) {
+    if (m.userData.clocks) spinClocks(m.userData.clocks, p.clockSpeed ?? 0.5);
+    if (m.userData.hands && !m.userData.clocks) spinClocks([m], p.clockSpeed ?? 2);
+    if (m.userData.door) { let open = 0; for (const [a, b] of p.open || []) if (t >= a) open = t < b ? clamp((t - a) / 0.5) : 1 - clamp((t - b) / 0.5); m.userData.door.rotation.y = -1.6 * open; }
+  }
   if (s.scene.userData.crts) { const fr = Math.floor(t * 24); s.scene.userData.crts.forEach((c, i) => c.userData.staticScreen.material.map.offset.set(((fr * 37 + i * 13) % 97) / 97, ((fr * 53 + i * 7) % 89) / 89)); }
   // מסכי מחשב לפי הזמן
   for (const { m, p } of s.propObjs) {
@@ -313,7 +320,9 @@ function updateFx(s, t, html) {
     if (clean.length < 2) { ym.visible = false; continue; }
     const curve = new THREE.CatmullRomCurve3(clean);
     ym.geometry.dispose();
-    ym.geometry = new THREE.TubeGeometry(curve, Math.min(400, clean.length * 4), f.radius || 0.025, 5, false);
+    let rad = f.radius || 0.025;
+    if (f.vanishAt != null && t >= f.vanishAt) { const k = 1 - clamp((t - f.vanishAt) / 0.8); if (k <= 0) { ym.visible = false; continue; } rad *= k; ym.material.emissive = new THREE.Color('#bfe3ff'); ym.material.emissiveIntensity = 1 - k; }
+    ym.geometry = new THREE.TubeGeometry(curve, Math.min(400, clean.length * 4), rad, 5, false);
   }
   // התזות
   for (const sp of s.splashes) {

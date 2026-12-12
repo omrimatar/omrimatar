@@ -1,0 +1,1330 @@
+{
+  "id": "08-bayit",
+  "title": "הבית של עשר השנים – חלק 1",
+  "narrator": "harel",
+  "fps": 30,
+  "music": true,
+  "musicStyle": "mystery",
+  "musicGain": -15,
+  "series": {
+    "id": "bayit",
+    "title": "הבית של עשר השנים",
+    "part": 1
+  },
+  "cast": {
+    "yoav": {
+      "name": "יואב",
+      "kind": "kid",
+      "skin": "#f5d2b5",
+      "hair": "short",
+      "hairColor": "#c98a3a",
+      "shirt": "#ff6b35",
+      "pants": "#2d3047",
+      "shoes": "#ffffff"
+    },
+    "yoavOld": {
+      "name": "יואב",
+      "kind": "adult",
+      "height": 1.02,
+      "skin": "#f5d2b5",
+      "hair": "short",
+      "hairColor": "#c98a3a",
+      "shirt": "#ff6b35",
+      "pants": "#2d3047",
+      "shoes": "#ffffff",
+      "mustache": true,
+      "voice": {
+        "name": "he-IL-AvriNeural",
+        "pitch": "-6Hz",
+        "rate": "+0%"
+      }
+    },
+    "yoavMom": {
+      "name": "אמא של יואב",
+      "kind": "adult",
+      "skin": "#c98f65",
+      "hair": "long",
+      "hairColor": "#111111",
+      "shirt": "#ffd23f",
+      "pants": "#1f2a44",
+      "shoes": "#222",
+      "voice": {
+        "name": "he-IL-HilaNeural",
+        "pitch": "+0Hz",
+        "rate": "+4%"
+      }
+    },
+    "harel18": {
+      "name": "הראל הגדול",
+      "kind": "adult",
+      "height": 1.04,
+      "skin": "#f3d3b9",
+      "hair": "messy",
+      "hairColor": "#3a2416",
+      "shirt": "#4f6f9f",
+      "pants": "#3a4660",
+      "shoes": "#2b2b30",
+      "freckles": true,
+      "thickBrows": true,
+      "voice": {
+        "name": "he-IL-AvriNeural",
+        "pitch": "+2Hz",
+        "rate": "+10%"
+      }
+    }
+  },
+  "looks": {
+    "harel": {
+      "bracelet": "#3a86ff"
+    },
+    "itay": {
+      "bracelet": "#3a86ff"
+    }
+  },
+  "youtube": {
+    "categoryId": "1",
+    "privacyStatus": "public",
+    "madeForKids": true,
+    "language": "he",
+    "title": "בעיר שלי, מי שנכנס לבית הזה – יוצא גדול בעשר שנים 🏚️⏰ (חלק 1) #shorts",
+    "description": "בעיר שלי יש בית אחד שאסור להיכנס אליו. מי שנכנס – יוצא אחרי עשר דקות… אבל מבוגר בעשר שנים! ⏰\nהראל רצה לגלות מה קורה שם בפנים, ואיתי קשר לו חוט… אבל החוט נעלם 😱\n\nמה לדעתכם קורה בחדר העשירי? 👇\nעשו סאב לחלק 2!\n\n#בעירשלי #shorts #הביתשלעשרהשנים #מסתורין #אחים #אנימציה #ילדים",
+    "tags": [
+      "בעיר שלי",
+      "הבית של עשר השנים",
+      "מסתורין",
+      "אחים",
+      "אנימציה",
+      "סרטון לילדים",
+      "shorts",
+      "הראל",
+      "איתי",
+      "חלק 1"
+    ]
+  },
+  "shots": [
+    {
+      "set": "street",
+      "time": "sunset",
+      "setOpts": {
+        "gap": [
+          -5.8,
+          5.8
+        ],
+        "bunting": false
+      },
+      "name": "פתיחה – יואב נכנס",
+      "lines": [
+        {
+          "text": "בעיר שלי יש בית אחד שאסור להיכנס אליו."
+        }
+      ],
+      "lead": 0.3,
+      "tail": 0.4,
+      "props": [
+        {
+          "type": "oldhouse",
+          "at": [
+            0,
+            -6.5
+          ],
+          "open": [
+            [
+              1.6,
+              3.4
+            ]
+          ]
+        }
+      ],
+      "actors": [
+        {
+          "id": "yoav",
+          "at": [
+            0.3,
+            1.0
+          ],
+          "move": [
+            [
+              0.0,
+              -3.3,
+              2.9
+            ]
+          ],
+          "face": 180,
+          "anim": "walk",
+          "expr": "neutral",
+          "show": [
+            0,
+            3.0
+          ]
+        }
+      ],
+      "camera": {
+        "keys": [
+          {
+            "t": 0,
+            "pos": [
+              0,
+              2.2,
+              7.5
+            ],
+            "look": [
+              0,
+              3.0,
+              -4
+            ],
+            "fov": 56
+          },
+          {
+            "t": "end",
+            "pos": [
+              0,
+              2.0,
+              6.2
+            ],
+            "look": [
+              0,
+              2.6,
+              -4
+            ],
+            "fov": 54
+          }
+        ]
+      },
+      "sfx": [
+        {
+          "name": "creak",
+          "at": 1.6,
+          "gain": -4
+        }
+      ]
+    },
+    {
+      "set": "street",
+      "time": "sunset",
+      "setOpts": {
+        "gap": [
+          -5.8,
+          5.8
+        ],
+        "bunting": false
+      },
+      "name": "עשר דקות – יוצא מבוגר",
+      "lines": [
+        {
+          "text": "מי שנכנס – יוצא אחרי עשר דקות… אבל מבוגר בעשר שנים.",
+          "at": 0.3
+        },
+        {
+          "who": "yoavMom",
+          "text": "יואב?!",
+          "gap": 0.4
+        },
+        {
+          "who": "yoavOld",
+          "text": "מה? הייתי שם רק עשר דקות.",
+          "gap": 0.25
+        }
+      ],
+      "tail": 0.7,
+      "props": [
+        {
+          "type": "oldhouse",
+          "at": [
+            0,
+            -6.5
+          ],
+          "open": [
+            [
+              2.6,
+              4.2
+            ]
+          ]
+        }
+      ],
+      "actors": [
+        {
+          "id": "yoavMom",
+          "at": [
+            -1.3,
+            0.4
+          ],
+          "face": [
+            [
+              160,
+              0
+            ],
+            [
+              "yoavOld",
+              3.4
+            ]
+          ],
+          "anim": [
+            [
+              "idle",
+              0
+            ],
+            [
+              "surprised",
+              "L1"
+            ]
+          ],
+          "expr": [
+            [
+              "worried",
+              0
+            ],
+            [
+              "shock",
+              "L1"
+            ]
+          ]
+        },
+        {
+          "id": "yoavOld",
+          "at": [
+            0.0,
+            -3.4
+          ],
+          "move": [
+            [
+              0.2,
+              -0.6,
+              4.1
+            ]
+          ],
+          "face": [
+            [
+              0,
+              0
+            ],
+            [
+              "yoavMom",
+              4.2
+            ]
+          ],
+          "anim": [
+            [
+              "walk",
+              0
+            ],
+            [
+              "shrug",
+              "L2"
+            ]
+          ],
+          "expr": [
+            [
+              "neutral",
+              0
+            ],
+            [
+              "surprised",
+              "L2"
+            ]
+          ],
+          "show": [
+            2.7,
+            99
+          ]
+        }
+      ],
+      "camera": {
+        "keys": [
+          {
+            "t": 0,
+            "pos": [
+              0.2,
+              2.1,
+              4.8
+            ],
+            "look": [
+              0,
+              2.0,
+              -3.5
+            ],
+            "fov": 54
+          },
+          {
+            "t": "end",
+            "pos": [
+              0,
+              1.9,
+              3.6
+            ],
+            "look": [
+              -0.4,
+              1.6,
+              -0.8
+            ],
+            "fov": 52
+          }
+        ]
+      },
+      "fx": [
+        {
+          "type": "timer",
+          "from": 0,
+          "to": 600,
+          "at": 0.2,
+          "dur": 2.4,
+          "until": 99
+        }
+      ],
+      "sfx": [
+        {
+          "name": "rewind",
+          "at": 0.4,
+          "gain": -10
+        },
+        {
+          "name": "creak",
+          "at": 2.6,
+          "gain": -4
+        },
+        {
+          "name": "stinger",
+          "at": "L1",
+          "gain": -4
+        }
+      ]
+    },
+    {
+      "name": "אבל אני רוצה לגלות",
+      "set": "street",
+      "time": "sunset",
+      "setOpts": {
+        "gap": [
+          -5.8,
+          5.8
+        ],
+        "bunting": false
+      },
+      "music": false,
+      "lines": [
+        {
+          "text": "אבל אני רוצה לגלות מה קורה שם בפנים."
+        }
+      ],
+      "lead": 0.35,
+      "tail": 0.4,
+      "actors": [
+        {
+          "id": "harel",
+          "at": [
+            0,
+            0
+          ],
+          "anim": "idle",
+          "expr": [
+            [
+              "smug",
+              0
+            ],
+            [
+              "determined",
+              "W0.2"
+            ]
+          ]
+        }
+      ],
+      "camera": {
+        "keys": [
+          {
+            "t": 0,
+            "pos": [
+              0,
+              2.0,
+              3.6
+            ],
+            "look": "harel",
+            "fov": 48
+          },
+          {
+            "t": "W0.2",
+            "pos": [
+              0,
+              2.0,
+              2.9
+            ],
+            "look": "harel",
+            "fov": 48
+          },
+          {
+            "t": "W0.2+0.15",
+            "pos": [
+              0,
+              2.05,
+              1.9
+            ],
+            "look": "harel",
+            "fov": 46
+          },
+          {
+            "t": "end",
+            "pos": [
+              0,
+              2.05,
+              1.75
+            ],
+            "look": "harel",
+            "fov": 46
+          }
+        ]
+      },
+      "sfx": [
+        {
+          "name": "scratch",
+          "at": 0,
+          "gain": -2
+        },
+        {
+          "name": "stinger",
+          "at": "W0.2",
+          "gain": 0
+        }
+      ],
+      "fx": [
+        {
+          "type": "shake",
+          "at": "W0.2",
+          "dur": 0.35,
+          "amp": 0.05
+        }
+      ]
+    },
+    {
+      "set": "street",
+      "time": "sunset",
+      "setOpts": {
+        "gap": [
+          -5.8,
+          5.8
+        ],
+        "bunting": false
+      },
+      "name": "איתי קושר חוט",
+      "lines": [
+        {
+          "who": "itay",
+          "text": "כמו במדרגות. אם משהו קורה – אני מושך."
+        },
+        {
+          "who": "harel",
+          "vo": false,
+          "text": "עשר דקות. לא יותר.",
+          "gap": 0.25
+        }
+      ],
+      "lead": 0.3,
+      "tail": 2.4,
+      "props": [
+        {
+          "type": "oldhouse",
+          "at": [
+            0,
+            -6.5
+          ],
+          "open": [
+            [
+              "L1.end+0.3",
+              99
+            ]
+          ]
+        }
+      ],
+      "actors": [
+        {
+          "id": "itay",
+          "at": [
+            -0.6,
+            1.7
+          ],
+          "face": [
+            [
+              135,
+              0
+            ],
+            [
+              150,
+              "L1.end+0.5"
+            ]
+          ],
+          "hold": "yarnball",
+          "anim": [
+            [
+              "talk",
+              0
+            ],
+            [
+              "idle",
+              "L0.end"
+            ],
+            [
+              "hold",
+              "L1.end"
+            ]
+          ],
+          "expr": [
+            [
+              "determined",
+              0
+            ],
+            [
+              "worried",
+              "L1.end"
+            ]
+          ]
+        },
+        {
+          "id": "harel",
+          "at": [
+            0.5,
+            1.6
+          ],
+          "move": [
+            [
+              0.5,
+              1.6,
+              "L1.end+0.2"
+            ],
+            [
+              0.0,
+              -1.6,
+              "L1.end+1.6"
+            ],
+            [
+              0.0,
+              -3.5,
+              "L1.end+2.4"
+            ]
+          ],
+          "face": [
+            [
+              225,
+              0
+            ],
+            [
+              180,
+              "L1.end+0.2"
+            ]
+          ],
+          "anim": [
+            [
+              "idle",
+              0
+            ],
+            [
+              "walk",
+              "L1.end+0.2"
+            ]
+          ],
+          "expr": "determined",
+          "show": [
+            0,
+            "L1.end+2.3"
+          ]
+        }
+      ],
+      "camera": {
+        "keys": [
+          {
+            "t": 0,
+            "pos": [
+              0.0,
+              1.8,
+              -0.75
+            ],
+            "look": [
+              0,
+              1.5,
+              1.6
+            ],
+            "fov": 68
+          },
+          {
+            "t": "L1.end+0.15",
+            "pos": [
+              0.0,
+              1.8,
+              -0.7
+            ],
+            "look": [
+              0,
+              1.5,
+              1.6
+            ],
+            "fov": 68
+          },
+          {
+            "t": "L1.end+0.2",
+            "pos": [
+              0,
+              2.0,
+              5.0
+            ],
+            "look": [
+              0,
+              1.6,
+              0.0
+            ],
+            "fov": 52
+          },
+          {
+            "t": "end",
+            "pos": [
+              0,
+              2.2,
+              4.0
+            ],
+            "look": [
+              0,
+              1.8,
+              -3.0
+            ],
+            "fov": 52
+          }
+        ]
+      },
+      "fx": [
+        {
+          "type": "yarn",
+          "on": "harel",
+          "from": 0,
+          "anchor": [
+            -0.35,
+            0.95,
+            1.95
+          ],
+          "attach": "hand",
+          "radius": 0.03
+        },
+        {
+          "type": "timer",
+          "from": 0,
+          "to": 0,
+          "at": "L1.end+2.3",
+          "dur": 0.1
+        }
+      ],
+      "sfx": [
+        {
+          "name": "creak",
+          "at": "L1.end+0.3",
+          "gain": -4
+        }
+      ]
+    },
+    {
+      "name": "בפנים – והחוט נעלם",
+      "set": "clockhouse",
+      "setOpts": {
+        "clockSpeed": 7
+      },
+      "lines": [
+        {
+          "text": "בפנים היו שעונים בכל מקום. וכל דלת… הייתה שנה."
+        },
+        {
+          "text": "ואז… החוט נעלם.",
+          "gap": 1.2
+        }
+      ],
+      "lead": 0.3,
+      "tail": 1.2,
+      "actors": [
+        {
+          "id": "harel",
+          "at": [
+            0,
+            2.3
+          ],
+          "move": [
+            [
+              0.1,
+              -3.6,
+              "L0.end"
+            ]
+          ],
+          "face": [
+            [
+              180,
+              0
+            ],
+            [
+              0,
+              "L0.end+0.3"
+            ]
+          ],
+          "anim": [
+            [
+              "walk",
+              0
+            ],
+            [
+              "lookAround",
+              "L0.end"
+            ],
+            [
+              "surprised",
+              "L1"
+            ]
+          ],
+          "expr": [
+            [
+              "worried",
+              0
+            ],
+            [
+              "neutral",
+              "L0.end"
+            ],
+            [
+              "shock",
+              "L1"
+            ]
+          ]
+        }
+      ],
+      "camera": {
+        "keys": [
+          {
+            "t": 0,
+            "pos": [
+              0.6,
+              2.2,
+              -9.0
+            ],
+            "look": [
+              0,
+              1.5,
+              0.5
+            ],
+            "fov": 52
+          },
+          {
+            "t": "L0.end",
+            "pos": [
+              0.5,
+              2.0,
+              -7.6
+            ],
+            "look": [
+              0,
+              1.5,
+              -2.5
+            ],
+            "fov": 52
+          },
+          {
+            "t": "L0.end+0.05",
+            "pos": [
+              0.5,
+              1.9,
+              1.6
+            ],
+            "look": [
+              0.05,
+              1.4,
+              -3.6
+            ],
+            "fov": 50
+          },
+          {
+            "t": "end",
+            "pos": [
+              0.4,
+              1.85,
+              0.9
+            ],
+            "look": [
+              0.05,
+              1.45,
+              -3.6
+            ],
+            "fov": 48
+          }
+        ]
+      },
+      "fx": [
+        {
+          "type": "yarn",
+          "on": "harel",
+          "from": 0,
+          "anchor": [
+            0,
+            1.0,
+            2.85
+          ],
+          "attach": "hand",
+          "radius": 0.03,
+          "vanishAt": "L1"
+        },
+        {
+          "type": "splash",
+          "on": "harel",
+          "at": "L1",
+          "color": "#bfe3ff"
+        }
+      ],
+      "sfx": [
+        {
+          "name": "tick",
+          "at": 0.3,
+          "gain": -6
+        },
+        {
+          "name": "tick",
+          "at": 1.3,
+          "gain": -6
+        },
+        {
+          "name": "rise",
+          "at": "L1-0.3",
+          "gain": -6
+        },
+        {
+          "name": "heartbeat",
+          "at": "L1+0.4",
+          "gain": -2
+        }
+      ]
+    },
+    {
+      "set": "street",
+      "time": "sunset",
+      "setOpts": {
+        "gap": [
+          -5.8,
+          5.8
+        ],
+        "bunting": false
+      },
+      "name": "בחוץ – החוט נופל",
+      "lines": [
+        {
+          "who": "itay",
+          "text": "הראל?!",
+          "at": 1.4
+        }
+      ],
+      "tail": 1.4,
+      "props": [
+        {
+          "type": "oldhouse",
+          "at": [
+            0,
+            -6.5
+          ],
+          "open": [
+            [
+              0,
+              99
+            ]
+          ]
+        }
+      ],
+      "actors": [
+        {
+          "id": "itay",
+          "at": [
+            -0.2,
+            -0.4
+          ],
+          "face": 170,
+          "anim": [
+            [
+              "pull",
+              0
+            ],
+            [
+              "surprised",
+              1.0
+            ],
+            [
+              "shout",
+              "L0"
+            ]
+          ],
+          "expr": [
+            [
+              "determined",
+              0
+            ],
+            [
+              "shock",
+              1.0
+            ]
+          ],
+          "anchor": null
+        }
+      ],
+      "camera": {
+        "keys": [
+          {
+            "t": 0,
+            "pos": [
+              0.7,
+              1.5,
+              -2.7
+            ],
+            "look": [
+              -0.2,
+              1.2,
+              -0.4
+            ],
+            "fov": 52
+          },
+          {
+            "t": "end",
+            "pos": [
+              0.6,
+              1.45,
+              -2.4
+            ],
+            "look": [
+              -0.2,
+              1.25,
+              -0.4
+            ],
+            "fov": 50
+          }
+        ]
+      },
+      "fx": [
+        {
+          "type": "yarn",
+          "on": "itay",
+          "from": 0,
+          "anchor": [
+            0.0,
+            1.0,
+            -3.0
+          ],
+          "attach": "hand",
+          "radius": 0.03,
+          "vanishAt": 0.8
+        },
+        {
+          "type": "timer",
+          "from": 180,
+          "to": 181,
+          "at": 0,
+          "dur": 1
+        }
+      ],
+      "sfx": [
+        {
+          "name": "pop",
+          "at": 0.8,
+          "gain": -6
+        }
+      ]
+    },
+    {
+      "name": "החדר העשירי – פוגש את עצמו",
+      "set": "clockhouse",
+      "setOpts": {
+        "clockSpeed": 7
+      },
+      "lines": [
+        {
+          "who": "harel",
+          "vo": false,
+          "text": "מי… אתה?",
+          "at": 1.4
+        },
+        {
+          "who": "harel18",
+          "text": "אני אתה. ואני מחכה לך כבר עשר שנים.",
+          "gap": 0.4
+        }
+      ],
+      "tail": 1.4,
+      "actors": [
+        {
+          "id": "harel",
+          "at": [
+            -0.5,
+            -24.0
+          ],
+          "move": [
+            [
+              -0.55,
+              -27.4,
+              1.3
+            ]
+          ],
+          "face": [
+            [
+              180,
+              0
+            ],
+            [
+              145,
+              1.3
+            ]
+          ],
+          "anim": [
+            [
+              "walk",
+              0
+            ],
+            [
+              "idle",
+              1.3
+            ],
+            [
+              "surprised",
+              "L1.end"
+            ]
+          ],
+          "expr": [
+            [
+              "worried",
+              0
+            ],
+            [
+              "shock",
+              "L1.end"
+            ]
+          ]
+        },
+        {
+          "id": "harel18",
+          "at": [
+            1.0,
+            -29.8
+          ],
+          "face": [
+            [
+              "harel",
+              0
+            ]
+          ],
+          "anim": [
+            [
+              "idle",
+              0
+            ],
+            [
+              "talk",
+              "L1"
+            ],
+            [
+              "idle",
+              "L1.end"
+            ]
+          ],
+          "expr": [
+            [
+              "neutral",
+              0
+            ],
+            [
+              "smile",
+              "L1"
+            ]
+          ]
+        }
+      ],
+      "camera": {
+        "keys": [
+          {
+            "t": 0,
+            "pos": [
+              -1.1,
+              2.1,
+              -22.0
+            ],
+            "look": [
+              0.3,
+              1.7,
+              -29.5
+            ],
+            "fov": 50
+          },
+          {
+            "t": "L1.end+0.2",
+            "pos": [
+              -1.2,
+              2.0,
+              -24.6
+            ],
+            "look": [
+              0.6,
+              1.8,
+              -29.6
+            ],
+            "fov": 48
+          },
+          {
+            "t": "L1.end+0.25",
+            "pos": [
+              0.6,
+              1.85,
+              -30.2
+            ],
+            "look": [
+              -0.55,
+              1.45,
+              -27.4
+            ],
+            "fov": 46
+          },
+          {
+            "t": "end",
+            "pos": [
+              0.5,
+              1.85,
+              -29.6
+            ],
+            "look": [
+              -0.55,
+              1.5,
+              -27.4
+            ],
+            "fov": 44
+          }
+        ]
+      },
+      "sfx": [
+        {
+          "name": "stinger",
+          "at": "L1",
+          "gain": -2
+        },
+        {
+          "name": "heartbeat",
+          "at": "L1.end+0.3",
+          "gain": 0
+        }
+      ]
+    },
+    {
+      "name": "כרטיס סיום – סאב לחלק 2",
+      "card": {
+        "title": "בעיר שלי",
+        "sub": "עשו סאב לחלק 2!",
+        "text": "מה לדעתכם קורה בחדר העשירי?"
+      },
+      "dur": 3.0,
+      "sfx": [
+        {
+          "name": "pop",
+          "at": 0.05,
+          "gain": -2
+        }
+      ]
+    }
+  ],
+  "thumbnail": {
+    "at": 1.2,
+    "shot": {
+      "set": "street",
+      "time": "sunset",
+      "setOpts": {
+        "gap": [
+          -5.8,
+          5.8
+        ],
+        "bunting": false
+      },
+      "name": "תמונה ממוזערת",
+      "dur": 2.0,
+      "props": [
+        {
+          "type": "oldhouse",
+          "at": [
+            0,
+            -6.5
+          ],
+          "open": [
+            [
+              0,
+              99
+            ]
+          ]
+        }
+      ],
+      "actors": [
+        {
+          "id": "harel",
+          "at": [
+            0.45,
+            0.4
+          ],
+          "face": [
+            [
+              -20,
+              0
+            ]
+          ],
+          "anim": "surprised",
+          "expr": "shock",
+          "phase": 0.5
+        },
+        {
+          "id": "itay",
+          "at": [
+            -0.65,
+            0.5
+          ],
+          "face": 25,
+          "hold": "yarnball",
+          "anim": "hold",
+          "expr": "worried",
+          "phase": 0.5
+        }
+      ],
+      "camera": {
+        "keys": [
+          {
+            "t": 0,
+            "pos": [
+              0,
+              1.8,
+              3.8
+            ],
+            "look": [
+              0,
+              2.2,
+              -2
+            ],
+            "fov": 56
+          }
+        ]
+      },
+      "fx": [
+        {
+          "type": "timer",
+          "from": 600,
+          "to": 600,
+          "at": 0,
+          "dur": 0.1
+        },
+        {
+          "type": "text",
+          "style": "label",
+          "text": "בעיר שלי יש בית…",
+          "at": 0,
+          "dur": 9,
+          "x": 0.5,
+          "y": 0.185,
+          "rot": -3,
+          "size": 44
+        },
+        {
+          "type": "text",
+          "style": "comic",
+          "text": "10 דקות = 10 שנים!",
+          "at": 0,
+          "dur": 9,
+          "x": 0.5,
+          "y": 0.26,
+          "rot": -4,
+          "size": 52
+        }
+      ]
+    }
+  }
+}

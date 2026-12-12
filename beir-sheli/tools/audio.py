@@ -351,8 +351,15 @@ def mix(duration, voices, sfx_events, music_spans, out_wav, music_gain_db=-17, m
         if i < n:
             buf[i:j] += sig[: j - i] * g
 
-    for path, t, g in voices:
-        add(vo, load_audio(path), t, db(g))
+    for v in voices:
+        path, t, g = v[:3]
+        sig = load_audio(path)
+        if len(v) > 3 and v[3]:  # הד: קול רחוק שמהדהד במסדרון
+            sig = _filt(sig, "lowpass", 2500)
+            for k, (dl, dg) in enumerate(((0.0, -3), (0.23, -9), (0.47, -14), (0.72, -19))):
+                add(vo, sig, t + dl, db(g + dg))
+            continue
+        add(vo, sig, t, db(g))
     cache = {}
     for name, t, g in sfx_events:
         if name not in SFX:
