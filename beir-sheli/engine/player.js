@@ -1,7 +1,7 @@
 // נגן הפרק: טוען timeline.json ומצייר כל רגע בזמן t (דטרמיניסטי – אותו t תמיד אותה תמונה).
 import * as THREE from 'three';
 import { makeCharacter, poseAt, applyPose, setFace } from './characters.js';
-import { buildSet, propMesh, coinMesh, pillow, screenTex } from './sets.js';
+import { buildSet, propMesh, coinMesh, pillow, screenTex, clockTex } from './sets.js';
 
 const params = new URLSearchParams(location.search);
 const EP = params.get('ep');
@@ -132,7 +132,7 @@ function headPoint(s, id) {
 }
 
 function activeFreeze(s, t) {
-  return s.shot.fx.find((f) => f.type === 'freeze' && t >= f.from && t < f.to) || null;
+  return s.shot.fx.find((f) => (f.type === 'freeze' || f.type === 'mono') && t >= f.from && t < f.to) || null;
 }
 
 function yawFor(s, a, v, x, z) {
@@ -150,7 +150,8 @@ function updateActors(s, t) {
   for (const [id, a] of s.actors) {
     const sp = a.spec;
     // דמות קפואה – הזמן שלה עוצר ברגע ההקפאה
-    const frozen = fz && !(fz.except || []).includes(id);
+    const frozen = fz && fz.type === 'freeze' && !(fz.except || []).includes(id);
+    if (sp.show) a.obj.visible = t >= sp.show[0] && t < sp.show[1];
     const tt = frozen ? fz.from : t;
     const [x, z] = actorPos(a, tt);
     a.obj.position.set(x, sp.lift && sp.lift.length ? interpKeys(sp.lift, tt, sp.y || 0, sp.linear) : (sp.y || 0), z);
@@ -194,6 +195,11 @@ function updateActors(s, t) {
       m.userData.stream.scale.x = m.userData.stream.scale.z = 1 + 0.15 * Math.sin(t * 40);
     }
   }
+  for (const { m, p } of s.propObjs) {
+    if (m.userData.clockFace && Array.isArray(p.texts)) { let tx = p.texts[0][0]; for (const [v, at] of p.texts) if (t >= at) tx = v; m.userData.clockFace.material.map = clockTex(tx); }
+    if (m.userData.glow && Array.isArray(p.screen)) { let st = p.screen[0][0]; for (const [n, at] of p.screen) if (t >= at) st = n; m.userData.glow.visible = st !== 'off'; }
+  }
+  if (s.scene.userData.crts) { const fr = Math.floor(t * 24); s.scene.userData.crts.forEach((c, i) => c.userData.staticScreen.material.map.offset.set(((fr * 37 + i * 13) % 97) / 97, ((fr * 53 + i * 7) % 89) / 89)); }
   // מסכי מחשב לפי הזמן
   for (const { m, p } of s.propObjs) {
     if (m.userData.screen && Array.isArray(p.screen)) {
@@ -298,7 +304,8 @@ function updateFx(s, t, html) {
     const sp = a.spec;
     const yAt = (tt) => (sp.lift && sp.lift.length ? interpKeys(sp.lift, tt, sp.y || 0, sp.linear) : (sp.y || 0));
     for (let tt = t0; tt < t - 0.15; tt += 0.12) { const [x, z] = actorPos(a, tt); pts.push(new THREE.Vector3(x, yAt(tt) + 0.04, z)); }
-    const belt = a.obj.position.clone(); belt.y += 0.72 * a.obj.scale.y;
+    let belt = a.obj.position.clone(); belt.y += 0.72 * a.obj.scale.y;
+    if (f.attach === 'hand') { belt = new THREE.Vector3(); a.obj.userData.arms[0].userData.tip.getWorldPosition(belt); }
     pts.push(belt);
     const clean = [pts[0]]; for (const q of pts.slice(1)) if (q.distanceTo(clean[clean.length - 1]) > 0.06) clean.push(q);
     if (clean.length < 2) { ym.visible = false; continue; }
@@ -338,8 +345,25 @@ function updateFx(s, t, html) {
       const k = clamp((t - (f.at || 0)) / (f.dur || 1));
       const v = Math.max(0, Math.round(f.from + (f.to - f.from) * k));
       // ב-format "hm" הערך בדקות ומוצג כשעות:דקות
-      const mm = Math.floor(v / 60), ss = String(v % 60).padStart(2, '0');
+      let mm = Math.floor(v / 60), ss = String(v % 60).padStart(2, '0');
+      if (f.format === 'clock') { const c = ((v % 1440) + 1440) % 1440; mm = String(Math.floor(c / 60)).padStart(2, '0'); ss = String(c % 60).padStart(2, '0'); }
       html.push(`<div class="timer"><svg viewBox="0 0 40 40" width="44" height="44"><circle cx="20" cy="22" r="15" fill="#fff" stroke="#1d3b6e" stroke-width="4"/><rect x="16" y="2" width="8" height="5" rx="2" fill="#1d3b6e"/><line x1="20" y1="22" x2="20" y2="12" stroke="#e63946" stroke-width="3" stroke-linecap="round" transform="rotate(${-k * 360 * 3} 20 22)"/><circle cx="20" cy="22" r="2.5" fill="#1d3b6e"/></svg>${mm}:${ss}</div>`);
+    }
+    if (f.type === 'blackout' && t >= f.from && t < f.to) {
+      html.push('<div class="blackout"></div>');
+      for (const id of f.eyes || []) {
+        if (f.eyesOff && f.eyesOff[id] != null && t >= f.eyesOff[id]) continue;
+        const a = s.actors.get(id); if (!a) continue;
+        const hp = headPoint(s, id);
+        const right = new THREE.Vector3(Math.cos(a.obj.rotation.y), 0, -Math.sin(a.obj.rotation.y)).multiplyScalar(0.13 * a.obj.scale.x);
+        const [x1, y1] = project(hp.clone().add(right)), [x0, y0] = project(hp.clone().sub(right));
+        const sz = Math.max(8, Math.hypot(x1 - x0, y1 - y0) * 0.75);
+        const blink = ((t + (a.spec.phase || 0) * 1.3) % 2.6) < 0.12;
+        for (const [x, y] of [[x0, y0], [x1, y1]]) html.push(`<div class="eye" style="left:${x}px;top:${y - sz * 0.15}px;width:${sz}px;height:${blink ? 2 : sz * 1.25}px"><i style="width:${sz * 0.42}px;height:${sz * 0.42}px"></i></div>`);
+      }
+    }
+    if (f.type === 'tvframe' && t >= f.from && t < f.to) {
+      html.push('<div class="tvframe"><div class="scan"></div></div>');
     }
     if (f.type === 'rec' && t >= f.from && t < f.to) {
       const sec = Math.floor(t - f.from);
@@ -404,7 +428,7 @@ function renderAt(t) {
       }
     }
     if (fz) {
-      renderer.domElement.style.filter = FREEZE_FILTER;
+      renderer.domElement.style.filter = fz.type === 'mono' ? 'grayscale(1) contrast(1.12) brightness(0.95)' : FREEZE_FILTER;
       renderer2.domElement.style.display = 'block';
       const bg = cur.scene.background; cur.scene.background = null;
       // מעבר עומק של כל הסצנה (בלי צבע), כדי שחפצים שלפני הדמות יסתירו אותה

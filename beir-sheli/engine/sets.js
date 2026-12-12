@@ -52,6 +52,7 @@ const SKIES = {
   sunset: { sky: [[0, '#4b3c8f'], [0.45, '#ff7e79'], [0.8, '#ffc27a'], [1, '#ffe3a1']], hemi: ['#ffd8c0', '#5a4a6a', 1.35], sun: ['#ffb070', 2.2], sunPos: [-10, 5, 3], fog: '#ffb89a' },
   night: { sky: [[0, '#0a1030'], [1, '#2a3a7a']], hemi: ['#7080c0', '#202030', 0.9], sun: ['#a0b4ff', 0.9], sunPos: [5, 10, 5], fog: '#1a2450' },
   stairs: { sky: [[0, '#06070c'], [1, '#14161f']], hemi: ['#d8d2c4', '#2a2420', 1.25], sun: ['#fff0d0', 1.1], sunPos: [3, 40, 8], fog: '#0b0c12', fogNear: 7, fogFar: 26, noShadow: true },
+  tvworld: { sky: [[0, '#1a1a1a'], [0.6, '#4a4a4a'], [1, '#8a8a8a']], hemi: ['#dddddd', '#333333', 1.3], sun: ['#ffffff', 1.4], sunPos: [2, 12, 6], fog: '#6a6a6a', fogNear: 8, fogFar: 30 },
   indoorNight: { sky: [[0, '#0b1230'], [1, '#1d2a5a']], hemi: ['#8f9ee0', '#2a2a40', 1.15], sun: ['#9fb4ff', 0.9], sunPos: [-5, 8, 6], fog: null },
   indoor: { sky: [[0, '#cfd8ff'], [1, '#f2f2ff']], hemi: ['#ffffff', '#9a8a7a', 1.7], sun: ['#fff2e0', 2.0], sunPos: [4, 9, 7], fog: null },
 };
@@ -279,6 +280,28 @@ const SCREENS = {};
 function screenTex(state) {
   if (SCREENS[state]) return SCREENS[state];
   const t = canvasTex(512, 320, (g, W, H) => {
+    if (state === 'static') {
+      const img = g.createImageData(W, H); let sd = 99;
+      for (let i = 0; i < img.data.length; i += 4) { sd = (sd * 16807) % 2147483647; const v = sd % 256; img.data[i] = img.data[i + 1] = img.data[i + 2] = v; img.data[i + 3] = 255; }
+      g.putImageData(img, 0, 0); return;
+    }
+    if (state === 'show') { // תוכנית ילדים מצוירת: שמש, גבעות ויצור עגול
+      const gr = g.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, '#7fd3ff'); gr.addColorStop(1, '#e8f8ff'); g.fillStyle = gr; g.fillRect(0, 0, W, H);
+      g.fillStyle = '#ffe14d'; g.beginPath(); g.arc(W * 0.82, H * 0.22, 36, 0, Math.PI * 2); g.fill();
+      g.fillStyle = '#7ad957'; g.beginPath(); g.ellipse(W * 0.3, H * 1.05, W * 0.5, H * 0.45, 0, 0, Math.PI * 2); g.fill();
+      g.fillStyle = '#5cc24a'; g.beginPath(); g.ellipse(W * 0.85, H * 1.1, W * 0.45, H * 0.45, 0, 0, Math.PI * 2); g.fill();
+      g.fillStyle = '#ff6fae'; g.beginPath(); g.arc(W * 0.45, H * 0.56, 52, 0, Math.PI * 2); g.fill();
+      g.fillStyle = '#fff'; for (const x of [-18, 18]) { g.beginPath(); g.arc(W * 0.45 + x, H * 0.5, 13, 0, Math.PI * 2); g.fill(); }
+      g.fillStyle = '#111'; for (const x of [-15, 21]) { g.beginPath(); g.arc(W * 0.45 + x, H * 0.5, 6, 0, Math.PI * 2); g.fill(); }
+      g.strokeStyle = '#111'; g.lineWidth = 5; g.beginPath(); g.arc(W * 0.45, H * 0.58, 20, 0.2, Math.PI - 0.2); g.stroke();
+      return;
+    }
+    if (state === 'room') { // מבט מתוך הטלוויזיה אל סלון
+      g.fillStyle = '#e9d9b8'; g.fillRect(0, 0, W, H); g.fillStyle = '#b07a4a'; g.fillRect(0, H * 0.72, W, H * 0.28);
+      g.fillStyle = '#3fa39a'; g.fillRect(W * 0.18, H * 0.45, W * 0.64, H * 0.3); g.fillRect(W * 0.18, H * 0.32, W * 0.64, H * 0.16);
+      g.fillStyle = '#9fd3ff'; g.fillRect(W * 0.7, H * 0.08, W * 0.18, H * 0.2);
+      return;
+    }
     if (state === 'off') { g.fillStyle = '#0a0a0e'; g.fillRect(0, 0, W, H); g.fillStyle = 'rgba(255,255,255,.06)'; g.fillRect(40, 20, 120, H - 40); return; }
     if (state === 'win' || state === 'lose') {
       const win = state === 'win';
@@ -482,6 +505,85 @@ function drone() {
   return g;
 }
 
+// ---------- סלון ----------
+function tvSet(state) {
+  const g = new THREE.Group();
+  g.add(box(2.8, 0.55, 0.6, '#5b3a26', 0, 0.28, 0, 0.04));
+  g.add(box(2.5, 1.45, 0.1, '#15161b', 0, 1.5, -0.05, 0.03));
+  const t = screenTex(state || 'show'); if (state === 'static') { t.wrapS = t.wrapT = THREE.RepeatWrapping; }
+  const screen = new THREE.Mesh(new THREE.PlaneGeometry(2.36, 1.32), new THREE.MeshBasicMaterial({ map: t, toneMapped: false }));
+  screen.position.set(0, 1.5, 0.006); g.add(screen);
+  const glow = new THREE.PointLight('#a8d8ff', 3, 6); glow.position.set(0, 1.5, 1.0); g.add(glow);
+  g.userData.screen = screen; g.userData.glow = glow;
+  return g;
+}
+
+function crt() {
+  const g = new THREE.Group();
+  g.add(box(1.0, 0.85, 0.85, '#6f6a62', 0, 0.43, 0, 0.06));
+  const t = screenTex('static').clone(); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.needsUpdate = true;
+  const screen = new THREE.Mesh(new THREE.PlaneGeometry(0.78, 0.6), new THREE.MeshBasicMaterial({ map: t, toneMapped: false }));
+  screen.position.set(-0.05, 0.45, 0.431); g.add(screen);
+  for (const x of [0.38]) g.add(box(0.08, 0.08, 0.04, '#333', x, 0.6, 0.44));
+  g.userData.staticScreen = screen;
+  return g;
+}
+
+function couch(color = '#2f8f86') {
+  const g = new THREE.Group();
+  g.add(box(2.7, 0.45, 1.0, color, 0, 0.32, 0, 0.08));
+  g.add(box(2.7, 0.95, 0.28, color, 0, 0.75, -0.42, 0.08));
+  for (const x of [-1.28, 1.28]) g.add(box(0.25, 0.7, 1.0, color, x, 0.5, 0, 0.08));
+  for (const x of [-0.65, 0.65]) g.add(box(1.2, 0.14, 0.9, '#3aa39a', x, 0.6, 0.04, 0.06));
+  return g;
+}
+
+function digitalClock() {
+  const g = new THREE.Group();
+  g.add(box(1.0, 0.42, 0.08, '#1a1a1a', 0, 0, 0, 0.03));
+  const face = new THREE.Mesh(new THREE.PlaneGeometry(0.9, 0.34), new THREE.MeshBasicMaterial({ map: clockTex('23:59'), toneMapped: false }));
+  face.position.z = 0.045; g.add(face); g.userData.clockFace = face;
+  return g;
+}
+const CLOCKS = {};
+export function clockTex(txt) {
+  if (!CLOCKS[txt]) CLOCKS[txt] = canvasTex(256, 96, (g, W, H) => {
+    g.fillStyle = '#0a0606'; g.fillRect(0, 0, W, H);
+    g.font = '900 78px Rubik, monospace'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.direction = 'ltr';
+    g.shadowColor = '#ff2a2a'; g.shadowBlur = 14; g.fillStyle = '#ff3b3b'; g.fillText(txt, W / 2, H / 2 + 4);
+  });
+  return CLOCKS[txt];
+}
+
+function livingroom(scene, opts) {
+  const night = opts.time === 'night';
+  const back = room(scene, { wall: '#e8cfa8', wall2: '#f3e3c6' });
+  windowOn(scene, -3.6, 2.8, back + 0.1, 2.0, 1.6, night);
+  scene.add(box(4.2, 0.03, 2.8, '#c0504d', 0, 0.015, -1.2, 0.01));
+  const fr = box(1.1, 0.8, 0.05, '#7a4a2a', 3.4, 2.9, back + 0.1); scene.add(fr);
+  const pic = sign('משפחה', 0.95, 0.65, { bg: '#fff6e0', fg: '#7a4a2a', size: 200 }); pic.position.set(3.4, 2.9, back + 0.14); scene.add(pic);
+  // מנורה עומדת
+  scene.add(box(0.08, 2.2, 0.08, '#333', -4.6, 1.1, -3.2)); const shade = new THREE.Mesh(new THREE.ConeGeometry(0.45, 0.5, 20, 1, true), mat('#ffe3a3', { side: THREE.DoubleSide, emissive: '#ffcf70', emissiveIntensity: night ? 0.8 : 0.2 }));
+  shade.position.set(-4.6, 2.35, -3.2); scene.add(shade);
+  if (night) { const l = new THREE.PointLight('#ffcf8a', 5, 9); l.position.set(-4.6, 2.2, -3.2); scene.add(l); }
+}
+
+// ---------- ערוץ הנשכחים ----------
+function tvworld(scene, opts) {
+  const fl = new THREE.Mesh(new THREE.PlaneGeometry(80, 80), new THREE.MeshStandardMaterial({ map: canvasTex(128, 128, (g, W, H) => { for (let y = 0; y < 8; y++) for (let x = 0; x < 8; x++) { g.fillStyle = (x + y) % 2 ? '#3a3a3a' : '#5a5a5a'; g.fillRect(x * 16, y * 16, 16, 16); } }, [20, 20]), roughness: 0.9 }));
+  fl.rotation.x = -Math.PI / 2; fl.receiveShadow = true; scene.add(fl);
+  const rnd = seededRnd(opts.seed || 77);
+  const crts = [];
+  for (let i = 0; i < 34; i++) {
+    const side = i % 2 ? 1 : -1; const row = Math.floor(i / 2);
+    const x = side * (2.4 + rnd() * 3.5), z = -1 - row * 1.4 - rnd(), stack = Math.floor(rnd() * 3);
+    for (let k = 0; k <= stack; k++) { const c = crt(); c.position.set(x + (rnd() - 0.5) * 0.3, k * 0.86, z); c.rotation.y = -side * (0.3 + rnd() * 0.4); scene.add(c); crts.push(c); }
+  }
+  // טלוויזיה ענקית – השער
+  const big = tvSet(opts.portal || 'room'); big.scale.setScalar(2.2); big.position.set(0, 0, opts.portalZ ?? -9); scene.add(big);
+  scene.userData.crts = crts; scene.userData.portal = big;
+}
+
 function juiceMachine() {
   const g = new THREE.Group();
   g.add(box(2.2, 2.0, 1.4, '#e23d5b', 0, 1.0, 0, 0.1));
@@ -570,6 +672,10 @@ export function propMesh(p) {
     case 'drone': return drone();
     case 'remote': return remote();
     case 'juicemachine': return juiceMachine();
+    case 'tv': return tvSet(p.state);
+    case 'crt': return crt();
+    case 'couch': return couch(p.color);
+    case 'digitalclock': return digitalClock();
     case 'yarnball': return yarnBall(p.color);
     case 'door': { const g = new THREE.Group(); g.add(box(1.5, 2.6, 0.12, '#ffffff', 0, 1.3, 0)); g.add(box(1.25, 2.4, 0.14, p.color || '#b9794a', 0, 1.2, 0.03)); g.add(box(0.1, 0.1, 0.12, '#ffd34d', 0.45, 1.2, 0.12)); return g; }
     case 'bed': return bed(p.color);
@@ -578,12 +684,12 @@ export function propMesh(p) {
   }
 }
 
-export const SETS = { street, kitchen, classroom, dentist, bedroom, stairwell };
+export const SETS = { street, kitchen, classroom, dentist, bedroom, stairwell, livingroom, tvworld };
 export { screenTex };
 
 export function buildSet(scene, name, time, opts = {}) {
-  const indoor = ['kitchen', 'classroom', 'dentist', 'bedroom'].includes(name);
-  lights(scene, name === 'stairwell' ? 'stairs' : indoor ? (time === 'night' ? 'indoorNight' : 'indoor') : time);
+  const indoor = ['kitchen', 'classroom', 'dentist', 'bedroom', 'livingroom'].includes(name);
+  lights(scene, name === 'stairwell' ? 'stairs' : name === 'tvworld' ? 'tvworld' : indoor ? (time === 'night' ? 'indoorNight' : 'indoor') : time);
   if (scene.fog && opts.fogNear != null) { scene.fog.near = opts.fogNear; scene.fog.far = opts.fogFar ?? scene.fog.far; }
   scene.traverse((o) => { if (o.isLight) o.layers.enableAll(); });
   const fn = SETS[name];

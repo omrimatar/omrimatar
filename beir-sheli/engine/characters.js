@@ -194,6 +194,10 @@ export function makeCharacter(look) {
     for (const sx of [-0.22, 0.22]) for (const [y, h] of [[0.35, 0.9], [2.2, 0.6]]) { const l = box(0.03, h, 0.03, mat('#e0b020'), 0); l.position.set(sx, y, R - 0.01); torso.add(l); }
     head.position.z = 0.2;
   }
+  if (look.bracelet) { // צמיד חוט על יד שמאל
+    const br = new THREE.Mesh(new THREE.TorusGeometry(armW / 2 + 0.02, 0.035, 6, 20), mat(look.bracelet));
+    br.rotation.x = Math.PI / 2; br.position.y = -(torsoH - 0.12) + 0.36; arms[0].add(br);
+  }
   if (look.glasses) {
     const gm = mat('#1a1a1a');
     for (const s of [-1, 1]) {
@@ -288,6 +292,11 @@ export const ANIMS = {
   turnValve(t, g) { const p = ANIMS.idle(t, g); const w = sin(g * 7); p.armL = [-1.35 + 0.25 * w, 0, -0.15]; p.armR = [-1.35 - 0.25 * w, 0, 0.15]; p.torso[1] = 0.15 * w; p.torso[0] = 0.1; return p; },
   hug(t, g) { const p = ANIMS.idle(t, g); const k = Math.min(1, t * 4); p.armL = [-1.3 * k, -0.6 * k, 0.35 * k]; p.armR = [-1.3 * k, 0.6 * k, -0.35 * k]; p.head[2] = 0.15 * k; p.y = 0.03 * Math.abs(sin(g * 3)); return p; },
   offerHand(t, g) { const p = ANIMS.idle(t, g); p.armR = [-1.1, 0, -0.1]; p.torso[0] = 0.12; return p; },
+  pull(t, g) { const p = Z(); const j = 0.04 * sin(g * 25); p.armL = [-1.25 + j, 0, -0.1]; p.armR = [-1.25 - j, 0, 0.1]; p.torso[0] = -0.3; p.legL[0] = 0.35; p.legR[0] = -0.2; p.head[0] = -0.1; return p; },
+  coverEyes(t, g) { const p = ANIMS.idle(t, g); p.armL = [-2.5, 0.35, 0.55]; p.armR = [-2.5, -0.35, -0.55]; p.head[0] = 0.15; p.y = 0.01 * sin(g * 20); return p; },
+  sitCoverEyes(t, g) { const p = ANIMS.coverEyes(t, g); p.legL = [-1.5, 0, 0]; p.legR = [-1.5, 0, 0]; p.y = -0.3; return p; },
+  sitWatch(t, g) { const p = ANIMS.sit(t, g); p.armL = [-0.6, 0, -0.1]; p.armR = [-0.6, 0, 0.1]; p.head[0] = -0.05; return p; },
+  lookAround(t, g) { const p = ANIMS.idle(t, g); p.head[1] = 0.6 * sin(g * 1.6); return p; },
   lie(t, g) { const p = ANIMS.idle(t, g); return p; },
 };
 

@@ -45,6 +45,11 @@
   .rec .rtime { position: absolute; bottom: 58px; right: 64px; font-size: 26px; font-weight: 700; }
   .rec .rlabel { position: absolute; bottom: 58px; left: 64px; font-size: 26px; font-weight: 700; }
   .static { position: absolute; inset: 0; background-color: #777; background-image: var(--noise); background-size: 256px 256px; image-rendering: pixelated; }
+  .blackout { position: absolute; inset: 0; background: #000; }
+  .eye { position: absolute; transform: translate(-50%, -50%); background: #fff; border-radius: 50%; display: grid; place-items: center; box-shadow: 0 0 10px rgba(255,255,255,.35); overflow: hidden; }
+  .eye i { display: block; background: #111; border-radius: 50%; }
+  .tvframe { position: absolute; inset: 0; border-radius: 60px; box-shadow: 0 0 0 40px #111, inset 0 0 120px rgba(0,0,0,.7); filter: none; }
+  .tvframe .scan { position: absolute; inset: 0; border-radius: 60px; background: repeating-linear-gradient(to bottom, rgba(0,0,0,.18) 0 2px, transparent 2px 5px); }
   .frost { position: absolute; inset: 0; background: radial-gradient(ellipse at center, transparent 50%, rgba(190,235,255,.55) 100%);
            box-shadow: inset 0 0 60px rgba(220,245,255,.9); }
   .flash { position: absolute; inset: 0; background: #fff; }

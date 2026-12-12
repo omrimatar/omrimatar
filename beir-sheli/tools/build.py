@@ -207,6 +207,7 @@ def build_timeline(ep_dir, ep, cast, cache_dir, lex=None):
             cid = a.get("cast", a["id"])
             look = dict(cast.get(cid, {}))
             look.pop("voice", None)
+            look.update(ep.get("looks", {}).get(cid, {}))  # שינוי מראה לכל הפרק (למשל צמיד)
             look.update(a.get("look", {}))
 
             def sched(v, default):
@@ -231,6 +232,7 @@ def build_timeline(ep_dir, ep, cast, cache_dir, lex=None):
                 "anim": sched(a.get("anim"), "idle"), "expr": sched(a.get("expr"), "neutral"),
                 "move": [[p[0], p[1], T(p[2])] for p in a.get("move", [])],
                 "lift": [[v, T(t)] for v, t in a.get("lift", [])], "linear": a.get("linear", False),
+                "show": [T(a["show"][0]), T(a["show"][1])] if "show" in a else None,
                 "hold": a.get("hold"), "speak": speak, "phase": a.get("phase", rng.random() * 3),
             })
 
@@ -277,6 +279,8 @@ def build_timeline(ep_dir, ep, cast, cache_dir, lex=None):
                     f[key] = T(f[key])
             if "dur" in f and isinstance(f["dur"], str):
                 f["dur"] = T(f["dur"]) - f.get("at", 0)
+            if typ == "blackout" and isinstance(f.get("eyesOff"), dict):
+                f["eyesOff"] = {k: T(v) for k, v in f["eyesOff"].items()}
             if typ == "freeze":  # הקפאת זמן: צליל, הבזק ושחרור
                 shot_sfx.append({"name": "freeze", "at": f["from"], "gain": f.get("sfxGain", -2)})
                 if f["to"] < shot["_dur"] - 0.05:
@@ -299,7 +303,8 @@ def build_timeline(ep_dir, ep, cast, cache_dir, lex=None):
             "fx": fx_out,
             "props": [dict(p, **({"screen": [[n, T(t)] for n, t in p["screen"]]} if isinstance(p.get("screen"), list) else {}),
                            **({"move": [[m[0], m[1], m[2], T(m[3])] for m in p["move"]]} if isinstance(p.get("move"), list) else {}),
-                           **({"closeAt": T(p["closeAt"])} if "closeAt" in p else {}))
+                           **({"closeAt": T(p["closeAt"])} if "closeAt" in p else {}),
+                           **({"texts": [[v, T(t)] for v, t in p["texts"]]} if isinstance(p.get("texts"), list) else {}))
                       for p in shot.get("props", [])], "captions": captions, "card": shot.get("card"),
         })
         t_global += shot["_dur"]
