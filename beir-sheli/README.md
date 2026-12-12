@@ -14,6 +14,8 @@ episodes/01-rikud-shekel/episode.json   ← התסריט
 out/01-rikud-shekel.mp4                 ← הסרטון המוכן
 ```
 
+> 💻 **עובדים ב-Windows?** ההוראות להתקנה ולהמשך השיחה בטרמינל נמצאות ב-[`WINDOWS.md`](WINDOWS.md).
+
 ## פרקים
 
 | # | פרק | תיקייה |
