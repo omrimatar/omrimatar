@@ -1,33 +1,40 @@
 {
-  "_help": "דמויות קבועות. כדי שדמות תיראה כמו הילד האמיתי – שנו צבעים ותסרוקת. hair: short | spiky | long | bun | curly | sides | none. kind: kid | adult. voice: קול TTS (he-IL-AvriNeural גבר / he-IL-HilaNeural אישה), pitch ו-rate משנים גובה ומהירות.",
+  "_help": "דמויות קבועות. כדי שדמות תיראה כמו הילד האמיתי – שנו צבעים ותסרוקת. hair: short | spiky | long | bun | curly | sides | none. kind: kid | adult. voice: קול TTS (he-IL-AvriNeural גבר / he-IL-HilaNeural אישה), pitch ו-rate משנים גובה ומהירות. מאפיינים נוספים: height (גובה יחסי), headScale, gapTooth (שן חסרה בחיוך), freckles (נמשים), bigEyes (עיניים גדולות), thickBrows.",
   "harel": {
     "name": "הראל",
     "kind": "kid",
-    "skin": "#f1c7a0",
-    "hair": "spiky",
-    "hairColor": "#5a3a1e",
-    "shirt": "#1fb5a8",
-    "pants": "#1d2a5c",
-    "shoes": "#ffffff",
+    "height": 1.1,
+    "skin": "#f3d3b9",
+    "hair": "messy",
+    "hairColor": "#3a2416",
+    "shirt": "#4f6f9f",
+    "pants": "#c8c8c2",
+    "shoes": "#2b2b30",
+    "gapTooth": true,
+    "freckles": true,
+    "thickBrows": true,
     "voice": {
       "name": "he-IL-AvriNeural",
-      "pitch": "+28Hz",
-      "rate": "+20%"
+      "pitch": "+18Hz",
+      "rate": "+16%"
     }
   },
   "itay": {
     "name": "איתי",
     "kind": "kid",
-    "skin": "#e8b48c",
-    "hair": "curly",
-    "hairColor": "#1e1410",
-    "shirt": "#ff7a1a",
-    "pants": "#3b3b46",
-    "shoes": "#222222",
+    "height": 0.86,
+    "headScale": 1.1,
+    "skin": "#dca983",
+    "hair": "short",
+    "hairColor": "#24160f",
+    "shirt": "#2c3e6b",
+    "pants": "#2f3644",
+    "shoes": "#2b2b30",
+    "bigEyes": true,
     "voice": {
       "name": "he-IL-AvriNeural",
-      "pitch": "+16Hz",
-      "rate": "+15%"
+      "pitch": "+32Hz",
+      "rate": "+8%"
     }
   },
   "mom": {

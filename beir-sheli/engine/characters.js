@@ -18,8 +18,9 @@ function box(w, h, d, m, r = 0.04) {
 
 // ---------- פנים ----------
 const faceCache = new Map();
-function faceTexture(expr, mouthOpen, blink) {
-  const key = `${expr}|${mouthOpen}|${blink}`;
+// style: { gap: חסרה שן קדמית, freckles: נמשים, big: עיניים גדולות ועגולות, brows: גבות עבות }
+function faceTexture(expr, mouthOpen, blink, style = {}) {
+  const key = `${expr}|${mouthOpen}|${blink}|${style.gap ? 1 : 0}${style.freckles ? 1 : 0}${style.big ? 1 : 0}${style.brows ? 1 : 0}`;
   if (faceCache.has(key)) return faceCache.get(key);
   const c = document.createElement('canvas'); c.width = c.height = 256;
   const g = c.getContext('2d');
@@ -37,11 +38,18 @@ function faceTexture(expr, mouthOpen, blink) {
       g.lineWidth = 5; g.stroke(); g.fillStyle = '#111'; g.beginPath(); g.ellipse(x, eyeY + 2, 9, 11, 0, 0, Math.PI * 2); g.fill();
       continue;
     }
+    if (style.big) { // עיניים גדולות ועגולות (ילד קטן)
+      g.beginPath(); g.ellipse(x, eyeY + 4, 24, 29, 0, 0, Math.PI * 2); g.fill();
+      g.fillStyle = '#5a3418'; g.beginPath(); g.ellipse(x, eyeY + 6, 15, 18, 0, 0, Math.PI * 2); g.fill();
+      g.fillStyle = '#111'; g.beginPath(); g.ellipse(x, eyeY + 6, 9, 11, 0, 0, Math.PI * 2); g.fill();
+      g.fillStyle = '#fff'; g.beginPath(); g.arc(x + 8, eyeY - 6, 8, 0, Math.PI * 2); g.fill(); g.beginPath(); g.arc(x - 7, eyeY + 14, 3.5, 0, Math.PI * 2); g.fill(); g.fillStyle = '#111';
+      continue;
+    }
     g.beginPath(); g.ellipse(x, eyeY, 11, 17, 0, 0, Math.PI * 2); g.fill();
     g.fillStyle = '#fff'; g.beginPath(); g.arc(x + 4, eyeY - 6, 4, 0, Math.PI * 2); g.fill(); g.fillStyle = '#111';
   }
   // גבות
-  g.lineWidth = 9;
+  g.lineWidth = style.brows ? 12 : 9;
   const brow = (dy, tilt) => {
     for (const s of [-1, 1]) {
       const x = 128 + s * ex;
@@ -52,6 +60,7 @@ function faceTexture(expr, mouthOpen, blink) {
   else if (expr === 'worried' || expr === 'sad' || expr === 'scared') brow(0, 8);
   else if (wide) brow(-12, 0);
   else if (expr === 'smug') { g.beginPath(); g.moveTo(128 + ex - 20, eyeY - 44); g.lineTo(128 + ex + 20, eyeY - 50); g.stroke(); }
+  else if (style.brows && !blink) brow(-4, 2);
   // פה
   const my = 184;
   g.lineWidth = 9;
@@ -66,7 +75,11 @@ function faceTexture(expr, mouthOpen, blink) {
     g.beginPath(); g.arc(expr === 'smug' ? 138 : 128, my - 22, 30, Math.PI * 0.2, Math.PI * 0.8); g.stroke();
   } else if (expr === 'happy' || expr === 'laugh') {
     g.fillStyle = '#3a0a0a'; g.beginPath(); g.moveTo(92, my - 12); g.quadraticCurveTo(128, my + 40, 164, my - 12); g.closePath(); g.fill();
-    g.fillStyle = '#fff'; g.fillRect(100, my - 12, 56, 9);
+    g.fillStyle = '#fff'; g.fillRect(100, my - 12, 56, style.gap ? 13 : 9);
+    if (style.gap) { g.fillStyle = '#3a0a0a'; g.fillRect(122, my - 12, 11, 13); } // השן שנפלה
+  } else if (expr === 'smile' && style.gap) {
+    g.fillStyle = '#3a0a0a'; g.beginPath(); g.moveTo(100, my - 8); g.quadraticCurveTo(128, my + 22, 156, my - 8); g.closePath(); g.fill();
+    g.fillStyle = '#fff'; g.fillRect(106, my - 8, 44, 9); g.fillStyle = '#3a0a0a'; g.fillRect(123, my - 8, 9, 10);
   } else if (expr === 'worried' || expr === 'scared') {
     g.beginPath(); g.moveTo(100, my + 4);
     for (let i = 0; i <= 6; i++) g.lineTo(100 + i * 9.3, my + (i % 2 ? -6 : 4));
@@ -77,6 +90,10 @@ function faceTexture(expr, mouthOpen, blink) {
     g.beginPath(); g.moveTo(104, my); g.lineTo(152, my - 4); g.stroke();
   } else {
     g.beginPath(); g.moveTo(110, my); g.quadraticCurveTo(128, my + 8, 146, my); g.stroke();
+  }
+  if (style.freckles) {
+    g.fillStyle = 'rgba(150,90,60,.55)';
+    for (const s of [-1, 1]) for (const [dx, dy] of [[0, 0], [12, 6], [-10, 8], [4, 14], [16, -6]]) { g.beginPath(); g.arc(128 + s * (74 + dx), 150 + dy, 3.2, 0, Math.PI * 2); g.fill(); }
   }
   if (expr === 'blush' || expr === 'happy') {
     g.fillStyle = 'rgba(255,90,110,.35)';
@@ -95,6 +112,13 @@ function addHair(head, style, color, hs) {
   const add = (w, h, d, x, y, z, r = 0.05) => { const b = box(w * hs, h * hs, d * hs, m, r * hs); b.position.set(x * hs, y * hs, z * hs); head.add(b); return b; };
   const top = 0.31;
   switch (style) {
+    case 'messy': {
+      add(0.68, 0.15, 0.68, 0, top + 0.02, 0); add(0.68, 0.34, 0.14, 0, 0.13, -0.29); add(0.1, 0.2, 0.58, 0.31, 0.19, -0.02); add(0.1, 0.2, 0.58, -0.31, 0.19, -0.02);
+      const tufts = [[-0.18, 0.18, 0.3, -0.25], [0.02, 0.22, 0.05, 0.1], [0.2, 0.16, -0.25, 0.3], [-0.05, 0.05, -0.1, -0.15]];
+      for (const [x, z, rz, rx] of tufts) { const b = add(0.24, 0.13, 0.22, x, top + 0.1, z, 0.04); b.rotation.set(rx, 0, rz); }
+      const fr = add(0.6, 0.09, 0.12, 0.04, top - 0.03, 0.29); fr.rotation.z = -0.12;
+      break;
+    }
     case 'short':
       add(0.68, 0.16, 0.68, 0, top + 0.02, 0); add(0.68, 0.36, 0.14, 0, 0.12, -0.29); add(0.1, 0.22, 0.6, 0.31, 0.18, -0.02); add(0.1, 0.22, 0.6, -0.31, 0.18, -0.02);
       add(0.6, 0.08, 0.12, 0, top - 0.04, 0.29);
@@ -140,8 +164,8 @@ export function makeCharacter(look) {
   const kid = look.kind === 'kid';
   const banana = look.costume === 'banana';
   if (banana) look = { ...look, shirt: '#ffd83a', pants: '#f5c518' };
-  const S = kid ? 0.84 : 1.0;
-  const hs = kid ? 1.12 : 1.0; // לילדים ראש קצת יותר גדול
+  const S = (kid ? 0.84 : 1.0) * (look.height || 1);           // height: גובה יחסי (ילד קטן / גדול)
+  const hs = (kid ? 1.12 : 1.0) * (look.headScale || 1);      // לילדים ראש קצת יותר גדול
   const skin = mat(look.skin || '#f1c7a0');
   const shirt = mat(look.shirt || '#3a7bd5');
   const pants = mat(look.pants || '#223');
@@ -206,12 +230,12 @@ export function makeCharacter(look) {
     const br = box(0.08 * hs, 0.02 * hs, 0.02 * hs, gm, 0); br.position.set(0, 0.06 * hs, 0.31 * hs); head.add(br);
   }
   root.scale.setScalar(S);
-  root.userData = { banana, body, hips, torso, legs, arms, head, neck, faceMat, S, kid, heightTop: (legH + torsoH + 0.7 * hs) * S };
+  root.userData = { faceStyle: { gap: !!look.gapTooth, freckles: !!look.freckles, big: !!look.bigEyes, brows: !!look.thickBrows }, banana, body, hips, torso, legs, arms, head, neck, faceMat, S, kid, heightTop: (legH + torsoH + 0.7 * hs) * S };
   return root;
 }
 
 export function setFace(ch, expr, mouth, blink) {
-  ch.userData.faceMat.map = faceTexture(expr, mouth, blink);
+  ch.userData.faceMat.map = faceTexture(expr, mouth, blink, ch.userData.faceStyle);
 }
 
 // ---------- אנימציות ----------
