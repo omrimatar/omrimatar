@@ -56,6 +56,7 @@ function buildShot(shot) {
       const p = a.hold === 'pillow' ? pillow() : propMesh({ type: a.hold });
       if (a.hold === 'pillow') { p.position.set(0.25, -0.2, 0.1); }
       if (a.hold === 'coinbag') { p.position.set(0, -0.3, 0); }
+      if (a.hold === 'remote') { p.position.set(0, -0.12, 0.12); p.rotation.x = Math.PI / 2; }
       tip.add(p);
     }
     scene.add(obj);
@@ -98,12 +99,23 @@ function dispose(s) {
 }
 
 // ---------- מיקום שחקן ----------
+function interpKeys(keys, t, v0, linear) {
+  // keys: [[value, time], ...]; לפני המפתח הראשון – v0 (אם הזמן שלו > 0)
+  const pts = keys[0][1] > 0 ? [[v0, 0], ...keys] : keys;
+  if (t >= pts[pts.length - 1][1]) return pts[pts.length - 1][0];
+  for (let i = 0; i < pts.length - 1; i++) if (t >= pts[i][1] && t < pts[i + 1][1]) {
+    let k = (t - pts[i][1]) / Math.max(1e-3, pts[i + 1][1] - pts[i][1]); if (!linear) k = ease(k);
+    return pts[i][0] + (pts[i + 1][0] - pts[i][0]) * k;
+  }
+  return pts[0][0];
+}
+
 function actorPos(a, t) {
   // נקודות מסלול: [at, 0] ואחריה move = [[x, z, t], ...] – תנועה בין נקודות לפי הזמן
   const pts = [[a.spec.at[0], a.spec.at[1], 0], ...(a.spec.move || [])];
   if (t >= pts[pts.length - 1][2]) return [pts[pts.length - 1][0], pts[pts.length - 1][1]];
   for (let i = 0; i < pts.length - 1; i++) if (t >= pts[i][2] && t < pts[i + 1][2]) {
-    const k = ease((t - pts[i][2]) / Math.max(1e-3, pts[i + 1][2] - pts[i][2]));
+    let k = (t - pts[i][2]) / Math.max(1e-3, pts[i + 1][2] - pts[i][2]); if (!a.spec.linear) k = ease(k);
     return [pts[i][0] + (pts[i + 1][0] - pts[i][0]) * k, pts[i][1] + (pts[i + 1][1] - pts[i][1]) * k];
   }
   return [pts[0][0], pts[0][1]];
@@ -140,7 +152,7 @@ function updateActors(s, t) {
     const frozen = fz && !(fz.except || []).includes(id);
     const tt = frozen ? fz.from : t;
     const [x, z] = actorPos(a, tt);
-    a.obj.position.set(x, sp.y || 0, z);
+    a.obj.position.set(x, sp.lift && sp.lift.length ? interpKeys(sp.lift, tt, sp.y || 0, sp.linear) : (sp.y || 0), z);
     if (Array.isArray(sp.face)) {
       let i = 0; for (let k = 0; k < sp.face.length; k++) if (tt >= sp.face[k][1]) i = k;
       let y1 = yawFor(s, a, sp.face[i][0], x, z);
@@ -159,6 +171,21 @@ function updateActors(s, t) {
     for (const [ws, we] of sp.speak) if (tt >= ws && tt < we) { mouth = ((tt - ws) * 8) % 1 < 0.62 ? (['shock', 'surprised', 'scared'].includes(expr) ? 2 : 1) : 0; break; }
     const blink = !frozen && ((tt + sp.phase * 1.7) % 3.4) < 0.11 && !['happy', 'laugh', 'dizzy', 'sleep'].includes(expr);
     setFace(a.obj, expr, mouth, blink ? 1 : 0);
+  }
+  // אביזרים בתנועה (רחפן וכו')
+  for (const { m, p } of s.propObjs) {
+    if (Array.isArray(p.move) && p.move.length) {
+      const k0 = [[p.at?.[0] ?? 0, p.y ?? 0, p.at?.[1] ?? 0, 0], ...p.move];
+      let pos = k0[k0.length - 1];
+      if (t < pos[3]) for (let i = 0; i < k0.length - 1; i++) if (t >= k0[i][3] && t < k0[i + 1][3]) {
+        const k = ease((t - k0[i][3]) / Math.max(1e-3, k0[i + 1][3] - k0[i][3]));
+        pos = [0, 1, 2].map((j) => k0[i][j] + (k0[i + 1][j] - k0[i][j]) * k);
+      }
+      m.position.set(pos[0], pos[1], pos[2]);
+    }
+    if (p.hover) m.position.y += 0.04 * Math.sin(t * 6);
+    if (m.userData.rotors) for (const r of m.userData.rotors) r.rotation.y = t * (p.spin ?? 60);
+    if (m.userData.led) m.userData.led.visible = (t * 2) % 1 < 0.5;
   }
   // מסכי מחשב לפי הזמן
   for (const { m, p } of s.propObjs) {
@@ -267,7 +294,8 @@ function updateFx(s, t, html) {
       const k = clamp((t - (f.at || 0)) / (f.dur || 1.5));
       const v = f.from + (f.to - f.from) * easeOut(k);
       const bump = k < 1 ? 1 + 0.06 * Math.abs(Math.sin(t * 30)) : 1;
-      html.push(`<div class="counter" style="transform:translateX(-50%) scale(${bump})"><span class="c">₪</span>${fmt(v)}</div>`);
+      const icon = f.label ? `<span class="lbl">${f.label}</span>` : '<span class="c">₪</span>';
+      html.push(`<div class="counter${f.label ? ' labeled' : ''}" style="transform:translateX(-50%) scale(${bump})${f.top ? `;top:${f.top}px` : ''}">${icon}${fmt(v)}</div>`);
     }
     if (f.type === 'text' && t >= f.at && t < f.at + (f.dur || 1.1)) {
       const k = (t - f.at);
@@ -280,8 +308,18 @@ function updateFx(s, t, html) {
     if (f.type === 'timer' && t >= (f.at || 0) && t < (f.until ?? 1e9)) {
       const k = clamp((t - (f.at || 0)) / (f.dur || 1));
       const v = Math.max(0, Math.round(f.from + (f.to - f.from) * k));
+      // ב-format "hm" הערך בדקות ומוצג כשעות:דקות
       const mm = Math.floor(v / 60), ss = String(v % 60).padStart(2, '0');
       html.push(`<div class="timer"><svg viewBox="0 0 40 40" width="44" height="44"><circle cx="20" cy="22" r="15" fill="#fff" stroke="#1d3b6e" stroke-width="4"/><rect x="16" y="2" width="8" height="5" rx="2" fill="#1d3b6e"/><line x1="20" y1="22" x2="20" y2="12" stroke="#e63946" stroke-width="3" stroke-linecap="round" transform="rotate(${-k * 360 * 3} 20 22)"/><circle cx="20" cy="22" r="2.5" fill="#1d3b6e"/></svg>${mm}:${ss}</div>`);
+    }
+    if (f.type === 'rec' && t >= f.from && t < f.to) {
+      const sec = Math.floor(t - f.from);
+      html.push(`<div class="rec"><i class="c1"></i><i class="c2"></i><i class="c3"></i><i class="c4"></i><span class="dot" style="opacity:${(t * 1.5) % 1 < 0.6 ? 1 : 0.15}"></span><span class="rtxt">REC</span><span class="rtime">00:00:${String(sec).padStart(2, '0')}</span>${f.text ? `<span class="rlabel">${f.text}</span>` : ''}</div>`);
+    }
+    if (f.type === 'static' && t >= f.from && t < f.to) {
+      const fr = Math.floor(t * 30);
+      const op = f.fade ? clamp((t - f.from) / f.fade) * (f.opacity ?? 1) : (f.opacity ?? 1);
+      html.push(`<div class="static" style="opacity:${op};background-position:${(fr * 73) % 256}px ${(fr * 151) % 256}px"></div>`);
     }
     if (f.type === 'freeze' && t >= f.from && t < f.to) {
       html.push('<div class="frost"></div>');
@@ -362,6 +400,16 @@ function renderAt(t) {
   overlay.innerHTML = html.join('');
 }
 window.renderAt = renderAt;
+
+// טקסטורת רעש לבן (פעם אחת)
+{
+  const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d');
+  const img = g.createImageData(128, 128); let sd = 12345;
+  for (let i = 0; i < img.data.length; i += 4) { sd = (sd * 16807) % 2147483647; const v = sd % 256; img.data[i] = img.data[i + 1] = img.data[i + 2] = v; img.data[i + 3] = 255; }
+  g.putImageData(img, 0, 0);
+  for (let y = 0; y < 128; y += 4) { g.fillStyle = 'rgba(0,0,0,.25)'; g.fillRect(0, y, 128, 1); }
+  document.documentElement.style.setProperty('--noise', `url(${c.toDataURL()})`);
+}
 
 // ---------- טעינה ----------
 async function init() {

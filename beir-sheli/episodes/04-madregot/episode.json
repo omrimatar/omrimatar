@@ -1,0 +1,1512 @@
+{
+  "id": "04-madregot",
+  "title": "בעיר שלי יש חוק: מי שעולה במדרגות של הבניין הישן – לא חוזר (חלק 1)",
+  "narrator": "harel",
+  "fps": 30,
+  "music": true,
+  "musicStyle": "mystery",
+  "musicGain": -15,
+  "youtube": {
+    "title": "בעיר שלי, מי שעולה במדרגות האלה – לא חוזר 😱 (חלק 1) #shorts",
+    "description": "בעיר שלי יש חוק: אסור לעלות במדרגות של הבניין הישן. מי שעולה – לא חוזר. 😱\nעל המדרגות יש משהו אדום… איתי אומר שזה מיץ פטל. הראל החליט לבדוק.\nלבניין יש רק עשר קומות… אז איך הוא עלה שלוש שעות?! 🤯\n\nמה לדעתכם האדום? כתבו בתגובות 👇\nעשו סאב לחלק 2!\n\n#בעירשלי #shorts #מדרגותאינסופיות #מסתורין #אנימציה #ילדים",
+    "tags": [
+      "בעיר שלי",
+      "מדרגות אינסופיות",
+      "מסתורין",
+      "אנימציה",
+      "סרטון לילדים",
+      "shorts",
+      "הראל",
+      "איתי",
+      "חלק 1"
+    ],
+    "categoryId": "1",
+    "privacyStatus": "public",
+    "madeForKids": true,
+    "language": "he"
+  },
+  "shots": [
+    {
+      "name": "פתיחה – הבניין הישן",
+      "set": "street",
+      "time": "sunset",
+      "setOpts": {
+        "gap": [
+          -4.5,
+          4.5
+        ],
+        "bunting": false
+      },
+      "lines": [
+        {
+          "text": "בעיר שלי יש חוק: אסור לעלות במדרגות של הבניין הישן. מי שעולה… לא חוזר."
+        }
+      ],
+      "lead": 0.4,
+      "tail": 0.7,
+      "props": [
+        {
+          "type": "tower",
+          "at": [
+            0,
+            -7
+          ],
+          "floors": 10
+        },
+        {
+          "type": "sign",
+          "at": [
+            0.75,
+            -4.85
+          ],
+          "y": 2.55,
+          "w": 2.0,
+          "h": 0.6,
+          "text": "אסור לעלות!",
+          "style": {
+            "bg": "#ffffff",
+            "fg": "#c8102e",
+            "size": 190,
+            "border": "#c8102e"
+          }
+        }
+      ],
+      "actors": [
+        {
+          "id": "harel",
+          "at": [
+            -0.55,
+            -1.6
+          ],
+          "face": 180,
+          "anim": "lookUp",
+          "expr": "worried"
+        },
+        {
+          "id": "itay",
+          "at": [
+            0.65,
+            -1.5
+          ],
+          "face": 180,
+          "anim": "lookUp",
+          "expr": "scared"
+        }
+      ],
+      "camera": {
+        "keys": [
+          {
+            "t": 0,
+            "pos": [
+              0,
+              1.0,
+              4.2
+            ],
+            "look": [
+              0.3,
+              2.2,
+              -6
+            ],
+            "fov": 56
+          },
+          {
+            "t": "end",
+            "pos": [
+              0,
+              0.8,
+              3.6
+            ],
+            "look": [
+              0.4,
+              11,
+              -7
+            ],
+            "fov": 56
+          }
+        ]
+      },
+      "sfx": [
+        {
+          "name": "creak",
+          "at": 0.3,
+          "gain": -6
+        },
+        {
+          "name": "heartbeat",
+          "at": "W0.9",
+          "gain": -2
+        }
+      ]
+    },
+    {
+      "name": "האדום על המדרגות",
+      "set": "stairwell",
+      "setOpts": {
+        "floorMin": 0,
+        "floorMax": 30,
+        "red": 0.5,
+        "redGrow": 0.12
+      },
+      "lines": [
+        {
+          "who": "itay",
+          "text": "זה סתם מיץ פטל שנשפך."
+        },
+        {
+          "who": "harel",
+          "vo": false,
+          "text": "אז למה זה ממשיך… עד למעלה?",
+          "gap": 0.3
+        }
+      ],
+      "lead": 0.3,
+      "tail": 1.4,
+      "actors": [
+        {
+          "id": "harel",
+          "at": [
+            0.45,
+            0.2
+          ],
+          "face": 15,
+          "anim": [
+            [
+              "idle",
+              0
+            ],
+            [
+              "point",
+              "L1"
+            ],
+            [
+              "lookUp",
+              "L1+0.9"
+            ]
+          ],
+          "expr": [
+            [
+              "worried",
+              0
+            ],
+            [
+              "scared",
+              "L1+0.9"
+            ]
+          ]
+        },
+        {
+          "id": "itay",
+          "at": [
+            -0.6,
+            0.35
+          ],
+          "face": [
+            [
+              "harel",
+              0
+            ]
+          ],
+          "anim": [
+            [
+              "talk",
+              0
+            ],
+            [
+              "shrug",
+              1.2
+            ],
+            [
+              "idle",
+              "L1"
+            ]
+          ],
+          "expr": "smug"
+        }
+      ],
+      "camera": {
+        "keys": [
+          {
+            "t": 0,
+            "pos": [
+              0.1,
+              1.9,
+              6.6
+            ],
+            "look": [
+              0,
+              1.35,
+              0
+            ],
+            "fov": 50
+          },
+          {
+            "t": "L1+0.8",
+            "pos": [
+              0.1,
+              1.9,
+              6.4
+            ],
+            "look": [
+              0,
+              1.5,
+              0
+            ],
+            "fov": 50
+          },
+          {
+            "t": "end",
+            "pos": [
+              0.1,
+              3.4,
+              7.2
+            ],
+            "look": [
+              0,
+              13,
+              0
+            ],
+            "fov": 52
+          }
+        ]
+      }
+    },
+    {
+      "name": "שולח רחפן",
+      "set": "street",
+      "time": "sunset",
+      "setOpts": {
+        "gap": [
+          -4.5,
+          4.5
+        ],
+        "bunting": false
+      },
+      "lines": [
+        {
+          "text": "אז שלחתי רחפן עם מצלמה.",
+          "at": 0.9
+        }
+      ],
+      "dur": 3.8,
+      "props": [
+        {
+          "type": "tower",
+          "at": [
+            0,
+            -7
+          ],
+          "floors": 10
+        },
+        {
+          "type": "sign",
+          "at": [
+            0.75,
+            -4.85
+          ],
+          "y": 2.55,
+          "w": 2.0,
+          "h": 0.6,
+          "text": "אסור לעלות!",
+          "style": {
+            "bg": "#ffffff",
+            "fg": "#c8102e",
+            "size": 190,
+            "border": "#c8102e"
+          }
+        },
+        {
+          "type": "drone",
+          "at": [
+            0.15,
+            -1.4
+          ],
+          "y": 0.12,
+          "hover": true,
+          "move": [
+            [
+              0.15,
+              1.6,
+              -1.8,
+              1.0
+            ],
+            [
+              0.75,
+              2.0,
+              -3.8,
+              2.4
+            ],
+            [
+              0.75,
+              1.4,
+              -5.8,
+              3.4
+            ]
+          ]
+        }
+      ],
+      "actors": [
+        {
+          "id": "harel",
+          "at": [
+            -0.7,
+            -0.5
+          ],
+          "face": 165,
+          "hold": "remote",
+          "anim": "holdUp",
+          "expr": "determined"
+        },
+        {
+          "id": "itay",
+          "at": [
+            1.0,
+            -0.3
+          ],
+          "face": 200,
+          "anim": "idle",
+          "expr": "worried"
+        }
+      ],
+      "camera": {
+        "keys": [
+          {
+            "t": 0,
+            "pos": [
+              0.2,
+              2.7,
+              4.8
+            ],
+            "look": [
+              0.2,
+              1.2,
+              -2
+            ],
+            "fov": 52
+          },
+          {
+            "t": "end",
+            "pos": [
+              0.3,
+              2.6,
+              4.2
+            ],
+            "look": [
+              0.6,
+              1.8,
+              -4.8
+            ],
+            "fov": 50
+          }
+        ]
+      },
+      "sfx": [
+        {
+          "name": "drone",
+          "at": 0.3,
+          "gain": -4
+        }
+      ]
+    },
+    {
+      "name": "מצלמת הרחפן",
+      "set": "stairwell",
+      "setOpts": {
+        "floorMin": 0,
+        "floorMax": 16,
+        "red": 0.6,
+        "redGrow": 0.12,
+        "open": false,
+        "fogNear": 4,
+        "fogFar": 18
+      },
+      "music": false,
+      "lines": [
+        {
+          "text": "אבל גם הרחפן… לא הצליח לצלם.",
+          "at": 3.0
+        }
+      ],
+      "dur": 6.4,
+      "camera": {
+        "ease": "linear",
+        "keys": [
+          {
+            "t": 0,
+            "pos": [
+              0,
+              1.3,
+              -0.3
+            ],
+            "look": [
+              2.4,
+              1.9,
+              0.9
+            ],
+            "fov": 74
+          },
+          {
+            "t": 4.6,
+            "pos": [
+              0,
+              29.8,
+              -0.3
+            ],
+            "look": [
+              2.4,
+              30.6,
+              0.9
+            ],
+            "fov": 74
+          },
+          {
+            "t": 6.4,
+            "pos": [
+              0,
+              31.0,
+              -0.3
+            ],
+            "look": [
+              2.4,
+              31.8,
+              0.9
+            ],
+            "fov": 74
+          }
+        ]
+      },
+      "fx": [
+        {
+          "type": "rec",
+          "from": 0,
+          "to": 6.4,
+          "text": "רחפן"
+        },
+        {
+          "type": "counter",
+          "label": "קומה",
+          "from": 1,
+          "to": 10,
+          "at": 0.1,
+          "dur": 4.5,
+          "top": 120
+        },
+        {
+          "type": "static",
+          "from": 4.6,
+          "to": 6.4,
+          "fade": 0.25,
+          "sfx": "static"
+        },
+        {
+          "type": "text",
+          "style": "label",
+          "text": "אין אות",
+          "at": 4.9,
+          "dur": 2,
+          "x": 0.5,
+          "y": 0.45,
+          "rot": 0,
+          "size": 64
+        }
+      ],
+      "sfx": [
+        {
+          "name": "drone",
+          "at": 0,
+          "gain": -12
+        },
+        {
+          "name": "static",
+          "at": 4.6,
+          "gain": -2
+        }
+      ]
+    },
+    {
+      "name": "אני עולה",
+      "set": "stairwell",
+      "setOpts": {
+        "floorMin": 0,
+        "floorMax": 30,
+        "red": 0.5,
+        "redGrow": 0.12
+      },
+      "lines": [
+        {
+          "who": "harel",
+          "vo": false,
+          "text": "אני עולה."
+        },
+        {
+          "who": "itay",
+          "text": "הראל, לא! מי שעולה לא חוזר!",
+          "gap": 0.2
+        },
+        {
+          "text": "ידעתי שיש בבניין רק עשר קומות. רק עשר.",
+          "gap": 0.4
+        }
+      ],
+      "lead": 0.3,
+      "tail": 0.6,
+      "actors": [
+        {
+          "id": "harel",
+          "at": [
+            0.3,
+            0.0
+          ],
+          "move": [
+            [
+              0.3,
+              0.0,
+              "L1.end"
+            ],
+            [
+              1.5,
+              1.5,
+              "L1.end+0.8"
+            ],
+            [
+              -1.55,
+              1.65,
+              "L1.end+2.8"
+            ]
+          ],
+          "lift": [
+            [
+              0,
+              "L1.end+0.8"
+            ],
+            [
+              0.8,
+              "L1.end+2.8"
+            ]
+          ],
+          "linear": true,
+          "face": [
+            [
+              0,
+              0
+            ],
+            [
+              45,
+              "L1.end"
+            ],
+            [
+              -90,
+              "L1.end+0.8"
+            ]
+          ],
+          "anim": [
+            [
+              "idle",
+              0
+            ],
+            [
+              "walk",
+              "L1.end"
+            ],
+            [
+              "climb",
+              "L1.end+0.8"
+            ],
+            [
+              "idle",
+              "L1.end+2.8"
+            ]
+          ],
+          "expr": "determined"
+        },
+        {
+          "id": "itay",
+          "at": [
+            -0.75,
+            0.3
+          ],
+          "face": "harel",
+          "anim": [
+            [
+              "idle",
+              0
+            ],
+            [
+              "surprised",
+              "L1"
+            ]
+          ],
+          "expr": [
+            [
+              "worried",
+              0
+            ],
+            [
+              "scared",
+              "L1"
+            ]
+          ]
+        }
+      ],
+      "camera": {
+        "keys": [
+          {
+            "t": 0,
+            "pos": [
+              0,
+              2.0,
+              6.4
+            ],
+            "look": [
+              0,
+              1.45,
+              0
+            ],
+            "fov": 50
+          },
+          {
+            "t": "L1.end",
+            "pos": [
+              0,
+              2.0,
+              6.6
+            ],
+            "look": [
+              0,
+              1.5,
+              0.2
+            ],
+            "fov": 50
+          },
+          {
+            "t": "end",
+            "pos": [
+              -0.3,
+              2.6,
+              7.0
+            ],
+            "look": [
+              -0.6,
+              2.0,
+              0.6
+            ],
+            "fov": 50
+          }
+        ]
+      },
+      "sfx": [
+        {
+          "name": "steps",
+          "at": "L1.end+0.6",
+          "gain": -6
+        }
+      ]
+    },
+    {
+      "name": "קומה 11",
+      "set": "stairwell",
+      "setOpts": {
+        "floorMin": 6,
+        "floorMax": 34,
+        "floorStart": 1,
+        "red": 0.6,
+        "redGrow": 0.12,
+        "redLabels": true
+      },
+      "lines": [
+        {
+          "text": "אבל אחרי קומה עשר… הייתה קומה אחת עשרה.",
+          "at": 1.6
+        }
+      ],
+      "tail": 0.6,
+      "actors": [
+        {
+          "id": "harel",
+          "at": [
+            1.65,
+            -1.65
+          ],
+          "y": 31.2,
+          "move": [
+            [
+              1.65,
+              1.55,
+              1.8
+            ]
+          ],
+          "lift": [
+            [
+              32.0,
+              1.8
+            ]
+          ],
+          "linear": true,
+          "face": [
+            [
+              0,
+              0
+            ],
+            [
+              90,
+              2.0
+            ]
+          ],
+          "anim": [
+            [
+              "climb",
+              0
+            ],
+            [
+              "idle",
+              1.8
+            ],
+            [
+              "surprised",
+              2.6
+            ]
+          ],
+          "expr": [
+            [
+              "determined",
+              0
+            ],
+            [
+              "neutral",
+              1.8
+            ],
+            [
+              "shock",
+              2.6
+            ]
+          ]
+        }
+      ],
+      "camera": {
+        "keys": [
+          {
+            "t": 0,
+            "pos": [
+              0.6,
+              33.2,
+              7.0
+            ],
+            "look": [
+              1.2,
+              32.6,
+              0
+            ],
+            "fov": 50
+          },
+          {
+            "t": 2.0,
+            "pos": [
+              0.7,
+              33.4,
+              6.6
+            ],
+            "look": [
+              1.5,
+              33.0,
+              0.6
+            ],
+            "fov": 50
+          },
+          {
+            "t": "end",
+            "pos": [
+              0.9,
+              33.6,
+              6.0
+            ],
+            "look": [
+              1.8,
+              33.4,
+              0.9
+            ],
+            "fov": 48
+          }
+        ]
+      },
+      "fx": [
+        {
+          "type": "counter",
+          "label": "קומה",
+          "from": 10,
+          "to": 11,
+          "at": 1.7,
+          "dur": 0.2,
+          "top": 165
+        },
+        {
+          "type": "timer",
+          "from": 15,
+          "to": 20,
+          "at": 0,
+          "dur": 4
+        }
+      ],
+      "sfx": [
+        {
+          "name": "steps",
+          "at": 0,
+          "gain": -6
+        },
+        {
+          "name": "stinger",
+          "at": 2.6,
+          "gain": -2
+        }
+      ]
+    },
+    {
+      "name": "קומה 120",
+      "set": "stairwell",
+      "setOpts": {
+        "floorMin": 6,
+        "floorMax": 34,
+        "floorStart": 110,
+        "red": 0.9,
+        "redGrow": 0.15,
+        "redLabels": true
+      },
+      "lines": [
+        {
+          "text": "ועוד קומה. ועוד קומה. ועוד קומה."
+        }
+      ],
+      "lead": 0.2,
+      "tail": 0.3,
+      "actors": [
+        {
+          "id": "harel",
+          "at": [
+            1.65,
+            1.65
+          ],
+          "y": 32.0,
+          "move": [
+            [
+              -1.6,
+              1.65,
+              "end"
+            ]
+          ],
+          "lift": [
+            [
+              32.8,
+              "end"
+            ]
+          ],
+          "linear": true,
+          "face": -90,
+          "anim": "climb",
+          "expr": "worried"
+        }
+      ],
+      "camera": {
+        "ease": "linear",
+        "keys": [
+          {
+            "t": 0,
+            "pos": [
+              0.6,
+              33.6,
+              6.6
+            ],
+            "look": [
+              0.6,
+              33.0,
+              0
+            ],
+            "fov": 50
+          },
+          {
+            "t": "end",
+            "pos": [
+              -0.6,
+              34.2,
+              6.6
+            ],
+            "look": [
+              -0.6,
+              33.6,
+              0
+            ],
+            "fov": 50
+          }
+        ]
+      },
+      "fx": [
+        {
+          "type": "counter",
+          "label": "קומה",
+          "from": 118,
+          "to": 121,
+          "at": 0,
+          "dur": "end",
+          "top": 165
+        },
+        {
+          "type": "timer",
+          "from": 60,
+          "to": 95,
+          "at": 0,
+          "dur": "end"
+        }
+      ],
+      "sfx": [
+        {
+          "name": "steps",
+          "at": 0,
+          "gain": -6
+        }
+      ]
+    },
+    {
+      "name": "קומה 247 – שלוש שעות",
+      "set": "stairwell",
+      "setOpts": {
+        "floorMin": 6,
+        "floorMax": 34,
+        "floorStart": 237,
+        "red": 1.6,
+        "redGrow": 0.2,
+        "redLabels": true
+      },
+      "lines": [
+        {
+          "text": "שלוש שעות שלמות עליתי. וכל קומה… יותר ויותר אדום."
+        }
+      ],
+      "lead": 0.3,
+      "tail": 0.5,
+      "actors": [
+        {
+          "id": "harel",
+          "at": [
+            1.55,
+            1.5
+          ],
+          "y": 31.55,
+          "face": -20,
+          "anim": "sit",
+          "expr": [
+            [
+              "sad",
+              0
+            ],
+            [
+              "worried",
+              2.5
+            ]
+          ]
+        }
+      ],
+      "camera": {
+        "keys": [
+          {
+            "t": 0,
+            "pos": [
+              0.6,
+              33.4,
+              5.6
+            ],
+            "look": [
+              1.4,
+              32.7,
+              0.8
+            ],
+            "fov": 50
+          },
+          {
+            "t": "end",
+            "pos": [
+              0.9,
+              33.2,
+              4.4
+            ],
+            "look": [
+              1.5,
+              32.8,
+              1.0
+            ],
+            "fov": 48
+          }
+        ]
+      },
+      "fx": [
+        {
+          "type": "counter",
+          "label": "קומה",
+          "from": 247,
+          "to": 247,
+          "at": 0,
+          "dur": 0.1,
+          "top": 165
+        },
+        {
+          "type": "timer",
+          "from": 178,
+          "to": 180,
+          "at": 0,
+          "dur": 3
+        }
+      ],
+      "sfx": [
+        {
+          "name": "heartbeat",
+          "at": 1.0,
+          "gain": -6
+        }
+      ]
+    },
+    {
+      "name": "מבט למעלה – אין סוף",
+      "set": "stairwell",
+      "setOpts": {
+        "floorMin": 8,
+        "floorMax": 40,
+        "floorStart": 237,
+        "red": 1.6,
+        "redGrow": 0.2,
+        "open": false,
+        "fogNear": 5,
+        "fogFar": 30
+      },
+      "lines": [
+        {
+          "text": "הסתכלתי למעלה… ולא היה לזה סוף."
+        }
+      ],
+      "lead": 0.4,
+      "tail": 0.8,
+      "camera": {
+        "keys": [
+          {
+            "t": 0,
+            "pos": [
+              0.1,
+              33.5,
+              -0.2
+            ],
+            "look": [
+              0.4,
+              36,
+              1.2
+            ],
+            "fov": 62
+          },
+          {
+            "t": "end",
+            "pos": [
+              0.1,
+              33.5,
+              -0.2
+            ],
+            "look": [
+              0.15,
+              60,
+              0.4
+            ],
+            "fov": 70
+          }
+        ]
+      },
+      "sfx": [
+        {
+          "name": "rise",
+          "at": 0.3,
+          "gain": -6
+        }
+      ]
+    },
+    {
+      "name": "יורד – עוד שלוש שעות",
+      "set": "stairwell",
+      "setOpts": {
+        "floorMin": 6,
+        "floorMax": 34,
+        "floorStart": 237,
+        "red": 1.6,
+        "redGrow": 0.2,
+        "redLabels": true
+      },
+      "lines": [
+        {
+          "text": "אז ירדתי. עוד שלוש שעות."
+        }
+      ],
+      "lead": 0.2,
+      "tail": 1.0,
+      "actors": [
+        {
+          "id": "harel",
+          "at": [
+            -1.6,
+            1.65
+          ],
+          "y": 32.8,
+          "move": [
+            [
+              1.55,
+              1.65,
+              "end"
+            ]
+          ],
+          "lift": [
+            [
+              32.0,
+              "end"
+            ]
+          ],
+          "linear": true,
+          "face": 90,
+          "anim": "walkDown",
+          "expr": "sad"
+        }
+      ],
+      "camera": {
+        "ease": "linear",
+        "keys": [
+          {
+            "t": 0,
+            "pos": [
+              -0.6,
+              34.0,
+              6.6
+            ],
+            "look": [
+              -0.6,
+              33.4,
+              0
+            ],
+            "fov": 50
+          },
+          {
+            "t": "end",
+            "pos": [
+              0.6,
+              33.4,
+              6.6
+            ],
+            "look": [
+              0.6,
+              32.8,
+              0
+            ],
+            "fov": 50
+          }
+        ]
+      },
+      "fx": [
+        {
+          "type": "counter",
+          "label": "קומה",
+          "from": 247,
+          "to": 2,
+          "at": 0,
+          "dur": "end",
+          "top": 165
+        },
+        {
+          "type": "timer",
+          "from": 180,
+          "to": 360,
+          "at": 0,
+          "dur": "end"
+        }
+      ],
+      "sfx": [
+        {
+          "name": "steps",
+          "at": 0,
+          "gain": -6
+        },
+        {
+          "name": "whoosh",
+          "at": 0.2,
+          "gain": -10
+        }
+      ]
+    },
+    {
+      "name": "קליפהנגר – המדרגות ממשיכות למטה",
+      "set": "stairwell",
+      "setOpts": {
+        "floorMin": -14,
+        "floorMax": 8,
+        "floorStart": 1,
+        "red": 1.0,
+        "redGrow": 0.1,
+        "redFrom": -14,
+        "redLabels": true
+      },
+      "music": false,
+      "lines": [
+        {
+          "who": "harel",
+          "vo": false,
+          "text": "סוף סוף… קומה אחת!",
+          "at": 1.6
+        },
+        {
+          "text": "ואז הבנתי… אלה מדרגות אינסופיות.",
+          "gap": 1.6
+        }
+      ],
+      "tail": 1.6,
+      "actors": [
+        {
+          "id": "harel",
+          "at": [
+            -1.6,
+            1.65
+          ],
+          "y": 0.8,
+          "move": [
+            [
+              1.5,
+              1.6,
+              1.5
+            ]
+          ],
+          "lift": [
+            [
+              0.0,
+              1.5
+            ]
+          ],
+          "linear": true,
+          "face": [
+            [
+              90,
+              0
+            ],
+            [
+              -15,
+              1.6
+            ]
+          ],
+          "anim": [
+            [
+              "walkDown",
+              0
+            ],
+            [
+              "celebrate",
+              1.6
+            ],
+            [
+              "idle",
+              "L0.end+0.3"
+            ],
+            [
+              "surprised",
+              "L0.end+1.0"
+            ]
+          ],
+          "expr": [
+            [
+              "sad",
+              0
+            ],
+            [
+              "happy",
+              1.6
+            ],
+            [
+              "neutral",
+              "L0.end+0.3"
+            ],
+            [
+              "shock",
+              "L0.end+1.0"
+            ]
+          ]
+        }
+      ],
+      "camera": {
+        "keys": [
+          {
+            "t": 0,
+            "pos": [
+              0.2,
+              2.0,
+              6.6
+            ],
+            "look": [
+              0.2,
+              1.3,
+              0
+            ],
+            "fov": 50
+          },
+          {
+            "t": "L0.end+0.3",
+            "pos": [
+              0.6,
+              1.9,
+              6.0
+            ],
+            "look": [
+              1.1,
+              1.2,
+              0.8
+            ],
+            "fov": 50
+          },
+          {
+            "t": "L0.end+1.6",
+            "pos": [
+              0.4,
+              -1.5,
+              7.2
+            ],
+            "look": [
+              0,
+              -8,
+              0
+            ],
+            "fov": 54
+          },
+          {
+            "t": "end",
+            "pos": [
+              0.3,
+              -3.5,
+              7.8
+            ],
+            "look": [
+              0,
+              -14,
+              0
+            ],
+            "fov": 56
+          }
+        ]
+      },
+      "fx": [
+        {
+          "type": "shake",
+          "at": "L0.end+1.0",
+          "dur": 0.4,
+          "amp": 0.05
+        }
+      ],
+      "sfx": [
+        {
+          "name": "ding",
+          "at": 1.6,
+          "gain": -8
+        },
+        {
+          "name": "stinger",
+          "at": "L0.end+1.0",
+          "gain": 0
+        },
+        {
+          "name": "heartbeat",
+          "at": "L1",
+          "gain": -2
+        }
+      ]
+    },
+    {
+      "name": "כרטיס סיום – סאב לחלק 2",
+      "card": {
+        "title": "בעיר שלי",
+        "sub": "עשו סאב לחלק 2!",
+        "text": "מה לדעתכם האדום? כתבו בתגובות!"
+      },
+      "dur": 3.0,
+      "sfx": [
+        {
+          "name": "pop",
+          "at": 0.05,
+          "gain": -2
+        }
+      ]
+    }
+  ],
+  "thumbnail": {
+    "at": 1.2,
+    "shot": {
+      "name": "תמונה ממוזערת",
+      "set": "stairwell",
+      "dur": 2.0,
+      "setOpts": {
+        "floorMin": 6,
+        "floorMax": 34,
+        "floorStart": 237,
+        "red": 1.6,
+        "redGrow": 0.2,
+        "redLabels": true
+      },
+      "actors": [
+        {
+          "id": "harel",
+          "at": [
+            1.55,
+            0.9
+          ],
+          "y": 31.65,
+          "face": -5,
+          "anim": "surprised",
+          "expr": "shock",
+          "phase": 0.5
+        }
+      ],
+      "camera": {
+        "keys": [
+          {
+            "t": 0,
+            "pos": [
+              1.0,
+              32.9,
+              5.2
+            ],
+            "look": [
+              1.3,
+              33.5,
+              0.4
+            ],
+            "fov": 54
+          }
+        ]
+      },
+      "fx": [
+        {
+          "type": "counter",
+          "label": "קומה",
+          "from": 247,
+          "to": 247,
+          "at": 0,
+          "dur": 0.1,
+          "top": 70
+        },
+        {
+          "type": "text",
+          "style": "label",
+          "text": "בעיר שלי יש חוק:",
+          "at": 0,
+          "dur": 9,
+          "x": 0.5,
+          "y": 0.21,
+          "rot": -3,
+          "size": 46
+        },
+        {
+          "type": "text",
+          "style": "comic",
+          "text": "מי שעולה – לא חוזר!",
+          "at": 0,
+          "dur": 9,
+          "x": 0.5,
+          "y": 0.3,
+          "rot": -4,
+          "size": 58
+        }
+      ]
+    }
+  }
+}

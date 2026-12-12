@@ -281,6 +281,10 @@ export const ANIMS = {
   pointLaugh(t, g) { const p = ANIMS.laugh(t, g); p.armR = [-1.5, 0, 0.1]; return p; },
   sleepSit(t, g) { const p = ANIMS.sit(t, g); p.head = [0.35, 0, 0.25 + 0.03 * sin(g * 1.5)]; p.torso[0] = 0.1; p.armL = [-0.3, 0, -0.05]; p.armR = [-0.3, 0, 0.05]; return p; },
   bedSit(t, g) { const p = ANIMS.sit(t, g); p.armL = [-0.4, 0, -0.35]; p.armR = [-0.4, 0, 0.35]; return p; },
+  climb(t, g) { const p = Z(); const w = sin(g * 7); p.legL[0] = -0.2 + 0.75 * w; p.legR[0] = -0.2 - 0.75 * w; p.armL[0] = -0.5 * w; p.armR[0] = 0.5 * w; p.torso[0] = 0.25; p.head[0] = -0.15; p.y = 0.05 * Math.abs(cos(g * 7)); return p; },
+  climbTired(t, g) { const p = ANIMS.climb(t, g * 0.55); p.torso[0] = 0.45; p.head[0] = 0.25; p.armL[2] = -0.1; p.armR[2] = 0.1; return p; },
+  walkDown(t, g) { const p = ANIMS.walk(t, g * 0.9); p.torso[0] = -0.08; p.head[0] = 0.2; return p; },
+  lookUp(t, g) { const p = ANIMS.idle(t, g); p.head[0] = -0.55; p.torso[0] = -0.1; return p; },
   lie(t, g) { const p = ANIMS.idle(t, g); return p; },
 };
 

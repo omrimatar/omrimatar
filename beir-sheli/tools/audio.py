@@ -156,6 +156,51 @@ def sfx_snore():
     return x * 0.8
 
 
+def sfx_drone():
+    """זמזום של רחפן שממריא."""
+    d = 3.0
+    t = _t(d)
+    f = 170 * (1 + 0.25 * np.minimum(1, t / 0.8)) * (1 + 0.01 * np.sin(2 * np.pi * 7 * t))
+    ph = np.cumsum(f) / SR
+    x = sum((2 * ((k * ph) % 1) - 1) / k for k in (1, 2, 3))
+    x = _filt(x, "bandpass", [200, 2500]) * np.minimum(1, t / 0.3) * np.minimum(1, (d - t) / 0.6)
+    return x * 0.35
+
+
+def sfx_static():
+    d = 1.4
+    x = _filt(_noise(d), "highpass", 800) * (0.7 + 0.3 * np.sign(np.sin(2 * np.pi * 9 * _t(d))))
+    return x * np.minimum(1, (d - _t(d)) / 0.3) * 0.45
+
+
+def sfx_steps():
+    """צעדים במדרגות."""
+    out = np.zeros(int(SR * 2.6))
+    step = _filt(_noise(0.09), "lowpass", 900) * _env(int(SR * 0.09), r=0.09, curve=6)
+    thump = _sine_sweep(120, 60, 0.09) * _env(int(SR * 0.09), r=0.09, curve=5)
+    for i in range(6):
+        st = int(i * 0.42 * SR)
+        out[st:st + len(step)] += (step * 0.6 + thump) * (0.8 + 0.2 * (i % 2))
+    return out * 0.7
+
+
+def sfx_creak():
+    d = 1.2
+    t = _t(d)
+    f = 300 + 180 * np.sin(2 * np.pi * 0.7 * t) + 40 * np.sin(2 * np.pi * 23 * t)
+    saw = 2 * ((np.cumsum(f) / SR) % 1) - 1
+    return _filt(saw, "bandpass", [400, 2200]) * np.sin(np.pi * t / d) * 0.35
+
+
+def sfx_heartbeat():
+    out = np.zeros(int(SR * 1.6))
+    beat = _sine_sweep(70, 45, 0.16) * _env(int(SR * 0.16), r=0.16, curve=5)
+    for st in (0.0, 0.25, 0.8, 1.05):
+        i = int(st * SR)
+        out[i:i + len(beat)] += beat
+    return out * 0.9
+
+
 def sfx_rise():
     d = 0.8
     x = _filt(_noise(d), "bandpass", [800, 5000]) * np.linspace(0, 1, int(SR * d)) ** 2
@@ -216,6 +261,45 @@ def music_loop(bpm=116, bars=8):
     return out / (np.max(np.abs(out)) + 1e-9) * 0.8
 
 
+def music_mystery(bpm=84, bars=8):
+    """מוזיקה מסתורית: מינור איטי, פד כהה, תקתוק שעון ופעמון."""
+    beat = 60 / bpm
+    total = int(SR * beat * 4 * bars)
+    out = np.zeros(total)
+
+    def put(sig, t0, gain=1.0):
+        i = int(t0 * SR)
+        j = min(total, i + len(sig))
+        if i < total:
+            out[i:j] += sig[: j - i] * gain
+
+    def hz(m):
+        return 440 * 2 ** ((m - 69) / 12)
+
+    chords = [[57, 60, 64], [53, 57, 60], [50, 53, 57], [52, 56, 59]]  # Am F Dm E
+    tick = _filt(_noise(0.03), "highpass", 5000) * _env(int(SR * 0.03), r=0.03, curve=5)
+    for bar in range(bars):
+        c = chords[bar % 4]
+        d = beat * 4
+        t = _t(d)
+        pad = sum(np.sin(2 * np.pi * hz(m) * t) + 0.4 * np.sin(2 * np.pi * hz(m) * 1.003 * t) for m in c)
+        pad *= np.minimum(1, t / 0.8) * np.minimum(1, (d - t) / 0.6)
+        put(_filt(pad, "lowpass", 1200), bar * d, 0.09)
+        bass = np.sin(2 * np.pi * hz(c[0] - 24) * t) * np.minimum(1, t / 0.1) * np.exp(-0.6 * t)
+        put(bass, bar * d, 0.35)
+        for b in range(8):
+            put(tick, bar * d + b * beat / 2, 0.12 if b % 2 else 0.2)
+        if bar % 2 == 1:
+            bt = _t(2.0)
+            bell = sum(np.sin(2 * np.pi * hz(c[2] + 24) * k * bt) / k ** 1.4 for k in (1, 2.76, 5.4)) * np.exp(-2.5 * bt)
+            put(bell, bar * d + beat * 2.5, 0.08)
+    out = _filt(out, "highpass", 30)
+    return out / (np.max(np.abs(out)) + 1e-9) * 0.8
+
+
+MUSIC = {"happy": None, "mystery": music_mystery}
+
+
 # ---------- קבצים ומיקס ----------
 def load_audio(path):
     """מפענח כל קובץ קול (mp3/wav/m4a) למערך מונו 44.1kHz."""
@@ -230,7 +314,7 @@ def db(x):
     return 10 ** (x / 20)
 
 
-def mix(duration, voices, sfx_events, music_spans, out_wav, music_gain_db=-17):
+def mix(duration, voices, sfx_events, music_spans, out_wav, music_gain_db=-17, music_style="happy"):
     """voices: [(path, t, gain_db)], sfx_events: [(name, t, gain_db)], music_spans: [(start, end)]."""
     n = int(SR * (duration + 0.5))
     vo = np.zeros(n)
@@ -256,7 +340,7 @@ def mix(duration, voices, sfx_events, music_spans, out_wav, music_gain_db=-17):
         add(fx, cache[name], t, db(g))
 
     # מוזיקה: לופ שחוזר, נפתח/נסגר לפי הקטעים, ומונמך כשמדברים (דאקינג)
-    loop = music_loop()
+    loop = (MUSIC.get(music_style) or music_loop)()
     mus_full = np.tile(loop, n // len(loop) + 1)[:n]
     gate = np.zeros(n)
     fade = int(0.08 * SR)

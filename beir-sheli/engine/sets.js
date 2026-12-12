@@ -51,6 +51,7 @@ const SKIES = {
   morning: { sky: [[0, '#6fa8ff'], [0.7, '#ffd9a8'], [1, '#ffe9c7']], hemi: ['#fff1dd', '#7a6a5a', 1.5], sun: ['#ffe2b0', 2.4], sunPos: [-8, 7, 6], fog: '#ffe2c0' },
   sunset: { sky: [[0, '#4b3c8f'], [0.45, '#ff7e79'], [0.8, '#ffc27a'], [1, '#ffe3a1']], hemi: ['#ffd8c0', '#5a4a6a', 1.35], sun: ['#ffb070', 2.2], sunPos: [-10, 5, 3], fog: '#ffb89a' },
   night: { sky: [[0, '#0a1030'], [1, '#2a3a7a']], hemi: ['#7080c0', '#202030', 0.9], sun: ['#a0b4ff', 0.9], sunPos: [5, 10, 5], fog: '#1a2450' },
+  stairs: { sky: [[0, '#06070c'], [1, '#14161f']], hemi: ['#d8d2c4', '#2a2420', 1.25], sun: ['#fff0d0', 1.1], sunPos: [3, 40, 8], fog: '#0b0c12', fogNear: 7, fogFar: 26, noShadow: true },
   indoorNight: { sky: [[0, '#0b1230'], [1, '#1d2a5a']], hemi: ['#8f9ee0', '#2a2a40', 1.15], sun: ['#9fb4ff', 0.9], sunPos: [-5, 8, 6], fog: null },
   indoor: { sky: [[0, '#cfd8ff'], [1, '#f2f2ff']], hemi: ['#ffffff', '#9a8a7a', 1.7], sun: ['#fff2e0', 2.0], sunPos: [4, 9, 7], fog: null },
 };
@@ -65,7 +66,8 @@ function lights(scene, time) {
   const c = sun.shadow.camera; c.left = -14; c.right = 14; c.top = 14; c.bottom = -14; c.near = 0.5; c.far = 60;
   sun.shadow.bias = -0.0005; sun.shadow.normalBias = 0.02;
   scene.add(sun); scene.add(sun.target);
-  if (s.fog) scene.fog = new THREE.Fog(s.fog, 28, 70);
+  if (s.fog) scene.fog = new THREE.Fog(s.fog, s.fogNear ?? 28, s.fogFar ?? 70);
+  if (s.noShadow) sun.castShadow = false;
   return s;
 }
 
@@ -143,11 +145,12 @@ function street(scene, opts) {
   let x = -26; let i = opts.seed || 0;
   while (x < 26) {
     const w = 4 + ((i * 37) % 3) * 0.8; const h = 5 + ((i * 53) % 4) * 1.2;
+    if (opts.gap && x + w > opts.gap[0] && x < opts.gap[1]) { x += w + 0.05; i++; continue; }
     scene.add(house(x + w / 2, -7, w, h, HOUSE_COLORS[i % HOUSE_COLORS.length], { roof: i % 2 ? '#c9584a' : '#e8e2dc', awning: i % 3 === 0 ? ['#2f6fd6', '#e64b4b', '#2fae6a'][i % 3] : null }));
     x += w + 0.05; i++;
   }
-  for (const tx of [-9, -3.5, 4, 10]) scene.add(tree(tx, -3.6, 0.95));
-  scene.add(bunting(-8, 8, 4.2, -3.2));
+  for (const tx of [-9, -3.5, 4, 10]) if (!(opts.gap && tx > opts.gap[0] - 1 && tx < opts.gap[1] + 1)) scene.add(tree(tx, -3.6, 0.95));
+  if (opts.bunting !== false) scene.add(bunting(-8, 8, 4.2, -3.2));
   for (const lx of [-6.5, 7]) { scene.add(box(0.12, 3.6, 0.12, '#333a4a', lx, 1.8, 2.8)); scene.add(box(0.5, 0.25, 0.5, '#fff6c8', lx, 3.6, 2.8)); }
   if (opts.sun !== false && (opts.time === 'day' || opts.time === 'sunset' || opts.time === 'morning' || !opts.time)) {
     const sun = new THREE.Mesh(new THREE.SphereGeometry(2.2, 24, 16), new THREE.MeshBasicMaterial({ color: '#fff35a', fog: false }));
@@ -338,6 +341,147 @@ function bedroom(scene, opts) {
   else { const lamp = new THREE.PointLight('#ffe9c0', 3, 8); lamp.position.set(0, 4.2, 0); scene.add(lamp); }
 }
 
+
+// ---------- חדר מדרגות אינסופי ----------
+// ספירלה מרובעת סביב חלל מרכזי: 4 גרמי מדרגות לקומה, כל אחד עולה 0.8. פינות (נחיתות):
+// C0=(1.65,1.65) גובה בסיס, C1=(-1.65,1.65) +0.8, C2=(-1.65,-1.65) +1.6, C3=(1.65,-1.65) +2.4, ואז C0 של הקומה הבאה (+3.2).
+export const FLOOR_H = 3.2;
+export const CORNERS = [[1.65, 1.65], [-1.65, 1.65], [-1.65, -1.65], [1.65, -1.65]];
+
+function seededRnd(seed) { let s = seed % 2147483647 || 7; return () => (s = (s * 16807) % 2147483647) / 2147483647; }
+
+function stairwell(scene, opts) {
+  const fMin = opts.floorMin ?? 0, fMax = opts.floorMax ?? 40;
+  const label0 = opts.floorStart ?? 1;          // התווית של קומה 0
+  const red = opts.red ?? 0.4, grow = opts.redGrow ?? 0.08;
+  const open = opts.open !== false;              // בלי הקיר הקדמי – מבט "בית בובות"
+  const concrete = mat(opts.stepColor || '#a39d93'), wallM = mat(opts.wallColor || '#cdbfa6');
+  const n = fMax - fMin + 1;
+  const yBot = fMin * FLOOR_H, yTop = (fMax + 1) * FLOOR_H;
+  // קירות
+  const H = yTop - yBot;
+  const walls = [[2.5, 0, 0.1, 5.1, 0], [-2.5, 0, 0.1, 5.1, 0], [0, -2.5, 5.1, 0.1, 0]];
+  if (!open) walls.push([0, 2.5, 5.1, 0.1, 0]);
+  for (const [x, z, w, d] of walls) { const m = new THREE.Mesh(new THREE.BoxGeometry(w, H, d), wallM); m.position.set(x, yBot + H / 2, z); m.receiveShadow = true; scene.add(m); }
+  // רצפה בתחתית
+  const fl = new THREE.Mesh(new THREE.BoxGeometry(5.1, 0.2, 5.1), concrete); fl.position.set(0, yBot - 0.1, 0); scene.add(fl);
+  // מדרגות ונחיתות (Instanced)
+  const stepGeo = new THREE.BoxGeometry(1, 1, 1);
+  const steps = new THREE.InstancedMesh(stepGeo, concrete, n * 4 * 4 + n * 4);
+  steps.castShadow = true; steps.receiveShadow = true;
+  const d = new THREE.Object3D(); let si = 0;
+  const railM = mat('#3b3f4a', { metalness: 0.4, roughness: 0.5 });
+  const rails = new THREE.InstancedMesh(stepGeo, railM, n * 8);
+  let ri = 0;
+  for (let f = fMin; f <= fMax; f++) {
+    const base = f * FLOOR_H;
+    for (let c = 0; c < 4; c++) {
+      const [cx, cz] = CORNERS[c]; const y = base + c * 0.8;
+      d.position.set(cx, y - 0.15, cz); d.rotation.set(0, 0, 0); d.scale.set(1.5, 0.3, 1.5); d.updateMatrix(); steps.setMatrixAt(si++, d.matrix);
+      // גרם מדרגות מהפינה c לפינה c+1
+      const [nx, nz] = CORNERS[(c + 1) % 4];
+      for (let j = 0; j < 4; j++) {
+        const k = (j + 0.5) / 4;
+        const px = cx + (nx - cx) * (0.27 + 0.46 * k), pz = cz + (nz - cz) * (0.27 + 0.46 * k);
+        const top = y + (j + 1) * 0.2;
+        const alongX = Math.abs(nx - cx) > 0.1;
+        d.position.set(px, top - 0.25, pz); d.scale.set(alongX ? 0.46 : 1.5, 0.5, alongX ? 1.5 : 0.46); d.updateMatrix(); steps.setMatrixAt(si++, d.matrix);
+      }
+      // מעקה בצד הפנימי
+      const ix = cx * 0.55, iz = cz * 0.55, jx = nx * 0.55, jz = nz * 0.55;
+      const len = Math.hypot(jx - ix, jz - iz);
+      d.position.set((ix + jx) / 2, y + 0.4 + 0.9, (iz + jz) / 2);
+      d.rotation.set(0, Math.atan2(jx - ix, jz - iz), 0); d.scale.set(0.06, 0.06, len); d.updateMatrix();
+      const tilt = new THREE.Matrix4().makeRotationAxis(new THREE.Vector3(-(jz - iz), 0, jx - ix).normalize(), Math.atan2(0.8, len));
+      const mtx = d.matrix.clone(); const pos = new THREE.Vector3().setFromMatrixPosition(mtx);
+      mtx.setPosition(0, 0, 0); mtx.premultiply(tilt); mtx.setPosition(pos); rails.setMatrixAt(ri++, mtx);
+      d.position.set(ix, y + 0.45, iz); d.rotation.set(0, 0, 0); d.scale.set(0.07, 0.9, 0.07); d.updateMatrix(); rails.setMatrixAt(ri++, d.matrix);
+    }
+  }
+  steps.count = si; rails.count = ri; scene.add(steps); scene.add(rails);
+  // אדום (מיץ? פטל?) – כתמים על המדרגות וטפטופים על הקירות, יותר ויותר בכל קומה
+  const redM = new THREE.MeshStandardMaterial({ color: '#c8102e', roughness: 0.15, metalness: 0.05 });
+  const rnd = seededRnd(opts.seed || 31);
+  const spots = [], drips = [];
+  for (let f = fMin; f <= fMax; f++) {
+    const lvl = Math.max(0, f - (opts.redFrom ?? 0));
+    const cnt = Math.min(40, Math.round(red * (2 + lvl * grow * 10)));
+    for (let q = 0; q < cnt; q++) {
+      const c = Math.floor(rnd() * 4); const [cx, cz] = CORNERS[c]; const [nx, nz] = CORNERS[(c + 1) % 4];
+      const k = rnd(); const onStep = rnd() < 0.6;
+      let px, pz, py;
+      if (onStep) { const j = Math.floor(k * 4); const kk = (j + 0.5) / 4; px = cx + (nx - cx) * (0.27 + 0.46 * kk); pz = cz + (nz - cz) * (0.27 + 0.46 * kk); py = f * FLOOR_H + c * 0.8 + (j + 1) * 0.2; }
+      else { px = cx + (rnd() - 0.5) * 1.2; pz = cz + (rnd() - 0.5) * 1.2; py = f * FLOOR_H + c * 0.8; }
+      px += (rnd() - 0.5) * 0.3; pz += (rnd() - 0.5) * 0.6;
+      spots.push([px, py + 0.012, pz, 0.08 + rnd() * 0.22 * (1 + lvl * grow)]);
+    }
+    const dc = Math.min(12, Math.round(red * lvl * grow * 6));
+    for (let q = 0; q < dc; q++) {
+      const side = Math.floor(rnd() * 3); const t = (rnd() - 0.5) * 4.6;
+      const x = side === 0 ? 2.44 : side === 1 ? -2.44 : t, z = side === 2 ? -2.44 : t;
+      drips.push([x, f * FLOOR_H + 1 + rnd() * 2, z, 0.3 + rnd() * 1.2, side]);
+    }
+  }
+  if (spots.length) {
+    const im = new THREE.InstancedMesh(new THREE.CylinderGeometry(1, 1, 0.02, 14), redM, spots.length);
+    spots.forEach(([x, y, z, r], i) => { d.position.set(x, y, z); d.rotation.set(0, 0, 0); d.scale.set(r, 1, r * (0.6 + (i % 5) * 0.15)); d.updateMatrix(); im.setMatrixAt(i, d.matrix); });
+    scene.add(im);
+  }
+  if (drips.length) {
+    const im = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), redM, drips.length);
+    drips.forEach(([x, y, z, h, side], i) => { d.position.set(x, y, z); d.rotation.set(0, 0, 0); d.scale.set(side < 2 ? 0.03 : 0.07, h, side < 2 ? 0.07 : 0.03); d.updateMatrix(); im.setMatrixAt(i, d.matrix); });
+    scene.add(im);
+  }
+  // שלטי קומות ומנורות על הקיר הימני, ליד נחיתה C0
+  const lampM = new THREE.MeshBasicMaterial({ color: '#fff2b0' });
+  for (let f = fMin; f <= fMax; f++) {
+    const num = f + label0;
+    const txt = 'קומה \u200E' + num;
+    const sg = sign(txt, 1.3, 0.5, { bg: '#f2ede2', fg: num > 10 && opts.redLabels ? '#b00020' : '#222', size: 150, border: '#333' });
+    sg.position.set(2.44, f * FLOOR_H + 1.75, 0.9); sg.rotation.y = -Math.PI / 2; scene.add(sg);
+    const lamp = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.18, 0.5), lampM); lamp.position.set(2.42, f * FLOOR_H + 2.6, 0.9); scene.add(lamp);
+    const sg2 = sign(txt, 1.5, 0.58, { bg: '#f2ede2', fg: num > 10 && opts.redLabels ? '#b00020' : '#222', size: 150, border: '#333' });
+    sg2.position.set(0.9, f * FLOOR_H + 2.05, -2.44); scene.add(sg2);
+  }
+}
+
+function tower(p) {
+  const floors = p.floors || 10;
+  const g = house(0, 0, p.w || 6, floors * 2.1 + 1.2, p.color || '#8a8178', { roof: '#4a4440', doorColor: '#3a2a20' });
+  const rnd = seededRnd(5);
+  const redM = mat('#c8102e', { roughness: 0.2 });
+  for (let i = 0; i < (p.drops ?? 18); i++) {
+    const m = new THREE.Mesh(new THREE.CylinderGeometry(0.06 + rnd() * 0.12, 0.06 + rnd() * 0.12, 0.02, 12), redM);
+    m.position.set(0.75 + (rnd() - 0.5) * 1.0, 0.02, 2.2 + rnd() * 3.2); g.add(m);
+  }
+  return g;
+}
+
+function drone() {
+  const g = new THREE.Group();
+  const dark = mat('#22252c'), grey = mat('#8a90a0');
+  g.add(box(0.42, 0.12, 0.42, dark, 0, 0, 0, 0.04));
+  for (const r of [Math.PI / 4, -Math.PI / 4]) { const a = box(1.0, 0.04, 0.06, grey, 0, 0.03, 0); a.rotation.y = r; g.add(a); }
+  const rotors = [];
+  for (const [x, z] of [[0.35, 0.35], [-0.35, 0.35], [0.35, -0.35], [-0.35, -0.35]]) {
+    g.add(box(0.06, 0.08, 0.06, dark, x, 0.08, z));
+    const r = new THREE.Group(); r.position.set(x, 0.13, z);
+    for (const a of [0, Math.PI / 2]) { const b = box(0.36, 0.01, 0.05, mat('#d8dde8'), 0, 0, 0); b.rotation.y = a; r.add(b); }
+    g.add(r); rotors.push(r);
+  }
+  const cam = new THREE.Mesh(new THREE.SphereGeometry(0.07, 12, 8), dark); cam.position.set(0, -0.1, 0.12); g.add(cam);
+  const led = new THREE.Mesh(new THREE.SphereGeometry(0.03, 8, 6), new THREE.MeshBasicMaterial({ color: '#ff2020' })); led.position.set(0, 0.07, 0.2); g.add(led);
+  g.userData.rotors = rotors; g.userData.led = led;
+  return g;
+}
+
+function remote() {
+  const g = new THREE.Group();
+  g.add(box(0.36, 0.08, 0.22, '#2b2d36', 0, 0, 0, 0.03));
+  for (const x of [-0.1, 0.1]) g.add(box(0.05, 0.08, 0.05, '#888', x, 0.06, 0));
+  return g;
+}
+
 // ---------- אביזרים ----------
 export function coinMesh(r = 0.22) {
   const face = textTexture('₪', { w: 128, h: 128, bg: '#ffc61a', fg: '#a86400', size: 96 });
@@ -385,6 +529,9 @@ export function propMesh(p) {
     case 'table': return table(0, 0, p.w, p.d, p.h);
     case 'bench': { const g = new THREE.Group(); g.add(box(2.2, 0.12, 0.6, '#b07a4a', 0, 0.55, 0)); g.add(box(2.2, 0.5, 0.1, '#b07a4a', 0, 0.9, -0.27)); for (const sx of [-1, 1]) g.add(box(0.1, 0.55, 0.5, '#444', sx * 0.95, 0.27, 0)); return g; }
     case 'computer': return computerDesk();
+    case 'tower': return tower(p);
+    case 'drone': return drone();
+    case 'remote': return remote();
     case 'door': { const g = new THREE.Group(); g.add(box(1.5, 2.6, 0.12, '#ffffff', 0, 1.3, 0)); g.add(box(1.25, 2.4, 0.14, p.color || '#b9794a', 0, 1.2, 0.03)); g.add(box(0.1, 0.1, 0.12, '#ffd34d', 0.45, 1.2, 0.12)); return g; }
     case 'bed': return bed(p.color);
     case 'box': return box(p.w || 1, p.h || 1, p.d || 1, p.color || '#ccc', 0, (p.h || 1) / 2, 0);
@@ -392,12 +539,13 @@ export function propMesh(p) {
   }
 }
 
-export const SETS = { street, kitchen, classroom, dentist, bedroom };
+export const SETS = { street, kitchen, classroom, dentist, bedroom, stairwell };
 export { screenTex };
 
 export function buildSet(scene, name, time, opts = {}) {
   const indoor = ['kitchen', 'classroom', 'dentist', 'bedroom'].includes(name);
-  lights(scene, indoor ? (time === 'night' ? 'indoorNight' : 'indoor') : time);
+  lights(scene, name === 'stairwell' ? 'stairs' : indoor ? (time === 'night' ? 'indoorNight' : 'indoor') : time);
+  if (scene.fog && opts.fogNear != null) { scene.fog.near = opts.fogNear; scene.fog.far = opts.fogFar ?? scene.fog.far; }
   scene.traverse((o) => { if (o.isLight) o.layers.enableAll(); });
   const fn = SETS[name];
   if (!fn) { console.warn('תפאורה לא מוכרת', name); street(scene, { ...opts, time }); return; }

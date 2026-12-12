@@ -34,6 +34,17 @@
   .timer { position: absolute; top: 70px; left: 50%; transform: translateX(-50%); direction: ltr; display: flex; align-items: center; gap: 10px;
            background: rgba(235,248,255,.92); border: 4px solid #1d3b6e; border-radius: 40px; padding: 6px 26px 6px 12px;
            font-weight: 900; font-size: 50px; color: #1d3b6e; box-shadow: 0 6px 0 rgba(0,0,0,.3); }
+  .counter.labeled { padding: 8px 26px 8px 22px; }
+  .counter .lbl { font-size: 34px; color: #ffcf26; }
+  .rec { position: absolute; inset: 0; font-family: 'Rubik', monospace; color: #fff; text-shadow: 0 2px 4px #000; direction: ltr; }
+  .rec i { position: absolute; width: 56px; height: 56px; border: 5px solid rgba(255,255,255,.9); }
+  .rec .c1 { top: 40px; left: 30px; border-right: 0; border-bottom: 0; } .rec .c2 { top: 40px; right: 30px; border-left: 0; border-bottom: 0; }
+  .rec .c3 { bottom: 40px; left: 30px; border-right: 0; border-top: 0; } .rec .c4 { bottom: 40px; right: 30px; border-left: 0; border-top: 0; }
+  .rec .dot { position: absolute; top: 62px; left: 60px; width: 22px; height: 22px; border-radius: 50%; background: #ff2a2a; }
+  .rec .rtxt { position: absolute; top: 54px; left: 92px; font-size: 30px; font-weight: 900; }
+  .rec .rtime { position: absolute; bottom: 58px; right: 64px; font-size: 26px; font-weight: 700; }
+  .rec .rlabel { position: absolute; bottom: 58px; left: 64px; font-size: 26px; font-weight: 700; }
+  .static { position: absolute; inset: 0; background-color: #777; background-image: var(--noise); background-size: 256px 256px; image-rendering: pixelated; }
   .frost { position: absolute; inset: 0; background: radial-gradient(ellipse at center, transparent 50%, rgba(190,235,255,.55) 100%);
            box-shadow: inset 0 0 60px rgba(220,245,255,.9); }
   .flash { position: absolute; inset: 0; background: #fff; }

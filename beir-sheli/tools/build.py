@@ -230,6 +230,7 @@ def build_timeline(ep_dir, ep, cast, cache_dir, lex=None):
                 "scale": a.get("scale", 1),
                 "anim": sched(a.get("anim"), "idle"), "expr": sched(a.get("expr"), "neutral"),
                 "move": [[p[0], p[1], T(p[2])] for p in a.get("move", [])],
+                "lift": [[v, T(t)] for v, t in a.get("lift", [])], "linear": a.get("linear", False),
                 "hold": a.get("hold"), "speak": speak, "phase": a.get("phase", rng.random() * 3),
             })
 
@@ -296,7 +297,8 @@ def build_timeline(ep_dir, ep, cast, cache_dir, lex=None):
             "set": shot.get("set", "street"), "setOpts": shot.get("setOpts", {}), "time": shot.get("time", "day"),
             "actors": actors, "camera": {"keys": keys, "ease": cam.get("ease", "inout")},
             "fx": fx_out,
-            "props": [dict(p, **({"screen": [[n, T(t)] for n, t in p["screen"]]} if isinstance(p.get("screen"), list) else {}))
+            "props": [dict(p, **({"screen": [[n, T(t)] for n, t in p["screen"]]} if isinstance(p.get("screen"), list) else {}),
+                           **({"move": [[m[0], m[1], m[2], T(m[3])] for m in p["move"]]} if isinstance(p.get("move"), list) else {}))
                       for p in shot.get("props", [])], "captions": captions, "card": shot.get("card"),
         })
         t_global += shot["_dur"]
@@ -365,7 +367,7 @@ def main():
 
     print("  2/4 מיקס קול, אפקטים ומוזיקה…")
     mix_wav = os.path.join(bdir, "mix.wav")
-    audio.mix(tl["duration"], voices, sfx, spans, mix_wav, ep.get("musicGain", -17))
+    audio.mix(tl["duration"], voices, sfx, spans, mix_wav, ep.get("musicGain", -17), ep.get("musicStyle", "happy"))
 
     if args.no_render:
         print("  נשמר טיימליין ומיקס. לתצוגה מקדימה: npm run preview")
