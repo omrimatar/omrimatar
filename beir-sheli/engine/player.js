@@ -1,7 +1,7 @@
 // נגן הפרק: טוען timeline.json ומצייר כל רגע בזמן t (דטרמיניסטי – אותו t תמיד אותה תמונה).
 import * as THREE from 'three';
 import { makeCharacter, poseAt, applyPose, setFace, mat } from './characters.js';
-import { buildSet, propMesh, coinMesh, pillow, screenTex, clockTex, haloTex, box } from './sets.js';
+import { buildSet, propMesh, coinMesh, pillow, screenTex, clockTex, haloTex, box, doodleTex, doodleMesh } from './sets.js';
 
 const params = new URLSearchParams(location.search);
 const EP = params.get('ep');
@@ -62,7 +62,12 @@ function buildShot(shot) {
       tip.add(p);
     }
     scene.add(obj);
-    actors.set(a.id, { obj, spec: a });
+    const wears = [];
+    for (const w of a.wear || []) { // ציור שמחובר לגב (כנפיים, גלימה)
+      const d = doodleMesh(w.shape, w.w || 1.6, w.h || 1.2); const o = w.offset || [0, 0.7, -0.32]; d.position.set(...o);
+      obj.userData.torso.add(d); wears.push({ d, w });
+    }
+    actors.set(a.id, { obj, spec: a, wears });
   }
   const propObjs = [];
   for (const p of shot.props) {
@@ -234,6 +239,11 @@ function updateActors(s, t) {
     for (const [ws, we] of sp.speak) if (tt >= ws && tt < we) { mouth = ((tt - ws) * 8) % 1 < 0.62 ? (['shock', 'surprised', 'scared'].includes(expr) ? 2 : 1) : 0; break; }
     const blink = !frozen && ((tt + sp.phase * 1.7) % 3.4) < 0.11 && !['happy', 'laugh', 'dizzy', 'sleep'].includes(expr);
     setFace(a.obj, expr, mouth, blink ? 1 : 0);
+    for (const { d, w } of a.wears || []) {
+      const k = Array.isArray(w.draw) ? clamp((tt - w.draw[0]) / Math.max(0.05, w.draw[1] - w.draw[0])) : 1;
+      d.userData.doodleMesh.material.map = doodleTex(w.shape, k); d.visible = !(Array.isArray(w.draw) && tt < w.draw[0]);
+      d.scale.x = 1 + (w.flap ? 0.18 * Math.sin(tt * (w.flap || 10)) : 0);
+    }
   }
   // אביזרים בתנועה (רחפן וכו')
   for (const { m, p } of s.propObjs) {
@@ -249,6 +259,15 @@ function updateActors(s, t) {
     if (p.hover) m.position.y += 0.04 * Math.sin(t * 6);
     if (m.userData.rotors) for (const r of m.userData.rotors) r.rotation.y = t * (p.spin ?? 60);
     if (m.userData.led) m.userData.led.visible = (t * 2) % 1 < 0.5;
+    if (m.userData.doodle) { // ציור: מצטייר לאט, פונה למצלמה, מתנדנד
+      const k = Array.isArray(p.draw) ? clamp((t - p.draw[0]) / Math.max(0.05, p.draw[1] - p.draw[0])) : 1;
+      m.userData.doodleMesh.material.map = doodleTex(m.userData.doodle, k);
+      m.visible = !(Array.isArray(p.draw) && t < p.draw[0]) && !(p.gone != null && t >= p.gone + 0.3);
+      if (p.billboard !== false) m.rotation.y = Math.atan2(camera.position.x - m.position.x, camera.position.z - m.position.z);
+      if (p.wobble) m.userData.doodleMesh.rotation.z = p.wobble * Math.sin(t * 6 + (p.phase || 0));
+      const sc = (p.scale || 1) * (p.gone != null && t >= p.gone ? Math.max(0.001, 1 - (t - p.gone) / 0.3) : 1); m.scale.setScalar(sc);
+      if (p.flipAt != null) m.userData.doodleMesh.scale.x = t >= p.flipAt ? -1 : 1;
+    }
     if (m.userData.gem) {
       const G = m.userData.gem; let c = p.colors ? p.colors[0][0] : '#88aaff', since = 0;
       for (const [cc, at] of p.colors || []) if (t >= at) { c = cc; since = t - at; }

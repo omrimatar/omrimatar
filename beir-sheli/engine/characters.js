@@ -350,6 +350,9 @@ export const ANIMS = {
   holdHands(t, g) { const p = ANIMS.idle(t, g); p.armR = [-0.9, 0, -0.35]; p.armL = [-1.2, 0, 0.4]; return p; },
   peek(t, g) { const p = ANIMS.idle(t, g); p.torso[0] = 0.45; p.head[0] = -0.25; p.armR = [-1.2, 0, 0.3]; p.armL = [-0.4, 0, -0.2]; return p; },
   shout(t, g) { const p = ANIMS.idle(t, g); p.armL = [-2.0, 0.3, 0.7]; p.armR = [-2.0, -0.3, -0.7]; p.head[0] = -0.1 + 0.05 * sin(g * 8); p.torso[0] = 0.15; return p; },
+  fly(t, g) { const p = Z(); const b = sin(g * 5); p.armL = [-0.2, 0, -1.4 - 0.3 * b]; p.armR = [-0.2, 0, 1.4 + 0.3 * b]; p.legL[0] = 0.4; p.legR[0] = 0.25; p.torso[0] = 0.2; p.torso[2] = 0.25 * sin(g * 3); p.y = 0.1 * b; return p; },
+  draw(t, g) { const p = ANIMS.idle(t, g); p.armR = [-1.4 + 0.35 * sin(g * 5), 0, 0.1 + 0.35 * cos(g * 4)]; p.head[0] = -0.05; return p; },
+  throw(t, g) { const p = ANIMS.idle(t, g); const k = Math.min(1, t / 0.35); p.armR = [-2.6 + 2.0 * k * k, 0, 0.2]; p.torso[0] = 0.15 * k; return p; },
   lie(t, g) { const p = ANIMS.idle(t, g); return p; },
 };
 

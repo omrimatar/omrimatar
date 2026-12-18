@@ -661,6 +661,56 @@ function clockhouse(scene, opts) {
 }
 
 // ---------- משחק מחשב ועוגיות ----------
+// ---------- ציורים לבנים (הכוח הלבן): נראים כמו ציור של ילד ----------
+function wob(seed) { let s = seed; return () => (s = (s * 16807) % 2147483647) / 2147483647 - 0.5; }
+function circlePts(cx, cy, r, n = 28, j = 0.02, seed = 3, ry = r) { const w = wob(seed); const pts = []; for (let i = 0; i <= n; i++) { const a = (i / n) * Math.PI * 2; pts.push([cx + Math.cos(a) * (r + w() * j), cy + Math.sin(a) * (ry + w() * j)]); } return pts; }
+const DOODLES = {
+  line: () => [[[0.1, 0.5], [0.3, 0.58], [0.5, 0.45], [0.7, 0.56], [0.9, 0.48]]],
+  cookie: () => [circlePts(0.5, 0.5, 0.4, 30, 0.04, 5), circlePts(0.38, 0.6, 0.04, 8, 0.01, 7), circlePts(0.6, 0.62, 0.035, 8, 0.01, 8), circlePts(0.5, 0.38, 0.045, 8, 0.01, 9), circlePts(0.66, 0.42, 0.03, 8, 0.01, 10)],
+  wings: () => [
+    [[0.5, 0.55], [0.38, 0.8], [0.25, 0.92], [0.12, 0.85], [0.05, 0.7], [0.15, 0.68], [0.08, 0.55], [0.2, 0.52], [0.15, 0.4], [0.3, 0.42], [0.5, 0.5]],
+    [[0.5, 0.55], [0.6, 0.7], [0.72, 0.78], [0.8, 0.72], [0.76, 0.62], [0.84, 0.58], [0.78, 0.5], [0.66, 0.48], [0.5, 0.5]]],
+  dragon: () => [
+    [[0.18, 0.35], [0.25, 0.5], [0.45, 0.56], [0.62, 0.52], [0.7, 0.4], [0.6, 0.3], [0.4, 0.28], [0.25, 0.3], [0.18, 0.35]],
+    [[0.62, 0.52], [0.7, 0.66], [0.74, 0.76]], [[0.68, 0.48], [0.78, 0.64], [0.8, 0.72]],
+    circlePts(0.79, 0.8, 0.09, 18, 0.015, 11),
+    circlePts(0.81, 0.83, 0.018, 8, 0.004, 12), circlePts(0.85, 0.83, 0.032, 8, 0.004, 13),
+    [[0.76, 0.75], [0.82, 0.74], [0.88, 0.76]],
+    [[0.3, 0.55], [0.33, 0.64], [0.37, 0.56], [0.41, 0.66], [0.45, 0.57], [0.5, 0.67], [0.54, 0.56]],
+    [[0.18, 0.35], [0.1, 0.42], [0.05, 0.55], [0.1, 0.6], [0.12, 0.52]],
+    [[0.3, 0.29], [0.28, 0.12]], [[0.36, 0.28], [0.38, 0.12]], [[0.52, 0.29], [0.5, 0.12]], [[0.58, 0.3], [0.62, 0.13]],
+    [[0.42, 0.52], [0.36, 0.78], [0.48, 0.72], [0.55, 0.85], [0.58, 0.6]]],
+  ball: () => [circlePts(0.5, 0.5, 0.4, 26, 0.03, 15), [[0.12, 0.5], [0.3, 0.58], [0.5, 0.5], [0.7, 0.42], [0.88, 0.5]], [[0.5, 0.1], [0.42, 0.3], [0.5, 0.5], [0.58, 0.7], [0.5, 0.9]]],
+  cape: () => [[[0.3, 0.92], [0.7, 0.92], [0.85, 0.12], [0.72, 0.2], [0.6, 0.1], [0.5, 0.2], [0.4, 0.1], [0.28, 0.2], [0.15, 0.12], [0.3, 0.92]], [[0.35, 0.82], [0.5, 0.76], [0.65, 0.82]]],
+  star: () => { const p = []; for (let k = 0; k <= 10; k++) { const a = Math.PI / 2 + k * Math.PI / 5, r = k % 2 ? 0.18 : 0.42; p.push([0.5 + Math.cos(a) * r, 0.5 + Math.sin(a) * r]); } return [p]; },
+};
+const DOODLE_CACHE = new Map();
+export function doodleTex(shape, k) {
+  const step = Math.round(Math.max(0, Math.min(1, k)) * 20);
+  const key = shape + '|' + step;
+  if (DOODLE_CACHE.has(key)) return DOODLE_CACHE.get(key);
+  const strokes = (DOODLES[shape] || DOODLES.line)();
+  const tex = canvasTex(512, 512, (g, W) => {
+    g.clearRect(0, 0, W, W); g.lineCap = 'round'; g.lineJoin = 'round';
+    const segs = []; let total = 0;
+    for (const st of strokes) for (let i = 1; i < st.length; i++) { const L = Math.hypot(st[i][0] - st[i - 1][0], st[i][1] - st[i - 1][1]); segs.push([st[i - 1], st[i], L, st]); total += L; }
+    let left = total * step / 20;
+    if (step === 20) { g.fillStyle = 'rgba(220,240,255,0.18)'; for (const st of strokes) if (st.length > 4) { g.beginPath(); st.forEach(([x, y], i) => (i ? g.lineTo(x * W, (1 - y) * W) : g.moveTo(x * W, (1 - y) * W))); g.fill(); } }
+    for (const pass of [[26, 'rgba(160,210,255,0.35)'], [12, '#ffffff']]) {
+      g.lineWidth = pass[0]; g.strokeStyle = pass[1]; let rem = left;
+      for (const [a, b, L] of segs) { if (rem <= 0) break; const f = Math.min(1, rem / L); g.beginPath(); g.moveTo(a[0] * W, (1 - a[1]) * W); g.lineTo((a[0] + (b[0] - a[0]) * f) * W, (1 - (a[1] + (b[1] - a[1]) * f)) * W); g.stroke(); rem -= L; }
+    }
+  });
+  DOODLE_CACHE.set(key, tex);
+  return tex;
+}
+export function doodleMesh(shape, w = 1, h = 1) {
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: doodleTex(shape, 1), transparent: true, side: THREE.DoubleSide, depthWrite: false, toneMapped: false }));
+  m.renderOrder = 3; m.userData.doodle = shape;
+  const g = new THREE.Group(); g.add(m); g.userData.doodleMesh = m; g.userData.doodle = shape;
+  return g;
+}
+
 // ---------- כוחות־על: יהלום, לוח צבעים, הילה ----------
 let HALO = null;
 export function haloTex() {
@@ -861,6 +911,7 @@ export function propMesh(p) {
     case 'oldhouse': return oldHouse(p);
     case 'cookieshelf': return cookieShelf();
     case 'diamond': return diamond();
+    case 'doodle': return doodleMesh(p.shape, p.w || 1, p.h || 1);
     case 'powerboard': return powerBoard();
     case 'hoop': return hoop();
     case 'ball': return ball();

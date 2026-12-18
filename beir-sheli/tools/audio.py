@@ -224,6 +224,28 @@ def sfx_rewind():
     return _filt(x, "bandpass", [200, 4000]) * np.minimum(1, (d - t) / 0.3) * 0.4
 
 
+def sfx_roar():
+    """שאגת דרקון (מצוירת – קצת מצחיקה)."""
+    d = 1.3
+    t = _t(d)
+    f = 110 * (1 + 0.4 * np.sin(np.pi * t / d)) * (1 + 0.05 * np.sin(2 * np.pi * 23 * t))
+    saw = 2 * ((np.cumsum(f) / SR) % 1) - 1
+    x = _filt(saw, "lowpass", 900) + _filt(_noise(d), "bandpass", [200, 1200]) * 0.6
+    return x * np.sin(np.pi * t / d) ** 0.6 * 0.55
+
+
+def sfx_sparkle():
+    """ניצוצות של ציור באוויר."""
+    d = 0.9
+    t = _t(d)
+    x = np.zeros(len(t))
+    for i, f in enumerate((2637, 3136, 3520, 2794, 3951)):
+        st = int(i * 0.12 * SR)
+        tt = t[: len(t) - st]
+        x[st:] += np.sin(2 * np.pi * f * tt) * np.exp(-9 * tt) * 0.2
+    return x
+
+
 def sfx_rise():
     d = 0.8
     x = _filt(_noise(d), "bandpass", [800, 5000]) * np.linspace(0, 1, int(SR * d)) ** 2
