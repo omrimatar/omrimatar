@@ -60,6 +60,7 @@ const SKIES = {
   night: { sky: [[0, '#0a1030'], [1, '#2a3a7a']], hemi: ['#7080c0', '#202030', 0.9], sun: ['#a0b4ff', 0.9], sunPos: [5, 10, 5], fog: '#1a2450' },
   stairs: { sky: [[0, '#06070c'], [1, '#14161f']], hemi: ['#d8d2c4', '#2a2420', 1.25], sun: ['#fff0d0', 1.1], sunPos: [3, 40, 8], fog: '#0b0c12', fogNear: 7, fogFar: 26, noShadow: true },
   tvworld: { sky: [[0, '#1a1a1a'], [0.6, '#4a4a4a'], [1, '#8a8a8a']], hemi: ['#dddddd', '#333333', 1.3], sun: ['#ffffff', 1.4], sunPos: [2, 12, 6], fog: '#6a6a6a', fogNear: 8, fogFar: 30 },
+  gameworld: { sky: [[0, '#3fa9ff'], [0.7, '#8fd8ff'], [1, '#e6f7ff']], hemi: ['#ffffff', '#7a9a5a', 1.7], sun: ['#fff6e0', 2.6], sunPos: [6, 14, 8], fog: '#bfe8ff', fogNear: 18, fogFar: 50 },
   clockhouse: { sky: [[0, '#140d1f'], [1, '#2a1d3d']], hemi: ['#c9b7ff', '#2a1d3d', 1.1], sun: ['#e8dcff', 0.8], sunPos: [2, 10, 6], fog: '#1a1228', fogNear: 9, fogFar: 32, noShadow: true },
   indoorNight: { sky: [[0, '#0b1230'], [1, '#1d2a5a']], hemi: ['#8f9ee0', '#2a2a40', 1.15], sun: ['#9fb4ff', 0.9], sunPos: [-5, 8, 6], fog: null },
   indoor: { sky: [[0, '#cfd8ff'], [1, '#f2f2ff']], hemi: ['#ffffff', '#9a8a7a', 1.7], sun: ['#fff2e0', 2.0], sunPos: [4, 9, 7], fog: null },
@@ -659,6 +660,68 @@ function clockhouse(scene, opts) {
   scene.userData.clocks = clocks;
 }
 
+// ---------- משחק מחשב ועוגיות ----------
+function cookieShelf() {
+  const g = new THREE.Group();
+  g.add(box(2.2, 0.12, 0.6, '#c58a55', 0, 3.1, 0, 0.02));
+  for (const x of [-1.0, 1.0]) g.add(box(0.1, 0.4, 0.5, '#a8693c', x, 2.85, 0));
+  const jar = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.3, 0.6, 20), new THREE.MeshStandardMaterial({ color: '#ffffff', transparent: true, opacity: 0.55, roughness: 0.1 }));
+  jar.position.set(0, 3.46, 0); g.add(jar);
+  g.add(box(0.5, 0.08, 0.5, '#e63946', 0, 3.8, 0, 0.04));
+  for (let i = 0; i < 6; i++) { const c = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.12, 0.05, 14), mat('#c58a3a')); c.position.set(((i * 37) % 5 - 2) * 0.07, 3.22 + i * 0.07, ((i * 13) % 3 - 1) * 0.07); c.rotation.x = 0.3 * (i % 2); g.add(c); }
+  const lbl = sign('עוגיות', 0.6, 0.22, { bg: '#fff3d6', fg: '#7a3a00', size: 180 }); lbl.position.set(0, 3.42, 0.33); g.add(lbl);
+  return g;
+}
+
+function hoop() {
+  const g = new THREE.Group();
+  g.add(box(0.15, 3.2, 0.15, '#555b66', 0, 1.6, 0));
+  g.add(box(1.4, 0.9, 0.08, '#ffffff', 0, 3.3, 0.35));
+  g.add(box(0.55, 0.4, 0.09, '#e63946', 0, 3.15, 0.36));
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(0.28, 0.03, 8, 24), mat('#ff7a1a')); ring.rotation.x = Math.PI / 2; ring.position.set(0, 2.95, 0.72); g.add(ring);
+  const net = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.18, 0.4, 12, 1, true), new THREE.MeshStandardMaterial({ color: '#ffffff', wireframe: true })); net.position.set(0, 2.75, 0.72); g.add(net);
+  return g;
+}
+
+function ball() {
+  const t = canvasTex(128, 64, (g, W, H) => { g.fillStyle = '#ff7a1a'; g.fillRect(0, 0, W, H); g.strokeStyle = '#3a1a00'; g.lineWidth = 3; g.beginPath(); g.moveTo(0, H / 2); g.lineTo(W, H / 2); g.moveTo(W / 2, 0); g.lineTo(W / 2, H); g.stroke(); });
+  const m = new THREE.Mesh(new THREE.SphereGeometry(0.2, 18, 14), new THREE.MeshStandardMaterial({ map: t, roughness: 0.6 })); m.castShadow = true;
+  const g = new THREE.Group(); g.add(m); return g;
+}
+
+function slime(color = '#5fd35f') {
+  const g = new THREE.Group();
+  const body = new THREE.Mesh(new RoundedBoxGeometry(0.9, 0.75, 0.9, 4, 0.25), new THREE.MeshStandardMaterial({ color, roughness: 0.25, transparent: true, opacity: 0.9 }));
+  body.position.y = 0.38; body.castShadow = true; g.add(body);
+  const eye = new THREE.MeshBasicMaterial({ color: '#ffffff' }), pupil = new THREE.MeshBasicMaterial({ color: '#111111' });
+  for (const x of [-0.18, 0.18]) {
+    const e = new THREE.Mesh(new THREE.SphereGeometry(0.11, 12, 10), eye); e.position.set(x, 0.5, 0.43); g.add(e);
+    const pp = new THREE.Mesh(new THREE.SphereGeometry(0.055, 10, 8), pupil); pp.position.set(x, 0.49, 0.53); g.add(pp);
+  }
+  g.add(box(0.3, 0.05, 0.02, '#1a3a1a', 0, 0.3, 0.46));
+  g.userData.squash = body;
+  return g;
+}
+
+function gameworld(scene, opts) {
+  // עולם משחק צבעוני: אריחי דשא, פלטפורמות צפות, קוביות כוכב, עננים מרובעים
+  const fl = new THREE.Mesh(new THREE.PlaneGeometry(80, 80), new THREE.MeshStandardMaterial({ map: canvasTex(128, 128, (g) => { for (let y = 0; y < 8; y++) for (let x = 0; x < 8; x++) { g.fillStyle = (x + y) % 2 ? '#5cc94a' : '#4fb83f'; g.fillRect(x * 16, y * 16, 16, 16); } }, [24, 24]), roughness: 0.9 }));
+  fl.rotation.x = -Math.PI / 2; fl.receiveShadow = true; scene.add(fl);
+  const rnd = seededRnd(opts.seed || 21);
+  for (let i = 0; i < 9; i++) {
+    const x = (rnd() - 0.5) * 16, z = -4 - rnd() * 14, y = 2 + rnd() * 4;
+    scene.add(box(2.2, 0.5, 1.2, '#b5651d', x, y, z, 0.04)); scene.add(box(2.2, 0.15, 1.2, '#5cc94a', x, y + 0.32, z, 0.03));
+  }
+  const starTex = canvasTex(128, 128, (g, W) => { g.fillStyle = '#ffcf26'; g.fillRect(0, 0, W, W); g.strokeStyle = '#a86400'; g.lineWidth = 10; g.strokeRect(5, 5, W - 10, W - 10);
+    g.fillStyle = '#fff'; g.beginPath(); for (let k = 0; k < 10; k++) { const a = -Math.PI / 2 + k * Math.PI / 5, r = k % 2 ? 22 : 48; g.lineTo(64 + Math.cos(a) * r, 64 + Math.sin(a) * r); } g.fill(); });
+  const starM = new THREE.MeshStandardMaterial({ map: starTex, emissive: '#ffcf26', emissiveIntensity: 0.25 });
+  const blocks = [];
+  for (let i = 0; i < 6; i++) { const b = new THREE.Mesh(new THREE.BoxGeometry(0.8, 0.8, 0.8), starM); b.position.set(-5 + i * 2.1, 3.2 + (i % 2) * 0.8, -3 - (i % 3) * 2); b.castShadow = true; scene.add(b); blocks.push(b); }
+  for (let i = 0; i < 7; i++) { const c = new THREE.Group(); for (let k = 0; k < 3; k++) c.add(box(1.2, 0.6, 0.6, '#ffffff', k * 0.8, (k % 2) * 0.3, 0)); c.position.set(-14 + i * 5, 10 + (i % 3), -22 - (i % 2) * 4); scene.add(c); }
+  for (const [x, z] of [[-7, -6], [7, -8], [-9, -14], [9, -16]]) { scene.add(box(0.5, 2.2, 0.5, '#8a5a35', x, 1.1, z)); scene.add(box(2.0, 1.6, 2.0, '#3fae3a', x, 2.8, z, 0.15)); }
+  scene.userData.spinBlocks = blocks;
+}
+
 function juiceMachine() {
   const g = new THREE.Group();
   g.add(box(2.2, 2.0, 1.4, '#e23d5b', 0, 1.0, 0, 0.1));
@@ -757,6 +820,10 @@ export function propMesh(p) {
     case 'remote': return remote();
     case 'juicemachine': return juiceMachine();
     case 'oldhouse': return oldHouse(p);
+    case 'cookieshelf': return cookieShelf();
+    case 'hoop': return hoop();
+    case 'ball': return ball();
+    case 'slime': return slime(p.color);
     case 'clock': return clockFace(p.r || 0.5);
     case 'tv': return tvSet(p.state);
     case 'crt': return crt();
@@ -770,12 +837,12 @@ export function propMesh(p) {
   }
 }
 
-export const SETS = { street, kitchen, classroom, dentist, bedroom, stairwell, livingroom, tvworld, clockhouse };
+export const SETS = { street, kitchen, classroom, dentist, bedroom, stairwell, livingroom, tvworld, clockhouse, gameworld };
 export { screenTex };
 
 export function buildSet(scene, name, time, opts = {}) {
   const indoor = ['kitchen', 'classroom', 'dentist', 'bedroom', 'livingroom'].includes(name);
-  lights(scene, name === 'stairwell' ? 'stairs' : name === 'tvworld' ? 'tvworld' : name === 'clockhouse' ? 'clockhouse' : indoor ? (time === 'night' ? 'indoorNight' : 'indoor') : time);
+  lights(scene, name === 'stairwell' ? 'stairs' : name === 'tvworld' ? 'tvworld' : name === 'clockhouse' ? 'clockhouse' : name === 'gameworld' ? 'gameworld' : indoor ? (time === 'night' ? 'indoorNight' : 'indoor') : time);
   if (scene.fog && opts.fogNear != null) { scene.fog.near = opts.fogNear; scene.fog.far = opts.fogFar ?? scene.fog.far; }
   scene.traverse((o) => { if (o.isLight) o.layers.enableAll(); });
   const fn = SETS[name];

@@ -27,21 +27,25 @@ PUNCT = ".,:;!?…\"'״׳()–-"
 
 
 # ---------- זמנים ----------
-_TIME_RE = re.compile(r"^(?:(start|end)|L(\d+)(\.end)?|W(\d+)\.(\d+))?\s*([+-]\s*[\d.]+)?$")
+_TIME_BASE = re.compile(r"^(start|end|L(\d+)(\.end)?|W(\d+)\.(\d+))?")
+_TIME_OFF = re.compile(r"[+-][\d.]+")
 
 
 def resolve_time(expr, shot):
     """ממיר ביטוי זמן לשניות מתחילת השוט.
-    מספר | "end" | "end-0.5" | "L1" (תחילת שורה 1) | "L1.end+0.2" | "W0.3" (מילה 3 בשורה 0)."""
+    מספר | "end" | "end-0.5" | "L1" (תחילת שורה 1) | "L1.end+0.2" | "W0.3" (מילה 3 בשורה 0).
+    אפשר כמה היסטים ברצף: "L1.end+0.5-0.2"."""
     if expr is None:
         return 0.0
     if isinstance(expr, (int, float)):
         return float(expr)
     s = str(expr).replace(" ", "")
-    m = _TIME_RE.match(s)
-    if not m:
+    m = _TIME_BASE.match(s)
+    rest = s[m.end():]
+    offs = _TIME_OFF.findall(rest)
+    if "".join(offs) != rest or (not m.group(0) and not offs):
         raise ValueError(f"ביטוי זמן לא מוכר: {expr!r}")
-    kw, li, lend, wl, wi, off = m.groups()
+    kw, li, lend, wl, wi = m.group(1), m.group(2), m.group(3), m.group(4), m.group(5)
     base = 0.0
     if kw == "end":
         base = shot["_dur"]
@@ -53,7 +57,7 @@ def resolve_time(expr, shot):
         ws = ln["words"]
         idx = min(int(wi), len(ws) - 1)
         base = ln["t"] + ws[idx]["s"]
-    return base + (float(off) if off else 0.0)
+    return base + sum(float(o) for o in offs)
 
 
 # ---------- כתוביות ----------
@@ -287,6 +291,8 @@ def build_timeline(ep_dir, ep, cast, cache_dir, lex=None):
                     f[key] = T(f[key])
             if "dur" in f and isinstance(f["dur"], str):
                 f["dur"] = T(f["dur"]) - f.get("at", 0)
+            if typ == "hud" and "livesAt" in f:
+                f["livesAt"] = [[v, T(t)] for v, t in f["livesAt"]]
             if typ == "yarn" and "vanishAt" in f:
                 f["vanishAt"] = T(f["vanishAt"])
             if typ == "blackout" and isinstance(f.get("eyesOff"), dict):

@@ -190,6 +190,9 @@ function updateActors(s, t) {
     if (p.hover) m.position.y += 0.04 * Math.sin(t * 6);
     if (m.userData.rotors) for (const r of m.userData.rotors) r.rotation.y = t * (p.spin ?? 60);
     if (m.userData.led) m.userData.led.visible = (t * 2) % 1 < 0.5;
+    if (!(Array.isArray(p.move) && p.move.length)) { if (m.userData.baseY === undefined) m.userData.baseY = m.position.y; m.position.y = m.userData.baseY; }
+    if (p.hop) { const ph = Math.abs(Math.sin(t * (p.hopSpeed ?? 4) + (p.phase || 0))); m.position.y += ph * p.hop; if (m.userData.squash) m.userData.squash.scale.set(1 + 0.15 * (1 - ph), 1 - 0.2 * (1 - ph), 1 + 0.15 * (1 - ph)); }
+    if (p.spin) m.rotation.y = t * p.spin;
     if (m.userData.valve && p.closeAt != null) {
       const k = clamp((t - (p.closeAt - 0.9)) / 0.9);
       m.userData.valve.rotation.x = k * Math.PI * 4;
@@ -208,6 +211,7 @@ function updateActors(s, t) {
     if (m.userData.hands && !m.userData.clocks) spinClocks([m], p.clockSpeed ?? 2);
     if (m.userData.door) { let open = 0; for (const [a, b] of p.open || []) if (t >= a) open = t < b ? clamp((t - a) / 0.5) : 1 - clamp((t - b) / 0.5); m.userData.door.rotation.y = -1.6 * open; }
   }
+  if (s.scene.userData.spinBlocks) s.scene.userData.spinBlocks.forEach((b, i) => { if (b.userData.y0 === undefined) b.userData.y0 = b.position.y; b.rotation.y = t * 1.2 + i; b.position.y = b.userData.y0 + 0.12 * Math.sin(t * 3 + i); });
   if (s.scene.userData.crts) { const fr = Math.floor(t * 24); s.scene.userData.crts.forEach((c, i) => c.userData.staticScreen.material.map.offset.set(((fr * 37 + i * 13) % 97) / 97, ((fr * 53 + i * 7) % 89) / 89)); }
   // מסכי מחשב לפי הזמן
   for (const { m, p } of s.propObjs) {
@@ -372,6 +376,12 @@ function updateFx(s, t, html) {
         const blink = ((t + (a.spec.phase || 0) * 1.3) % 2.6) < 0.12;
         for (const [x, y] of [[x0, y0], [x1, y1]]) html.push(`<div class="eye" style="left:${x}px;top:${y - sz * 0.15}px;width:${sz}px;height:${blink ? 2 : sz * 1.25}px"><i style="width:${sz * 0.42}px;height:${sz * 0.42}px"></i></div>`);
       }
+    }
+    if (f.type === 'hud' && t >= f.from && t < f.to) { // תצוגת משחק: לבבות, ניקוד, שלב
+      let lives = f.lives ?? 3; for (const [v, at] of f.livesAt || []) if (t >= at) lives = v;
+      const k = clamp((t - f.from) / Math.max(0.1, (f.to - f.from)));
+      const score = Math.round((f.scoreFrom ?? 0) + ((f.scoreTo ?? 0) - (f.scoreFrom ?? 0)) * k);
+      html.push(`<div class="hud"><span class="hearts">${'<i class="h"></i>'.repeat(lives)}${'<i class="h off"></i>'.repeat(Math.max(0, (f.maxLives ?? 3) - lives))}</span><span class="score">${fmt(score)}</span>${f.level ? `<span class="lvl">${f.level}</span>` : ''}</div>`);
     }
     if (f.type === 'tvframe' && t >= f.from && t < f.to) {
       html.push('<div class="tvframe"><div class="scan"></div></div>');
