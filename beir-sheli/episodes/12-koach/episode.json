@@ -1,0 +1,1742 @@
+{
+  "id": "12-koach",
+  "title": "בעיר שלי, מי שבן עשר מקבל כוח־על – חלק 1",
+  "narrator": "harel",
+  "fps": 30,
+  "music": true,
+  "series": {
+    "id": "koach",
+    "title": "הכוח הלבן",
+    "part": 1
+  },
+  "youtube": {
+    "title": "בעיר שלי, מי שבן עשר מקבל כוח־על ⚡ (חלק 1) #shorts",
+    "description": "בעיר שלי, מי שבן עשר נוגע ביהלום במרכז העיר – והיהלום נדלק בצבע של הכוח שלו! 🔥💧❄️🪨⚡\nהשנה הגיע התור של הראל… והיהלום נדלק בלבן. אבל אין כוח לבן! 😱\n\nמה לדעתכם הכוח הלבן? 👇\nעשו סאב לחלק 2!\n\n#בעירשלי #shorts #כוחעל #הכוחהלבן #אנימציה #ילדים",
+    "tags": [
+      "בעיר שלי",
+      "כוח על",
+      "הכוח הלבן",
+      "יום הולדת",
+      "אנימציה",
+      "סרטון לילדים",
+      "shorts",
+      "הראל",
+      "איתי",
+      "חלק 1"
+    ],
+    "categoryId": "1",
+    "privacyStatus": "public",
+    "madeForKids": true,
+    "language": "he"
+  },
+  "shots": [
+    {
+      "set": "street",
+      "time": "day",
+      "setOpts": {
+        "gap": [
+          -6,
+          6
+        ]
+      },
+      "name": "פתיחה – היהלום",
+      "lines": [
+        {
+          "text": "בעיר שלי, מי שבן עשר – מקבל כוח־על."
+        }
+      ],
+      "lead": 0.4,
+      "tail": 0.4,
+      "props": [
+        {
+          "type": "diamond",
+          "at": [
+            0,
+            -2.6
+          ],
+          "colors": [
+            [
+              "#88aaff",
+              0
+            ]
+          ]
+        },
+        {
+          "type": "powerboard",
+          "at": [
+            -2.7,
+            -3.3
+          ],
+          "rot": 22
+        }
+      ],
+      "actors": [
+        {
+          "id": "c1",
+          "cast": "extra1",
+          "at": [
+            -2.4,
+            0.6
+          ],
+          "face": 150,
+          "anim": "idle",
+          "expr": "smile"
+        },
+        {
+          "id": "c2",
+          "cast": "extra2",
+          "at": [
+            2.5,
+            0.4
+          ],
+          "face": -150,
+          "anim": "idle",
+          "expr": "smile"
+        },
+        {
+          "id": "c3",
+          "cast": "extra5",
+          "at": [
+            3.2,
+            -1.2
+          ],
+          "face": -110,
+          "anim": "idle",
+          "expr": "neutral"
+        }
+      ],
+      "camera": {
+        "keys": [
+          {
+            "t": 0,
+            "pos": [
+              0,
+              1.4,
+              5.8
+            ],
+            "look": [
+              0,
+              2.4,
+              -2.6
+            ],
+            "fov": 54
+          },
+          {
+            "t": "end",
+            "pos": [
+              0,
+              2.2,
+              3.6
+            ],
+            "look": [
+              0,
+              2.7,
+              -2.6
+            ],
+            "fov": 50
+          }
+        ]
+      },
+      "sfx": [
+        {
+          "name": "rise",
+          "at": 0.3,
+          "gain": -8
+        }
+      ]
+    },
+    {
+      "set": "street",
+      "time": "day",
+      "setOpts": {
+        "gap": [
+          -6,
+          6
+        ]
+      },
+      "name": "לוח הצבעים",
+      "lines": [
+        {
+          "text": "ביום ההולדת, נוגעים ביהלום במרכז העיר. והוא נדלק בצבע של הכוח שלך."
+        }
+      ],
+      "lead": 0.2,
+      "tail": 0.4,
+      "props": [
+        {
+          "type": "diamond",
+          "at": [
+            0,
+            -2.6
+          ],
+          "colors": [
+            [
+              "#88aaff",
+              0
+            ]
+          ]
+        },
+        {
+          "type": "powerboard",
+          "at": [
+            -2.7,
+            -3.3
+          ],
+          "rot": 22
+        }
+      ],
+      "camera": {
+        "keys": [
+          {
+            "t": 0,
+            "pos": [
+              -1.4,
+              2.2,
+              -0.6
+            ],
+            "look": [
+              -2.6,
+              2.2,
+              -3.3
+            ],
+            "fov": 48
+          },
+          {
+            "t": "end",
+            "pos": [
+              -1.6,
+              2.2,
+              -1.2
+            ],
+            "look": [
+              -2.7,
+              2.2,
+              -3.3
+            ],
+            "fov": 46
+          }
+        ]
+      }
+    },
+    {
+      "set": "street",
+      "time": "day",
+      "setOpts": {
+        "gap": [
+          -6,
+          6
+        ]
+      },
+      "name": "אדום – אש",
+      "lines": [
+        {
+          "text": "אדום – אש.",
+          "at": 0.95
+        }
+      ],
+      "tail": 0.55,
+      "props": [
+        {
+          "type": "diamond",
+          "at": [
+            0,
+            -2.6
+          ],
+          "colors": [
+            [
+              "#88aaff",
+              0
+            ],
+            [
+              "#e63946",
+              0.5
+            ]
+          ]
+        },
+        {
+          "type": "powerboard",
+          "at": [
+            -2.7,
+            -3.3
+          ],
+          "rot": 22
+        }
+      ],
+      "actors": [
+        {
+          "id": "k1",
+          "cast": "extra3",
+          "at": [
+            0,
+            -1.55
+          ],
+          "face": [
+            [
+              180,
+              0
+            ],
+            [
+              15,
+              0.9
+            ]
+          ],
+          "anim": [
+            [
+              "point",
+              0
+            ],
+            [
+              "holdUp",
+              0.9
+            ]
+          ],
+          "expr": [
+            [
+              "determined",
+              0
+            ],
+            [
+              "happy",
+              0.9
+            ]
+          ]
+        }
+      ],
+      "camera": {
+        "keys": [
+          {
+            "t": 0,
+            "pos": [
+              1.5,
+              1.8,
+              2.2
+            ],
+            "look": [
+              0,
+              1.7,
+              -2.2
+            ],
+            "fov": 52
+          },
+          {
+            "t": "end",
+            "pos": [
+              1.3,
+              1.7,
+              1.7
+            ],
+            "look": [
+              0,
+              1.6,
+              -2.0
+            ],
+            "fov": 50
+          }
+        ]
+      },
+      "fx": [
+        {
+          "type": "power",
+          "on": "k1",
+          "kind": "fire",
+          "at": 0.9,
+          "dur": "end"
+        }
+      ],
+      "sfx": [
+        {
+          "name": "ding",
+          "at": 0.5,
+          "gain": -6
+        },
+        {
+          "name": "whoosh",
+          "at": 0.9,
+          "gain": -6
+        }
+      ]
+    },
+    {
+      "set": "street",
+      "time": "day",
+      "setOpts": {
+        "gap": [
+          -6,
+          6
+        ]
+      },
+      "name": "כחול – מים",
+      "lines": [
+        {
+          "text": "כחול – מים.",
+          "at": 0.95
+        }
+      ],
+      "tail": 0.55,
+      "props": [
+        {
+          "type": "diamond",
+          "at": [
+            0,
+            -2.6
+          ],
+          "colors": [
+            [
+              "#88aaff",
+              0
+            ],
+            [
+              "#2f6fd6",
+              0.5
+            ]
+          ]
+        },
+        {
+          "type": "powerboard",
+          "at": [
+            -2.7,
+            -3.3
+          ],
+          "rot": 22
+        }
+      ],
+      "actors": [
+        {
+          "id": "maya",
+          "at": [
+            0,
+            -1.55
+          ],
+          "face": [
+            [
+              180,
+              0
+            ],
+            [
+              15,
+              0.9
+            ]
+          ],
+          "anim": [
+            [
+              "point",
+              0
+            ],
+            [
+              "holdUp",
+              0.9
+            ]
+          ],
+          "expr": [
+            [
+              "determined",
+              0
+            ],
+            [
+              "happy",
+              0.9
+            ]
+          ]
+        }
+      ],
+      "camera": {
+        "keys": [
+          {
+            "t": 0,
+            "pos": [
+              1.5,
+              1.8,
+              2.2
+            ],
+            "look": [
+              0,
+              1.7,
+              -2.2
+            ],
+            "fov": 52
+          },
+          {
+            "t": "end",
+            "pos": [
+              1.3,
+              1.7,
+              1.7
+            ],
+            "look": [
+              0,
+              1.6,
+              -2.0
+            ],
+            "fov": 50
+          }
+        ]
+      },
+      "fx": [
+        {
+          "type": "power",
+          "on": "maya",
+          "kind": "water",
+          "at": 0.9,
+          "dur": "end"
+        }
+      ],
+      "sfx": [
+        {
+          "name": "ding",
+          "at": 0.5,
+          "gain": -6
+        },
+        {
+          "name": "splash",
+          "at": 0.9,
+          "gain": -6
+        }
+      ]
+    },
+    {
+      "set": "street",
+      "time": "day",
+      "setOpts": {
+        "gap": [
+          -6,
+          6
+        ]
+      },
+      "name": "תכלת – קרח",
+      "lines": [
+        {
+          "text": "תכלת – קרח.",
+          "at": 0.95
+        }
+      ],
+      "tail": 0.55,
+      "props": [
+        {
+          "type": "diamond",
+          "at": [
+            0,
+            -2.6
+          ],
+          "colors": [
+            [
+              "#88aaff",
+              0
+            ],
+            [
+              "#7fd3ff",
+              0.5
+            ]
+          ]
+        },
+        {
+          "type": "powerboard",
+          "at": [
+            -2.7,
+            -3.3
+          ],
+          "rot": 22
+        }
+      ],
+      "actors": [
+        {
+          "id": "k2",
+          "cast": "extra4",
+          "at": [
+            0,
+            -1.55
+          ],
+          "face": [
+            [
+              180,
+              0
+            ],
+            [
+              15,
+              0.9
+            ]
+          ],
+          "anim": [
+            [
+              "point",
+              0
+            ],
+            [
+              "holdUp",
+              0.9
+            ]
+          ],
+          "expr": [
+            [
+              "determined",
+              0
+            ],
+            [
+              "happy",
+              0.9
+            ]
+          ]
+        }
+      ],
+      "camera": {
+        "keys": [
+          {
+            "t": 0,
+            "pos": [
+              1.5,
+              1.8,
+              2.2
+            ],
+            "look": [
+              0,
+              1.7,
+              -2.2
+            ],
+            "fov": 52
+          },
+          {
+            "t": "end",
+            "pos": [
+              1.3,
+              1.7,
+              1.7
+            ],
+            "look": [
+              0,
+              1.6,
+              -2.0
+            ],
+            "fov": 50
+          }
+        ]
+      },
+      "fx": [
+        {
+          "type": "power",
+          "on": "k2",
+          "kind": "ice",
+          "at": 0.9,
+          "dur": "end"
+        }
+      ],
+      "sfx": [
+        {
+          "name": "ding",
+          "at": 0.5,
+          "gain": -6
+        },
+        {
+          "name": "freeze",
+          "at": 0.9,
+          "gain": -6
+        }
+      ]
+    },
+    {
+      "set": "street",
+      "time": "day",
+      "setOpts": {
+        "gap": [
+          -6,
+          6
+        ]
+      },
+      "name": "חום – אדמה",
+      "lines": [
+        {
+          "text": "חום – אדמה.",
+          "at": 0.95
+        }
+      ],
+      "tail": 0.55,
+      "props": [
+        {
+          "type": "diamond",
+          "at": [
+            0,
+            -2.6
+          ],
+          "colors": [
+            [
+              "#88aaff",
+              0
+            ],
+            [
+              "#8a5a35",
+              0.5
+            ]
+          ]
+        },
+        {
+          "type": "powerboard",
+          "at": [
+            -2.7,
+            -3.3
+          ],
+          "rot": 22
+        }
+      ],
+      "actors": [
+        {
+          "id": "k3",
+          "cast": "extra3",
+          "look": {
+            "skin": "#c98f65",
+            "hairColor": "#1b1b1b",
+            "shirt": "#2fae6a"
+          },
+          "at": [
+            0,
+            -1.55
+          ],
+          "face": [
+            [
+              180,
+              0
+            ],
+            [
+              15,
+              0.9
+            ]
+          ],
+          "anim": [
+            [
+              "point",
+              0
+            ],
+            [
+              "holdUp",
+              0.9
+            ]
+          ],
+          "expr": [
+            [
+              "determined",
+              0
+            ],
+            [
+              "happy",
+              0.9
+            ]
+          ]
+        }
+      ],
+      "camera": {
+        "keys": [
+          {
+            "t": 0,
+            "pos": [
+              1.5,
+              1.8,
+              2.2
+            ],
+            "look": [
+              0,
+              1.7,
+              -2.2
+            ],
+            "fov": 52
+          },
+          {
+            "t": "end",
+            "pos": [
+              1.3,
+              1.7,
+              1.7
+            ],
+            "look": [
+              0,
+              1.6,
+              -2.0
+            ],
+            "fov": 50
+          }
+        ]
+      },
+      "fx": [
+        {
+          "type": "power",
+          "on": "k3",
+          "kind": "earth",
+          "at": 0.9,
+          "dur": "end"
+        }
+      ],
+      "sfx": [
+        {
+          "name": "ding",
+          "at": 0.5,
+          "gain": -6
+        },
+        {
+          "name": "rumble",
+          "at": 0.9,
+          "gain": -6
+        }
+      ]
+    },
+    {
+      "set": "street",
+      "time": "day",
+      "setOpts": {
+        "gap": [
+          -6,
+          6
+        ]
+      },
+      "name": "סגול – ברקים",
+      "lines": [
+        {
+          "text": "סגול – ברקים.",
+          "at": 0.95
+        }
+      ],
+      "tail": 0.55,
+      "props": [
+        {
+          "type": "diamond",
+          "at": [
+            0,
+            -2.6
+          ],
+          "colors": [
+            [
+              "#88aaff",
+              0
+            ],
+            [
+              "#9b3fc4",
+              0.5
+            ]
+          ]
+        },
+        {
+          "type": "powerboard",
+          "at": [
+            -2.7,
+            -3.3
+          ],
+          "rot": 22
+        }
+      ],
+      "actors": [
+        {
+          "id": "k4",
+          "cast": "extra4",
+          "look": {
+            "skin": "#f3d0b0",
+            "hair": "bun",
+            "hairColor": "#d9a03a",
+            "shirt": "#9b3fc4"
+          },
+          "at": [
+            0,
+            -1.55
+          ],
+          "face": [
+            [
+              180,
+              0
+            ],
+            [
+              15,
+              0.9
+            ]
+          ],
+          "anim": [
+            [
+              "point",
+              0
+            ],
+            [
+              "holdUp",
+              0.9
+            ]
+          ],
+          "expr": [
+            [
+              "determined",
+              0
+            ],
+            [
+              "happy",
+              0.9
+            ]
+          ]
+        }
+      ],
+      "camera": {
+        "keys": [
+          {
+            "t": 0,
+            "pos": [
+              1.5,
+              1.8,
+              2.2
+            ],
+            "look": [
+              0,
+              1.7,
+              -2.2
+            ],
+            "fov": 52
+          },
+          {
+            "t": "end",
+            "pos": [
+              1.3,
+              1.7,
+              1.7
+            ],
+            "look": [
+              0,
+              1.6,
+              -2.0
+            ],
+            "fov": 50
+          }
+        ]
+      },
+      "fx": [
+        {
+          "type": "power",
+          "on": "k4",
+          "kind": "lightning",
+          "at": 0.9,
+          "dur": "end"
+        }
+      ],
+      "sfx": [
+        {
+          "name": "ding",
+          "at": 0.5,
+          "gain": -6
+        },
+        {
+          "name": "static",
+          "at": 0.9,
+          "gain": -6
+        }
+      ]
+    },
+    {
+      "set": "street",
+      "time": "day",
+      "setOpts": {
+        "gap": [
+          -6,
+          6
+        ]
+      },
+      "name": "התור שלי",
+      "lines": [
+        {
+          "text": "השנה, הגיע התור שלי."
+        }
+      ],
+      "lead": 0.3,
+      "tail": 0.9,
+      "props": [
+        {
+          "type": "diamond",
+          "at": [
+            0,
+            -2.6
+          ],
+          "colors": [
+            [
+              "#88aaff",
+              0
+            ]
+          ]
+        },
+        {
+          "type": "powerboard",
+          "at": [
+            -2.7,
+            -3.3
+          ],
+          "rot": 22
+        }
+      ],
+      "actors": [
+        {
+          "id": "harel",
+          "at": [
+            0.2,
+            1.4
+          ],
+          "look": {
+            "partyHat": true
+          },
+          "move": [
+            [
+              0.0,
+              -1.55,
+              "end"
+            ]
+          ],
+          "face": 180,
+          "anim": "walk",
+          "expr": "determined"
+        },
+        {
+          "id": "itay",
+          "at": [
+            -1.3,
+            1.6
+          ],
+          "face": 160,
+          "anim": "celebrate",
+          "expr": "happy"
+        },
+        {
+          "id": "mom",
+          "at": [
+            -2.2,
+            1.9
+          ],
+          "face": 150,
+          "anim": "wave",
+          "expr": "happy"
+        },
+        {
+          "id": "dad",
+          "at": [
+            1.6,
+            2.0
+          ],
+          "face": -160,
+          "anim": "celebrate",
+          "expr": "happy"
+        }
+      ],
+      "camera": {
+        "keys": [
+          {
+            "t": 0,
+            "pos": [
+              0.3,
+              2.0,
+              4.6
+            ],
+            "look": [
+              0,
+              1.6,
+              0
+            ],
+            "fov": 54
+          },
+          {
+            "t": "end",
+            "pos": [
+              0.2,
+              2.0,
+              3.8
+            ],
+            "look": [
+              0,
+              1.9,
+              -1.6
+            ],
+            "fov": 54
+          }
+        ]
+      },
+      "sfx": [
+        {
+          "name": "ding",
+          "at": 0.2,
+          "gain": -8
+        }
+      ]
+    },
+    {
+      "set": "street",
+      "time": "day",
+      "setOpts": {
+        "gap": [
+          -6,
+          6
+        ]
+      },
+      "name": "לבן!",
+      "music": false,
+      "lines": [
+        {
+          "who": "grandpa",
+          "text": "לבן? אף פעם… לא היה לבן.",
+          "at": 2.4
+        }
+      ],
+      "tail": 0.6,
+      "props": [
+        {
+          "type": "diamond",
+          "at": [
+            0,
+            -2.6
+          ],
+          "colors": [
+            [
+              "#88aaff",
+              0
+            ],
+            [
+              "#ffffff",
+              0.6
+            ]
+          ]
+        },
+        {
+          "type": "powerboard",
+          "at": [
+            -2.7,
+            -3.3
+          ],
+          "rot": 22
+        }
+      ],
+      "actors": [
+        {
+          "id": "harel",
+          "at": [
+            0,
+            -1.55
+          ],
+          "look": {
+            "partyHat": true
+          },
+          "face": [
+            [
+              180,
+              0
+            ],
+            [
+              20,
+              1.6
+            ]
+          ],
+          "anim": [
+            [
+              "point",
+              0
+            ],
+            [
+              "coverEyes",
+              0.7
+            ],
+            [
+              "lookDown",
+              1.6
+            ]
+          ],
+          "expr": [
+            [
+              "determined",
+              0
+            ],
+            [
+              "shock",
+              0.7
+            ]
+          ]
+        },
+        {
+          "id": "grandpa",
+          "at": [
+            -1.8,
+            0.8
+          ],
+          "face": 150,
+          "anim": [
+            [
+              "idle",
+              0
+            ],
+            [
+              "coverEyes",
+              0.7
+            ],
+            [
+              "talk",
+              "L0"
+            ]
+          ],
+          "expr": [
+            [
+              "smile",
+              0
+            ],
+            [
+              "shock",
+              0.7
+            ]
+          ]
+        },
+        {
+          "id": "itay",
+          "at": [
+            1.3,
+            0.9
+          ],
+          "face": -150,
+          "anim": [
+            [
+              "celebrate",
+              0
+            ],
+            [
+              "coverEyes",
+              0.7
+            ],
+            [
+              "surprised",
+              1.6
+            ]
+          ],
+          "expr": [
+            [
+              "happy",
+              0
+            ],
+            [
+              "shock",
+              0.7
+            ]
+          ]
+        }
+      ],
+      "camera": {
+        "keys": [
+          {
+            "t": 0,
+            "pos": [
+              1.5,
+              1.8,
+              2.2
+            ],
+            "look": [
+              0,
+              1.7,
+              -2.2
+            ],
+            "fov": 52
+          },
+          {
+            "t": 1.5,
+            "pos": [
+              1.6,
+              1.9,
+              2.8
+            ],
+            "look": [
+              0,
+              1.8,
+              -2.0
+            ],
+            "fov": 56
+          },
+          {
+            "t": "end",
+            "pos": [
+              0.2,
+              1.9,
+              3.0
+            ],
+            "look": [
+              -0.2,
+              1.6,
+              -0.6
+            ],
+            "fov": 56
+          }
+        ]
+      },
+      "fx": [
+        {
+          "type": "flash",
+          "at": 0.6,
+          "dur": 0.9
+        },
+        {
+          "type": "shake",
+          "at": 0.6,
+          "dur": 0.6,
+          "amp": 0.1
+        }
+      ],
+      "sfx": [
+        {
+          "name": "stinger",
+          "at": 0.6,
+          "gain": 0
+        },
+        {
+          "name": "rise",
+          "at": 0.4,
+          "gain": -4
+        }
+      ]
+    },
+    {
+      "set": "street",
+      "time": "day",
+      "setOpts": {
+        "gap": [
+          -6,
+          6
+        ]
+      },
+      "name": "אין לבן בלוח",
+      "music": false,
+      "lines": [
+        {
+          "text": "ובלוח… לא היה לבן."
+        },
+        {
+          "who": "itay",
+          "text": "הראל… מה זה לבן?",
+          "gap": 0.5
+        }
+      ],
+      "lead": 0.3,
+      "tail": 0.5,
+      "props": [
+        {
+          "type": "diamond",
+          "at": [
+            0,
+            -2.6
+          ],
+          "colors": [
+            [
+              "#ffffff",
+              -5
+            ]
+          ]
+        },
+        {
+          "type": "powerboard",
+          "at": [
+            -2.7,
+            -3.3
+          ],
+          "rot": 22
+        }
+      ],
+      "actors": [
+        {
+          "id": "itay",
+          "at": [
+            -1.0,
+            0.6
+          ],
+          "face": [
+            [
+              200,
+              0
+            ],
+            [
+              100,
+              "L1"
+            ]
+          ],
+          "anim": [
+            [
+              "idle",
+              0
+            ],
+            [
+              "shrug",
+              "L1"
+            ]
+          ],
+          "expr": [
+            [
+              "worried",
+              0
+            ],
+            [
+              "surprised",
+              "L1"
+            ]
+          ]
+        },
+        {
+          "id": "harel",
+          "at": [
+            0.4,
+            0.3
+          ],
+          "look": {
+            "partyHat": true
+          },
+          "face": -80,
+          "anim": "lookDown",
+          "expr": "worried"
+        }
+      ],
+      "camera": {
+        "keys": [
+          {
+            "t": 0,
+            "pos": [
+              -1.4,
+              2.2,
+              -0.8
+            ],
+            "look": [
+              -2.7,
+              2.0,
+              -3.3
+            ],
+            "fov": 46
+          },
+          {
+            "t": "L0.end",
+            "pos": [
+              -1.6,
+              2.2,
+              -1.3
+            ],
+            "look": [
+              -2.7,
+              2.0,
+              -3.3
+            ],
+            "fov": 44
+          },
+          {
+            "t": "L0.end+0.05",
+            "pos": [
+              -0.2,
+              1.7,
+              2.6
+            ],
+            "look": [
+              -0.3,
+              1.3,
+              0.3
+            ],
+            "fov": 52
+          },
+          {
+            "t": "end",
+            "pos": [
+              -0.2,
+              1.65,
+              2.2
+            ],
+            "look": [
+              -0.3,
+              1.3,
+              0.3
+            ],
+            "fov": 50
+          }
+        ]
+      },
+      "sfx": [
+        {
+          "name": "heartbeat",
+          "at": "L1",
+          "gain": -4
+        }
+      ]
+    },
+    {
+      "set": "street",
+      "time": "day",
+      "setOpts": {
+        "gap": [
+          -6,
+          6
+        ]
+      },
+      "name": "קליפהנגר – העולם מאפיר",
+      "lines": [
+        {
+          "text": "אף אחד לא ידע מה זה לבן. אפילו לא אני.",
+          "at": 0.5
+        }
+      ],
+      "tail": 1.4,
+      "props": [
+        {
+          "type": "diamond",
+          "at": [
+            0,
+            -2.6
+          ],
+          "colors": [
+            [
+              "#ffffff",
+              -5
+            ]
+          ]
+        },
+        {
+          "type": "powerboard",
+          "at": [
+            -2.7,
+            -3.3
+          ],
+          "rot": 22
+        }
+      ],
+      "actors": [
+        {
+          "id": "harel",
+          "at": [
+            0,
+            0.2
+          ],
+          "look": {
+            "partyHat": true
+          },
+          "face": 0,
+          "anim": [
+            [
+              "lookDown",
+              0
+            ],
+            [
+              "holdUp",
+              0.4
+            ],
+            [
+              "surprised",
+              "L0.end+0.2"
+            ]
+          ],
+          "expr": [
+            [
+              "worried",
+              0
+            ],
+            [
+              "surprised",
+              0.5
+            ],
+            [
+              "shock",
+              "L0.end+0.2"
+            ]
+          ]
+        },
+        {
+          "id": "itay",
+          "at": [
+            -1.1,
+            0.5
+          ],
+          "face": 40,
+          "anim": "idle",
+          "expr": "worried"
+        },
+        {
+          "id": "maya",
+          "at": [
+            1.2,
+            -0.4
+          ],
+          "face": -40,
+          "anim": "holdUp",
+          "expr": "surprised"
+        }
+      ],
+      "camera": {
+        "keys": [
+          {
+            "t": 0,
+            "pos": [
+              0,
+              1.75,
+              2.8
+            ],
+            "look": [
+              0,
+              1.4,
+              0.2
+            ],
+            "fov": 50
+          },
+          {
+            "t": "end",
+            "pos": [
+              0,
+              1.6,
+              1.9
+            ],
+            "look": [
+              0,
+              1.35,
+              0.2
+            ],
+            "fov": 48
+          }
+        ]
+      },
+      "fx": [
+        {
+          "type": "power",
+          "on": "harel",
+          "kind": "white",
+          "at": 0.4,
+          "dur": 99
+        },
+        {
+          "type": "power",
+          "on": "maya",
+          "kind": "water",
+          "at": 0,
+          "dur": "L0.end+0.2"
+        },
+        {
+          "type": "mono",
+          "from": "L0.end+0.2",
+          "to": "L0.end+1.3",
+          "except": [
+            "harel"
+          ]
+        }
+      ],
+      "sfx": [
+        {
+          "name": "rise",
+          "at": 0.4,
+          "gain": -6
+        },
+        {
+          "name": "freeze",
+          "at": "L0.end+0.2",
+          "gain": -2
+        },
+        {
+          "name": "heartbeat",
+          "at": "L0.end+0.4",
+          "gain": 0
+        }
+      ]
+    },
+    {
+      "name": "כרטיס סיום – סאב לחלק 2",
+      "card": {
+        "title": "בעיר שלי",
+        "sub": "עשו סאב לחלק 2!",
+        "text": "מה לדעתכם הכוח הלבן?"
+      },
+      "dur": 3.0,
+      "sfx": [
+        {
+          "name": "pop",
+          "at": 0.05,
+          "gain": -2
+        }
+      ]
+    }
+  ],
+  "thumbnail": {
+    "at": 1.2,
+    "shot": {
+      "set": "street",
+      "time": "day",
+      "setOpts": {
+        "gap": [
+          -6,
+          6
+        ]
+      },
+      "name": "תמונה ממוזערת",
+      "dur": 2.0,
+      "props": [
+        {
+          "type": "diamond",
+          "at": [
+            0,
+            -2.6
+          ],
+          "colors": [
+            [
+              "#ffffff",
+              -5
+            ]
+          ]
+        },
+        {
+          "type": "powerboard",
+          "at": [
+            -2.7,
+            -3.3
+          ],
+          "rot": 22
+        }
+      ],
+      "actors": [
+        {
+          "id": "harel",
+          "at": [
+            0.2,
+            -1.1
+          ],
+          "look": {
+            "partyHat": true
+          },
+          "face": 10,
+          "anim": "holdUp",
+          "expr": "shock",
+          "phase": 0.5
+        }
+      ],
+      "camera": {
+        "keys": [
+          {
+            "t": 0,
+            "pos": [
+              0.9,
+              1.9,
+              2.8
+            ],
+            "look": [
+              0.1,
+              2.2,
+              -1.6
+            ],
+            "fov": 56
+          }
+        ]
+      },
+      "fx": [
+        {
+          "type": "power",
+          "on": "harel",
+          "kind": "white",
+          "at": 0,
+          "dur": 9
+        },
+        {
+          "type": "text",
+          "style": "label",
+          "text": "בעיר שלי, בגיל 10…",
+          "at": 0,
+          "dur": 9,
+          "x": 0.5,
+          "y": 0.12,
+          "rot": -3,
+          "size": 44
+        },
+        {
+          "type": "text",
+          "style": "comic",
+          "text": "מקבלים כוח־על!",
+          "at": 0,
+          "dur": 9,
+          "x": 0.5,
+          "y": 0.2,
+          "rot": -4,
+          "size": 62
+        }
+      ]
+    }
+  }
+}

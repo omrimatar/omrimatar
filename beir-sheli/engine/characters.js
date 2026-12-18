@@ -229,6 +229,11 @@ export function makeCharacter(look) {
     const btn = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, 0.07, 18), new THREE.MeshStandardMaterial({ color: look.wristButton, emissive: look.wristButton, emissiveIntensity: 0.9 }));
     btn.rotation.x = Math.PI / 2; btn.position.set(0, -(torsoH - 0.12) + 0.34, armW / 2 + 0.05); arms[0].add(btn);
   }
+  if (look.partyHat) { // כובע יום הולדת
+    const tex = (() => { const c = document.createElement('canvas'); c.width = 128; c.height = 128; const x = c.getContext('2d'); for (let i = 0; i < 8; i++) { x.fillStyle = i % 2 ? '#ffd23f' : '#ff4d8d'; x.fillRect(0, i * 16, 128, 16); } const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; })();
+    const hat = new THREE.Mesh(new THREE.ConeGeometry(0.2 * hs, 0.5 * hs, 20), new THREE.MeshStandardMaterial({ map: tex })); hat.position.set(0.05 * hs, 0.62 * hs, 0); hat.rotation.z = -0.15; hat.castShadow = true; head.add(hat);
+    const pom = new THREE.Mesh(new THREE.SphereGeometry(0.06 * hs, 10, 8), mat('#ffffff')); pom.position.set(0.09 * hs, 0.88 * hs, 0); head.add(pom);
+  }
   if (look.pacifier) { // מוצץ
     const ring = new THREE.Mesh(new THREE.TorusGeometry(0.07 * hs, 0.018 * hs, 6, 16), mat('#ff8fc8'));
     ring.position.set(0, -0.15 * hs, 0.33 * hs + 0.05); head.add(ring);

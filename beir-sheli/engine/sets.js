@@ -661,6 +661,45 @@ function clockhouse(scene, opts) {
 }
 
 // ---------- משחק מחשב ועוגיות ----------
+// ---------- כוחות־על: יהלום, לוח צבעים, הילה ----------
+let HALO = null;
+export function haloTex() {
+  if (!HALO) HALO = canvasTex(128, 128, (g, W) => { const gr = g.createRadialGradient(64, 64, 0, 64, 64, 64); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.35, 'rgba(255,255,255,.45)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, W, W); });
+  return HALO;
+}
+
+function diamond() {
+  const g = new THREE.Group();
+  g.add(box(1.6, 0.25, 1.6, '#d9d2c3', 0, 0.12, 0, 0.04));
+  g.add(box(1.0, 1.2, 1.0, '#ece6d8', 0, 0.85, 0, 0.06));
+  g.add(box(1.3, 0.18, 1.3, '#d9d2c3', 0, 1.5, 0, 0.04));
+  const mat = new THREE.MeshStandardMaterial({ color: '#cfe8ff', emissive: '#88aaff', emissiveIntensity: 0.4, roughness: 0.05, metalness: 0.1, flatShading: true, transparent: true, opacity: 0.92 });
+  const gem = new THREE.Mesh(new THREE.OctahedronGeometry(0.75, 0), mat); gem.scale.set(1, 1.45, 1); gem.position.y = 2.75; gem.castShadow = true; g.add(gem);
+  const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: haloTex(), color: '#88aaff', transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, opacity: 0.5 }));
+  halo.scale.setScalar(3.2); halo.position.y = 2.75; g.add(halo);
+  const light = new THREE.PointLight('#88aaff', 2, 9); light.position.y = 2.8; g.add(light);
+  g.userData.gem = { gem, mat, halo, light };
+  return g;
+}
+
+function powerBoard() {
+  const rows = [['#e63946', 'אדום', 'אש'], ['#2f6fd6', 'כחול', 'מים'], ['#7fd3ff', 'תכלת', 'קרח'], ['#8a5a35', 'חום', 'אדמה'], ['#3fae3a', 'ירוק', 'צמחים'], ['#9b3fc4', 'סגול', 'ברקים'], ['#ffd23f', 'צהוב', 'מהירות']];
+  const tex = canvasTex(512, 720, (g, W, H) => {
+    g.fillStyle = '#f6eedb'; g.fillRect(0, 0, W, H); g.strokeStyle = '#6b4a2a'; g.lineWidth = 16; g.strokeRect(8, 8, W - 16, H - 16);
+    g.direction = 'rtl'; g.textAlign = 'center'; g.fillStyle = '#3a2a1a'; g.font = '900 56px Rubik, sans-serif'; g.fillText('צבעי הכוחות', W / 2, 78);
+    rows.forEach(([c, name, power], i) => {
+      const y = 150 + i * 80;
+      g.fillStyle = c; g.beginPath(); g.arc(W - 70, y, 26, 0, Math.PI * 2); g.fill(); g.strokeStyle = '#3a2a1a'; g.lineWidth = 4; g.stroke();
+      g.fillStyle = '#3a2a1a'; g.textAlign = 'right'; g.font = '700 42px Rubik, sans-serif'; g.fillText(`${name} – ${power}`, W - 116, y + 15);
+    });
+  });
+  const g = new THREE.Group();
+  g.add(box(0.12, 2.6, 0.12, '#6b4a2a', -0.75, 1.3, -0.05)); g.add(box(0.12, 2.6, 0.12, '#6b4a2a', 0.75, 1.3, -0.05));
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(1.6, 2.25), new THREE.MeshStandardMaterial({ map: tex, roughness: 0.8 })); m.position.set(0, 2.2, 0.03); g.add(m);
+  g.add(box(1.7, 2.35, 0.06, '#6b4a2a', 0, 2.2, -0.02));
+  return g;
+}
+
 function cookieShelf() {
   const g = new THREE.Group();
   g.add(box(2.2, 0.12, 0.6, '#c58a55', 0, 3.1, 0, 0.02));
@@ -821,6 +860,8 @@ export function propMesh(p) {
     case 'juicemachine': return juiceMachine();
     case 'oldhouse': return oldHouse(p);
     case 'cookieshelf': return cookieShelf();
+    case 'diamond': return diamond();
+    case 'powerboard': return powerBoard();
     case 'hoop': return hoop();
     case 'ball': return ball();
     case 'slime': return slime(p.color);

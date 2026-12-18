@@ -291,6 +291,8 @@ def build_timeline(ep_dir, ep, cast, cache_dir, lex=None):
                     f[key] = T(f[key])
             if "dur" in f and isinstance(f["dur"], str):
                 f["dur"] = T(f["dur"]) - f.get("at", 0)
+            if typ == "power" and isinstance(f.get("dur"), str):
+                f["dur"] = T(f["dur"]) - T(f.get("at", 0))
             if typ == "hud" and "livesAt" in f:
                 f["livesAt"] = [[v, T(t)] for v, t in f["livesAt"]]
             if typ == "yarn" and "vanishAt" in f:
@@ -321,7 +323,8 @@ def build_timeline(ep_dir, ep, cast, cache_dir, lex=None):
                            **({"move": [[m[0], m[1], m[2], T(m[3])] for m in p["move"]]} if isinstance(p.get("move"), list) else {}),
                            **({"closeAt": T(p["closeAt"])} if "closeAt" in p else {}),
                            **({"texts": [[v, T(t)] for v, t in p["texts"]]} if isinstance(p.get("texts"), list) else {}),
-                           **({"open": [[T(a), T(b)] for a, b in p["open"]]} if isinstance(p.get("open"), list) else {}))
+                           **({"open": [[T(a), T(b)] for a, b in p["open"]]} if isinstance(p.get("open"), list) else {}),
+                           **({"colors": [[c, T(t)] for c, t in p["colors"]]} if isinstance(p.get("colors"), list) else {}))
                       for p in shot.get("props", [])], "captions": captions, "card": shot.get("card"),
         })
         t_global += shot["_dur"]

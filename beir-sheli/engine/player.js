@@ -1,7 +1,7 @@
 // נגן הפרק: טוען timeline.json ומצייר כל רגע בזמן t (דטרמיניסטי – אותו t תמיד אותה תמונה).
 import * as THREE from 'three';
-import { makeCharacter, poseAt, applyPose, setFace } from './characters.js';
-import { buildSet, propMesh, coinMesh, pillow, screenTex, clockTex } from './sets.js';
+import { makeCharacter, poseAt, applyPose, setFace, mat } from './characters.js';
+import { buildSet, propMesh, coinMesh, pillow, screenTex, clockTex, haloTex, box } from './sets.js';
 
 const params = new URLSearchParams(location.search);
 const EP = params.get('ep');
@@ -93,7 +93,66 @@ function buildShot(shot) {
     return { f, g, parts };
   });
   scene.traverse((o) => { if (o.isLight) o.layers.enableAll(); });
-  return { shot, scene, actors, coins, drops, dropMesh, splashes, propObjs, freezeKey: null };
+  const powers = shot.fx.filter((f) => f.type === 'power').map((f, i) => makePower(f, scene, i));
+  return { shot, scene, actors, coins, drops, dropMesh, splashes, propObjs, powers, freezeKey: null };
+}
+
+// ---------- אפקטי כוחות־על ----------
+const POWER_COLORS = { fire: '#ff5a1f', water: '#3a8dff', ice: '#9fe6ff', earth: '#8a5a35', lightning: '#b06bff', plants: '#3fae3a', white: '#ffffff' };
+function makePower(f, scene, idx) {
+  const col = f.color || POWER_COLORS[f.kind] || '#ffffff';
+  const g = new THREE.Group(); scene.add(g);
+  const rnd = seeded(31 + idx * 17);
+  const parts = [];
+  const add = (mesh, data) => { g.add(mesh); parts.push(Object.assign(mesh.userData, data, { mesh })); };
+  const glow = (c, sz) => { const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: haloTex(), color: c, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false })); sp.scale.setScalar(sz); return sp; };
+  if (f.kind === 'fire') for (let i = 0; i < 36; i++) add(glow(i % 3 ? '#ff7a1a' : '#ffd23f', 0.25 + rnd() * 0.25), { r: rnd(), side: i % 2, sp: 0.8 + rnd() * 0.8 });
+  if (f.kind === 'white') for (let i = 0; i < 30; i++) add(glow('#ffffff', 0.18 + rnd() * 0.2), { r: rnd(), side: i % 2, sp: 0.5 + rnd() * 0.6 });
+  if (f.kind === 'lightning') for (let i = 0; i < 10; i++) { const b = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.5, 0.04), new THREE.MeshBasicMaterial({ color: '#e6ccff' })); add(b, { r: rnd(), a: rnd() * 6.28 }); }
+  if (f.kind === 'water') { const ball = new THREE.Mesh(new THREE.SphereGeometry(0.4, 24, 18), new THREE.MeshStandardMaterial({ color: col, transparent: true, opacity: 0.7, roughness: 0.05, metalness: 0.1 })); add(ball, { ball: true });
+    for (let i = 0; i < 12; i++) add(new THREE.Mesh(new THREE.SphereGeometry(0.06, 10, 8), new THREE.MeshStandardMaterial({ color: '#9fd0ff', transparent: true, opacity: 0.85 })), { r: rnd(), a: rnd() * 6.28 }); }
+  if (f.kind === 'ice') for (let i = 0; i < 9; i++) { const c = new THREE.Mesh(new THREE.ConeGeometry(0.16 + rnd() * 0.12, 1, 6), new THREE.MeshStandardMaterial({ color: '#cff4ff', transparent: true, opacity: 0.85, roughness: 0.05, emissive: '#7fd3ff', emissiveIntensity: 0.3 })); c.castShadow = true; add(c, { a: (i / 9) * 6.28 + rnd() * 0.3, d: 0.9 + rnd() * 0.5, h: 0.6 + rnd() * 0.9, delay: rnd() * 0.4 }); }
+  if (f.kind === 'earth') for (let i = 0; i < 7; i++) { const b = new THREE.Mesh(new THREE.DodecahedronGeometry(0.22 + rnd() * 0.18, 0), mat(i % 2 ? '#8a5a35' : '#6b4a2a')); b.castShadow = true; add(b, { a: (i / 7) * 6.28 + rnd() * 0.4, d: 1.0 + rnd() * 0.4, h: 0.8 + rnd() * 1.0, delay: rnd() * 0.4 }); }
+  if (f.kind === 'plants') for (let i = 0; i < 10; i++) { const fl = new THREE.Group(); fl.add(box(0.05, 0.5, 0.05, '#3fae3a', 0, 0.25, 0)); const head = new THREE.Mesh(new THREE.SphereGeometry(0.12, 10, 8), mat(['#ff6fae', '#ffd23f', '#ffffff'][i % 3])); head.position.y = 0.5; fl.add(head); add(fl, { a: (i / 10) * 6.28, d: 0.7 + rnd() * 0.6, delay: rnd() * 0.5 }); }
+  const halo = glow(col, 1.0); g.add(halo);
+  const light = new THREE.PointLight(col, 0, 5); g.add(light);
+  return { f, g, parts, halo, light };
+}
+
+function updatePowers(s, t) {
+  for (const P of s.powers || []) {
+    const f = P.f, k = t - f.at, dur = f.dur ?? 99;
+    const on = k >= 0 && k < dur;
+    P.g.visible = on; if (!on) { P.light.intensity = 0; continue; }
+    const a = s.actors.get(f.on); if (!a) continue;
+    const fade = Math.min(1, k / 0.25) * Math.min(1, (dur - k) / 0.3);
+    const hands = a.obj.userData.arms.map((arm) => { const v = new THREE.Vector3(); arm.userData.tip.getWorldPosition(v); return v; });
+    const mid = hands[0].clone().add(hands[1]).multiplyScalar(0.5);
+    const feet = a.obj.position.clone();
+    P.halo.position.copy(mid); P.halo.scale.setScalar((0.9 + 0.15 * Math.sin(t * 9)) * fade * (f.kind === 'white' ? 2.2 : 1.3)); P.halo.material.opacity = 0.7 * fade;
+    P.light.position.copy(mid); P.light.intensity = 3 * fade;
+    for (const q of P.parts) {
+      const m = q.mesh;
+      if (f.kind === 'fire' || f.kind === 'white') {
+        const life = ((k * q.sp + q.r) % 1); const h = hands[q.side];
+        m.position.set(h.x + Math.sin(q.r * 40 + k * 6) * 0.12 * (1 - life), h.y + life * 0.9, h.z + Math.cos(q.r * 30) * 0.1);
+        m.material.opacity = (1 - life) * fade;
+      } else if (f.kind === 'lightning') {
+        const vis = ((t * 13 + q.r * 7) % 1) < 0.35; m.visible = vis;
+        const ang = q.a + Math.floor(t * 13) * 1.7; m.position.set(mid.x + Math.cos(ang) * 0.6, mid.y + Math.sin(q.r * 9 + Math.floor(t * 13)) * 0.6, mid.z + Math.sin(ang) * 0.6); m.rotation.set(ang, 0, ang * 1.3);
+        m.scale.setScalar(fade);
+      } else if (f.kind === 'water') {
+        if (q.ball) { m.position.set(mid.x, mid.y + 0.55, mid.z + 0.15); m.scale.set(1 + 0.08 * Math.sin(t * 7), 1 - 0.08 * Math.sin(t * 7), 1 + 0.06 * Math.cos(t * 5)); m.scale.multiplyScalar(fade); }
+        else { const ang = q.a + t * 3; m.position.set(mid.x + Math.cos(ang) * 0.6, mid.y + 0.55 + Math.sin(t * 4 + q.r * 6) * 0.25, mid.z + 0.15 + Math.sin(ang) * 0.6); m.scale.setScalar(fade); }
+      } else { // קרח / אדמה / צמחים – צומחים מהקרקע מסביב
+        const grow = Math.min(1, Math.max(0, (k - (q.delay || 0)) / 0.35)) * Math.min(1, (dur - k) / 0.3);
+        const x = feet.x + Math.cos(q.a) * q.d, z = feet.z + Math.sin(q.a) * q.d;
+        if (f.kind === 'ice') { m.scale.set(1, q.h * grow + 0.001, 1); m.position.set(x, q.h * grow / 2, z); }
+        else if (f.kind === 'earth') { m.position.set(x, -0.4 + (q.h + 0.4) * grow, z); m.rotation.set(k * 0.6 + q.a, k * 0.4, 0); }
+        else { m.scale.setScalar(grow + 0.001); m.position.set(x, 0, z); }
+      }
+    }
+  }
 }
 
 function dispose(s) {
@@ -190,6 +249,14 @@ function updateActors(s, t) {
     if (p.hover) m.position.y += 0.04 * Math.sin(t * 6);
     if (m.userData.rotors) for (const r of m.userData.rotors) r.rotation.y = t * (p.spin ?? 60);
     if (m.userData.led) m.userData.led.visible = (t * 2) % 1 < 0.5;
+    if (m.userData.gem) {
+      const G = m.userData.gem; let c = p.colors ? p.colors[0][0] : '#88aaff', since = 0;
+      for (const [cc, at] of p.colors || []) if (t >= at) { c = cc; since = t - at; }
+      const flash = Math.max(0, 1 - since / 0.6);
+      G.mat.emissive.set(c); G.mat.emissiveIntensity = 0.5 + 1.5 * flash + 0.2 * Math.sin(t * 4); G.mat.color.set(c === '#88aaff' ? '#cfe8ff' : c);
+      G.halo.material.color.set(c); G.halo.scale.setScalar(3.2 + 3 * flash + 0.2 * Math.sin(t * 3)); G.halo.material.opacity = 0.45 + 0.45 * flash;
+      G.light.color.set(c); G.light.intensity = 2 + 10 * flash; G.gem.rotation.y = t * 0.5;
+    }
     if (!(Array.isArray(p.move) && p.move.length)) { if (m.userData.baseY === undefined) m.userData.baseY = m.position.y; m.position.y = m.userData.baseY; }
     if (p.hop) { const ph = Math.abs(Math.sin(t * (p.hopSpeed ?? 4) + (p.phase || 0))); m.position.y += ph * p.hop; if (m.userData.squash) m.userData.squash.scale.set(1 + 0.15 * (1 - ph), 1 - 0.2 * (1 - ph), 1 + 0.15 * (1 - ph)); }
     if (p.spin) m.rotation.y = t * p.spin;
@@ -303,6 +370,7 @@ function updateFx(s, t, html) {
     });
     s.dropMesh.instanceMatrix.needsUpdate = true;
   }
+  updatePowers(s, t);
   // חוט צמר: מנקודת עיגון, לאורך המסלול שהדמות עברה, עד החגורה שלה
   for (const f of s.shot.fx) {
     if (f.type !== 'yarn') continue;
