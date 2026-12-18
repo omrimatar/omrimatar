@@ -129,8 +129,8 @@ function updatePowers(s, t) {
     const hands = a.obj.userData.arms.map((arm) => { const v = new THREE.Vector3(); arm.userData.tip.getWorldPosition(v); return v; });
     const mid = hands[0].clone().add(hands[1]).multiplyScalar(0.5);
     const feet = a.obj.position.clone();
-    P.halo.position.copy(mid); P.halo.scale.setScalar((0.9 + 0.15 * Math.sin(t * 9)) * fade * (f.kind === 'white' ? 2.2 : 1.3)); P.halo.material.opacity = 0.7 * fade;
-    P.light.position.copy(mid); P.light.intensity = 3 * fade;
+    P.halo.position.copy(mid).add(new THREE.Vector3(0, 0.1, 0.25)); P.halo.scale.setScalar((0.9 + 0.15 * Math.sin(t * 9)) * fade * (f.kind === 'white' ? 1.2 : 1.0)); P.halo.material.opacity = (f.kind === 'white' ? 0.45 : 0.5) * fade;
+    P.light.position.copy(mid).add(new THREE.Vector3(0, 0, 0.4)); P.light.intensity = (f.kind === 'white' ? 0.8 : 1.2) * fade;
     for (const q of P.parts) {
       const m = q.mesh;
       if (f.kind === 'fire' || f.kind === 'white') {
@@ -142,8 +142,8 @@ function updatePowers(s, t) {
         const ang = q.a + Math.floor(t * 13) * 1.7; m.position.set(mid.x + Math.cos(ang) * 0.6, mid.y + Math.sin(q.r * 9 + Math.floor(t * 13)) * 0.6, mid.z + Math.sin(ang) * 0.6); m.rotation.set(ang, 0, ang * 1.3);
         m.scale.setScalar(fade);
       } else if (f.kind === 'water') {
-        if (q.ball) { m.position.set(mid.x, mid.y + 0.55, mid.z + 0.15); m.scale.set(1 + 0.08 * Math.sin(t * 7), 1 - 0.08 * Math.sin(t * 7), 1 + 0.06 * Math.cos(t * 5)); m.scale.multiplyScalar(fade); }
-        else { const ang = q.a + t * 3; m.position.set(mid.x + Math.cos(ang) * 0.6, mid.y + 0.55 + Math.sin(t * 4 + q.r * 6) * 0.25, mid.z + 0.15 + Math.sin(ang) * 0.6); m.scale.setScalar(fade); }
+        if (q.ball) { m.position.set(mid.x, mid.y + 1.05, mid.z + 0.35); m.scale.set(1 + 0.08 * Math.sin(t * 7), 1 - 0.08 * Math.sin(t * 7), 1 + 0.06 * Math.cos(t * 5)); m.scale.multiplyScalar(fade); }
+        else { const ang = q.a + t * 3; m.position.set(mid.x + Math.cos(ang) * 0.6, mid.y + 1.05 + Math.sin(t * 4 + q.r * 6) * 0.25, mid.z + 0.35 + Math.sin(ang) * 0.6); m.scale.setScalar(fade); }
       } else { // קרח / אדמה / צמחים – צומחים מהקרקע מסביב
         const grow = Math.min(1, Math.max(0, (k - (q.delay || 0)) / 0.35)) * Math.min(1, (dur - k) / 0.3);
         const x = feet.x + Math.cos(q.a) * q.d, z = feet.z + Math.sin(q.a) * q.d;
