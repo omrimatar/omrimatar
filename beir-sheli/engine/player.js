@@ -1,7 +1,7 @@
 // נגן הפרק: טוען timeline.json ומצייר כל רגע בזמן t (דטרמיניסטי – אותו t תמיד אותה תמונה).
 import * as THREE from 'three';
 import { makeCharacter, poseAt, applyPose, setFace, mat } from './characters.js';
-import { buildSet, propMesh, coinMesh, pillow, screenTex, clockTex, haloTex, box, doodleTex, doodleMesh, visionTex } from './sets.js';
+import { buildSet, propMesh, coinMesh, pillow, screenTex, clockTex, haloTex, box, doodleTex, doodleMesh, visionTex, cloudShapePoints } from './sets.js';
 
 const params = new URLSearchParams(location.search);
 const EP = params.get('ep');
@@ -53,11 +53,12 @@ function buildShot(shot) {
     obj.scale.multiplyScalar(a.scale || 1);
     if (a.hold) {
       const tip = obj.userData.arms[1].userData.tip;
-      const p = a.hold === 'pillow' ? pillow() : propMesh({ type: a.hold });
+      const p = a.hold === 'pillow' ? pillow() : propMesh({ type: a.hold, color: a.holdColor });
       if (a.hold === 'pillow') { p.position.set(0.25, -0.2, 0.1); }
       if (a.hold === 'coinbag') { p.position.set(0, -0.3, 0); }
       if (a.hold === 'bottle') { p.position.set(0, -0.15, 0.15); p.rotation.x = -1.2; }
       if (a.hold === 'umbrella') { p.position.set(0, -0.3, 0.05); p.rotation.x = Math.PI; }
+      if (a.hold === 'icecream') { p.position.set(0, -0.12, 0.1); p.rotation.x = Math.PI; }
       if (a.hold === 'yarnball') { p.position.set(0, -0.15, 0.12); }
       if (a.hold === 'remote') { p.position.set(0, -0.12, 0.12); p.rotation.x = Math.PI / 2; }
       tip.add(p);
@@ -84,7 +85,9 @@ function buildShot(shot) {
   const drops = shot.fx.filter((f) => f.type === 'drop');
   let dropMesh = null;
   if (drops.length) {
-    dropMesh = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.18, 0.18, 0.05, 16), new THREE.MeshStandardMaterial({ color: '#ffc61a', metalness: 0.55, roughness: 0.35 }), drops.length);
+    dropMesh = drops[0].w
+      ? new THREE.InstancedMesh(new THREE.CylinderGeometry(0.018, 0.018, 0.45, 5), new THREE.MeshBasicMaterial({ color: '#cfe8ff', transparent: true, opacity: 0.7 }), drops.length)
+      : new THREE.InstancedMesh(new THREE.CylinderGeometry(0.18, 0.18, 0.05, 16), new THREE.MeshStandardMaterial({ color: '#ffc61a', metalness: 0.55, roughness: 0.35 }), drops.length);
     dropMesh.castShadow = true; scene.add(dropMesh);
   }
   const splashes = shot.fx.filter((f) => f.type === 'splash').map((f, i) => {
@@ -269,6 +272,29 @@ function updateActors(s, t) {
       const sc = (p.scale || 1) * (p.gone != null && t >= p.gone ? Math.max(0.001, 1 - (t - p.gone) / 0.3) : 1); m.scale.setScalar(sc);
       if (p.flipAt != null) m.userData.doodleMesh.scale.x = t >= p.flipAt ? -1 : 1;
     }
+    if (m.userData.cloudShape) { // ענן משנה צורה
+      const cs = m.userData.cloudShape, W = p.w || 5, md = p.morph ?? 1.2;
+      const sh = p.shapes || [['blob', 0]];
+      let i = 0; for (let j = 0; j < sh.length; j++) if (t >= sh[j][1]) i = j;
+      const cur = cloudShapePoints(sh[i][0], cs.N), prev = cloudShapePoints(sh[Math.max(0, i - 1)][0], cs.N);
+      const kk = i === 0 ? 1 : clamp((t - sh[i][1]) / (sh[i][2] ?? md)); const k = kk * kk * (3 - 2 * kk);
+      const d = new THREE.Object3D(), R = W * (p.puff || 0.05);
+      for (let n = 0; n < cs.N; n++) {
+        const a = prev[n], b = cur[n], ph = cs.ph[n];
+        let x = (a[0] + (b[0] - a[0]) * k) * W, y = (a[1] + (b[1] - a[1]) * k) * W, z = (a[2] + (b[2] - a[2]) * k) * W;
+        // תנועה בזמן המעבר: הפופים "מתערבלים" קצת
+        const sw = Math.sin(kk * Math.PI) * W * 0.06; x += Math.sin(ph) * sw; y += Math.cos(ph * 1.3) * sw;
+        x += Math.sin(t * 1.1 + ph) * W * 0.004; y += Math.cos(t * 0.9 + ph) * W * 0.004;
+        let sc = R * cs.sizes[n] * (1 + 0.06 * Math.sin(t * 1.7 + ph));
+        if (p.fadeAt !== undefined) { // התפוררות: הפופים עפים ונעלמים אחד אחד
+          const fd = p.fadeDur || 3, delay = ((1 - (b[1] + 0.5)) * 0.5 + (n % 7) / 14) * fd * 0.6;
+          const kf = clamp((t - p.fadeAt - delay) / (fd * 0.4));
+          x += kf * W * (0.5 + 0.3 * Math.sin(ph)); y += kf * W * 0.25 * Math.cos(ph); sc *= 1 - kf;
+        }
+        d.position.set(x, y, z); d.scale.setScalar(Math.max(0.0001, sc)); d.updateMatrix(); cs.mesh.setMatrixAt(n, d.matrix);
+      }
+      cs.mesh.instanceMatrix.needsUpdate = true;
+    }
     if (m.userData.vision && p.vision) { // חזיון בענן: שתי תמונות מתחלפות
       let kind = typeof p.vision === 'string' ? p.vision : p.vision[0][0];
       if (Array.isArray(p.vision)) for (const [k, at] of p.vision) if (t >= at) kind = k;
@@ -382,6 +408,11 @@ function updateFx(s, t, html) {
   if (s.dropMesh) {
     const d = new THREE.Object3D();
     s.drops.forEach((f, i) => {
+      if (f.w) { // טיפת מים: נופלת ישר ונעלמת
+        const k = (t - f.t) / 0.55;
+        if (k < 0 || k >= 1) { d.scale.setScalar(0.0001); d.position.set(0, -5, 0); } else { d.scale.setScalar(1); d.rotation.set(0, 0, 0.12); d.position.set(f.x - k * 0.6, 9 * (1 - k) + 0.2, f.z); }
+        d.updateMatrix(); s.dropMesh.setMatrixAt(i, d.matrix); return;
+      }
       const k = (t - f.t) / 1.1;
       if (k < 0) { d.scale.setScalar(0.0001); d.position.set(0, -5, 0); }
       else {

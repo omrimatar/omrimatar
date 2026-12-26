@@ -790,6 +790,67 @@ function cloud(p) {
   return g;
 }
 
+// ---------- ענן שמקבל צורה (מאות "פופים" שזזים לצורה) ----------
+function drawShape(g, shape, W, H) {
+  g.fillStyle = '#fff'; g.strokeStyle = '#fff'; g.lineCap = 'round'; g.lineJoin = 'round';
+  const C = (x, y, r) => { g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill(); };
+  const L = (w, pts) => { g.lineWidth = w; g.beginPath(); g.moveTo(...pts[0]); for (const q of pts.slice(1)) g.lineTo(...q); g.stroke(); };
+  const kid = (x, foot, hgt, wave, armOut) => { // דמות ילד: ראש גדול, גוף, רגליים, ידיים
+    const head = hgt * 0.17, hy = foot - hgt + head;
+    C(x, hy, head);
+    g.fillRect(x - hgt * 0.15, hy + head * 0.9, hgt * 0.3, hgt * 0.36);
+    L(hgt * 0.1, [[x - hgt * 0.08, foot - hgt * 0.36], [x - hgt * 0.1, foot - 4]]); L(hgt * 0.1, [[x + hgt * 0.08, foot - hgt * 0.36], [x + hgt * 0.1, foot - 4]]);
+    const sy = hy + head * 1.2;
+    L(hgt * 0.08, [[x - hgt * 0.15, sy], [x - hgt * 0.24, sy + hgt * 0.28]]);
+    if (wave) L(hgt * 0.08, [[x + hgt * 0.15, sy], [x + hgt * (wave > 0 ? 0.33 : 0.38), sy - hgt * (wave > 0 ? 0.25 : 0.12)]]);
+    else if (armOut) L(hgt * 0.08, [[x + hgt * 0.15, sy], [x + hgt * 0.36, sy + hgt * 0.16]]);
+    else L(hgt * 0.08, [[x + hgt * 0.15, sy], [x + hgt * 0.24, sy + hgt * 0.28]]);
+  };
+  if (shape === 'blob') { for (const [x, y, r] of [[60, 95, 34], [100, 80, 42], [140, 92, 32], [80, 110, 30], [125, 112, 28]]) C(x, y, r); }
+  if (shape === 'icecream') { g.beginPath(); g.moveTo(76, 104); g.lineTo(124, 104); g.lineTo(100, 190); g.closePath(); g.fill(); C(100, 62, 44); C(62, 84, 22); C(138, 84, 22); C(100, 14, 11); }
+  if (shape === 'umbrella') { g.beginPath(); g.arc(100, 92, 74, Math.PI, 0); g.closePath(); g.fill(); L(11, [[100, 92], [100, 168], [88, 176], [80, 166]]); }
+  if (shape === 'itay') kid(100, 186, 176, 0);
+  if (shape === 'itayWave') kid(100, 186, 176, 1);
+  if (shape === 'itayWave2') kid(100, 186, 176, -1);
+  if (shape === 'arrowL') { g.beginPath(); g.moveTo(18, 100); g.lineTo(84, 44); g.lineTo(84, 76); g.lineTo(182, 76); g.lineTo(182, 124); g.lineTo(84, 124); g.lineTo(84, 156); g.closePath(); g.fill(); }
+  if (shape === 'tree') { g.fillRect(88, 110, 24, 76); C(100, 72, 48); C(64, 92, 30); C(136, 92, 30); C(100, 34, 28); }
+  if (shape === 'heart') { C(72, 72, 34); C(128, 72, 34); g.beginPath(); g.moveTo(40, 86); g.lineTo(100, 164); g.lineTo(160, 86); g.closePath(); g.fill(); }
+  if (shape === 'brothers') { kid(62, 186, 176, 0, true); kid(138, 186, 130, 0); L(10, [[62 + 176 * 0.36, 186 - 176 + 176 * 0.34 + 176 * 0.16], [138 - 130 * 0.24, 186 - 130 + 130 * 0.34 + 130 * 0.28]]); }
+}
+const SHAPE_PTS = new Map();
+export function cloudShapePoints(shape, N) {
+  const key = shape + '|' + N;
+  if (SHAPE_PTS.has(key)) return SHAPE_PTS.get(key);
+  const W = 200, cv = document.createElement('canvas'); cv.width = W; cv.height = W;
+  const g = cv.getContext('2d'); drawShape(g, shape, W, W);
+  const d = g.getImageData(0, 0, W, W).data, inside = [];
+  for (let y = 0; y < W; y += 3) for (let x = 0; x < W; x += 3) if (d[(y * W + x) * 4 + 3] > 128) inside.push([x, y]);
+  const rnd = seededRnd(1234 + shape.length * 77);
+  // בחירה אחידה של N נקודות (פיזור טוב: דילוג קבוע + רעש)
+  const pts = [];
+  for (let i = 0; i < N; i++) { const [x, y] = inside[Math.floor((i + rnd() * 0.9) * inside.length / N) % inside.length]; pts.push([x / W - 0.5 + (rnd() - 0.5) * 0.012, 0.5 - y / W, (rnd() - 0.5) * 0.12]); }
+  pts.sort((a, b) => (Math.round(b[1] * 14) - Math.round(a[1] * 14)) || (a[0] - b[0])); // מיון לפי שורות: המעבר בין צורות "זורם"
+  SHAPE_PTS.set(key, pts);
+  return pts;
+}
+function cloudShape(p) {
+  const N = p.n || 190;
+  const m = new THREE.MeshStandardMaterial({ color: p.dark ? '#8a92a3' : '#ffffff', roughness: 1, emissive: p.dark ? '#3c4250' : '#dfe9ff', emissiveIntensity: p.dark ? 0.25 : 0.45, fog: false });
+  const mesh = new THREE.InstancedMesh(new THREE.SphereGeometry(1, 12, 9), m, N);
+  const rnd = seededRnd(p.seed || 3);
+  const g = new THREE.Group(); g.add(mesh);
+  g.userData.cloudShape = { mesh, N, sizes: Array.from({ length: N }, () => 0.75 + rnd() * 0.5), ph: Array.from({ length: N }, () => rnd() * 6.28) };
+  return g;
+}
+
+function icecream() {
+  const g = new THREE.Group();
+  const cone = new THREE.Mesh(new THREE.ConeGeometry(0.09, 0.26, 12), mat('#d9a35b')); cone.rotation.x = Math.PI; cone.position.y = 0.13; g.add(cone);
+  const sc = new THREE.Mesh(new THREE.SphereGeometry(0.1, 14, 10), mat('#ff9ecb')); sc.position.y = 0.3; g.add(sc);
+  const sc2 = new THREE.Mesh(new THREE.SphereGeometry(0.085, 14, 10), mat('#fff3c4')); sc2.position.y = 0.42; g.add(sc2);
+  return g;
+}
+
 function cup() {
   const g = new THREE.Group();
   const c = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.08, 0.26, 16, 1, true), mat('#ffffff', { side: THREE.DoubleSide })); c.rotation.z = Math.PI / 2; c.position.y = 0.11; c.castShadow = true; g.add(c);
@@ -1008,6 +1069,8 @@ export function propMesh(p) {
     case 'diamond': return diamond();
     case 'cloud': return cloud(p);
     case 'cup': return cup();
+    case 'cloudshape': return cloudShape(p);
+    case 'icecream': { const g = icecream(); if (p.lying) { g.rotation.z = 1.4; g.position.y = 0.1; const w = new THREE.Group(); w.add(g); const pud = new THREE.Mesh(new THREE.CircleGeometry(0.25, 16), mat('#ff9ecb')); pud.rotation.x = -Math.PI / 2; pud.position.set(-0.3, 0.012, 0); w.add(pud); return w; } return g; }
     case 'umbrella': return umbrella(p.color);
     case 'rainbow': return rainbow(p.r);
     case 'doodle': return doodleMesh(p.shape, p.w || 1, p.h || 1);

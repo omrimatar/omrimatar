@@ -173,6 +173,17 @@ def sfx_static():
     return x * np.minimum(1, (d - _t(d)) / 0.3) * 0.45
 
 
+def sfx_rain():
+    d = 2.6
+    x = _filt(_noise(d), "bandpass", [700, 5000]) * 0.35
+    drops = np.zeros(int(SR * d))
+    for _ in range(90):
+        i = _rng.integers(0, len(drops) - 400)
+        drops[i:i + 400] += _rng.uniform(0.2, 0.6) * np.exp(-np.arange(400) / 60) * np.sin(np.arange(400) * _rng.uniform(0.3, 0.6))
+    e = np.minimum(1, np.minimum(_t(d) / 0.25, (d - _t(d)) / 0.25))
+    return (x + drops * 0.5) * e * 0.6
+
+
 def sfx_steps():
     """צעדים במדרגות."""
     out = np.zeros(int(SR * 2.6))

@@ -239,7 +239,7 @@ def build_timeline(ep_dir, ep, cast, cache_dir, lex=None):
                 "show": [T(a["show"][0]), T(a["show"][1])] if "show" in a else None,
                 "grow": [[v, T(t)] for v, t in a.get("grow", [])],
                 "wear": [dict(w, **({"draw": [T(w["draw"][0]), T(w["draw"][1])]} if "draw" in w else {})) for w in a.get("wear", [])],
-                "hold": a.get("hold"), "speak": speak, "phase": a.get("phase", rng.random() * 3),
+                "hold": a.get("hold"), "holdColor": a.get("holdColor"), "speak": speak, "phase": a.get("phase", rng.random() * 3),
             })
 
         # 4) מצלמה
@@ -279,9 +279,16 @@ def build_timeline(ep_dir, ep, cast, cache_dir, lex=None):
                 t0, t1, rate = T(f.get("from", 0)), T(f.get("to", "end")), f.get("rate", 14)
                 n = int((t1 - t0) * rate)
                 c = f.get("center", [0, 0])
+                water = f.get("water", False)
                 for _ in range(n):
-                    fx_out.append({"type": "drop", "t": rng.uniform(t0, t1),
+                    fx_out.append({"type": "drop", "t": rng.uniform(t0, t1), **({"w": 1} if water else {}),
                                    "x": c[0] + rng.uniform(-6, 6), "z": c[1] + rng.uniform(-4, 2.5)})
+                if water:
+                    k = t0
+                    while k < t1:
+                        shot_sfx.append({"name": "rain", "at": k, "gain": f.get("gain", -8)})
+                        k += 2.4
+                    continue
                 k = t0
                 while k < t1:
                     shot_sfx.append({"name": "coin", "at": k + rng.uniform(0, 0.15), "gain": -16})
@@ -329,7 +336,9 @@ def build_timeline(ep_dir, ep, cast, cache_dir, lex=None):
                            **({"draw": [T(p["draw"][0]), T(p["draw"][1])]} if isinstance(p.get("draw"), list) else {}),
                            **({"gone": T(p["gone"])} if "gone" in p else {}),
                            **({"flipAt": T(p["flipAt"])} if "flipAt" in p else {}),
-                           **({"vision": [[v, T(t)] for v, t in p["vision"]]} if isinstance(p.get("vision"), list) else {}))
+                           **({"vision": [[v, T(t)] for v, t in p["vision"]]} if isinstance(p.get("vision"), list) else {}),
+                           **({"shapes": [[v[0], T(v[1])] + list(v[2:]) for v in p["shapes"]]} if isinstance(p.get("shapes"), list) else {}),
+                           **({"fadeAt": T(p["fadeAt"])} if "fadeAt" in p else {}))
                       for p in shot.get("props", [])], "captions": captions, "card": shot.get("card"),
         })
         t_global += shot["_dur"]
