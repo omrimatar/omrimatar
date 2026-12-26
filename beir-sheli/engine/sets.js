@@ -851,6 +851,26 @@ function icecream() {
   return g;
 }
 
+function toothbrush() {
+  const g = new THREE.Group();
+  g.add(box(0.035, 0.32, 0.035, '#3fa9ff', 0, 0.16, 0));
+  g.add(box(0.045, 0.07, 0.06, '#ffffff', 0, 0.3, 0.035));
+  return g;
+}
+function vase(p) {
+  const g = new THREE.Group();
+  const whole = new THREE.Group();
+  const body = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.2, 0.5, 16), mat(p.color || '#2f6fd6')); body.position.y = 0.25; body.castShadow = true; whole.add(body);
+  const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.13, 0.14, 16), mat(p.color || '#2f6fd6')); neck.position.y = 0.57; whole.add(neck);
+  const stripe = new THREE.Mesh(new THREE.CylinderGeometry(0.175, 0.185, 0.06, 16), mat('#ffd23f')); stripe.position.y = 0.3; whole.add(stripe);
+  g.add(whole);
+  const shards = new THREE.Group(); const rnd = seededRnd(p.seed || 5);
+  for (let i = 0; i < 9; i++) { const sh = box(0.12 + rnd() * 0.1, 0.03, 0.1 + rnd() * 0.08, i % 3 ? (p.color || '#2f6fd6') : '#ffd23f', (rnd() - 0.5) * 0.9, 0.02, (rnd() - 0.5) * 0.7); sh.rotation.y = rnd() * 3; shards.add(sh); }
+  shards.visible = false; g.add(shards);
+  g.userData.vase = { whole, shards };
+  return g;
+}
+
 function cup() {
   const g = new THREE.Group();
   const c = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.08, 0.26, 16, 1, true), mat('#ffffff', { side: THREE.DoubleSide })); c.rotation.z = Math.PI / 2; c.position.y = 0.11; c.castShadow = true; g.add(c);
@@ -1069,6 +1089,8 @@ export function propMesh(p) {
     case 'diamond': return diamond();
     case 'cloud': return cloud(p);
     case 'cup': return cup();
+    case 'toothbrush': return toothbrush();
+    case 'vase': return vase(p);
     case 'cloudshape': return cloudShape(p);
     case 'icecream': { const g = icecream(); if (p.lying) { g.rotation.z = 1.4; g.position.y = 0.1; const w = new THREE.Group(); w.add(g); const pud = new THREE.Mesh(new THREE.CircleGeometry(0.25, 16), mat('#ff9ecb')); pud.rotation.x = -Math.PI / 2; pud.position.set(-0.3, 0.012, 0); w.add(pud); return w; } return g; }
     case 'umbrella': return umbrella(p.color);

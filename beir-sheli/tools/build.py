@@ -236,7 +236,7 @@ def build_timeline(ep_dir, ep, cast, cache_dir, lex=None):
                 "anim": sched(a.get("anim"), "idle"), "expr": sched(a.get("expr"), "neutral"),
                 "move": [[p[0], p[1], T(p[2])] for p in a.get("move", [])],
                 "lift": [[v, T(t)] for v, t in a.get("lift", [])], "linear": a.get("linear", False),
-                "show": [T(a["show"][0]), T(a["show"][1])] if "show" in a else None,
+                "show": (([[T(w[0]), T(w[1])] for w in a["show"]] if isinstance(a["show"][0], list) else [T(a["show"][0]), T(a["show"][1])]) if "show" in a else None),
                 "grow": [[v, T(t)] for v, t in a.get("grow", [])],
                 "wear": [dict(w, **({"draw": [T(w["draw"][0]), T(w["draw"][1])]} if "draw" in w else {})) for w in a.get("wear", [])],
                 "hold": a.get("hold"), "holdColor": a.get("holdColor"), "speak": speak, "phase": a.get("phase", rng.random() * 3),
@@ -338,7 +338,8 @@ def build_timeline(ep_dir, ep, cast, cache_dir, lex=None):
                            **({"flipAt": T(p["flipAt"])} if "flipAt" in p else {}),
                            **({"vision": [[v, T(t)] for v, t in p["vision"]]} if isinstance(p.get("vision"), list) else {}),
                            **({"shapes": [[v[0], T(v[1])] + list(v[2:]) for v in p["shapes"]]} if isinstance(p.get("shapes"), list) else {}),
-                           **({"fadeAt": T(p["fadeAt"])} if "fadeAt" in p else {}))
+                           **({"fadeAt": T(p["fadeAt"])} if "fadeAt" in p else {}),
+                           **({"breakAt": T(p["breakAt"])} if "breakAt" in p else {}))
                       for p in shot.get("props", [])], "captions": captions, "card": shot.get("card"),
         })
         t_global += shot["_dur"]

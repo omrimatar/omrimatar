@@ -59,6 +59,7 @@ function buildShot(shot) {
       if (a.hold === 'bottle') { p.position.set(0, -0.15, 0.15); p.rotation.x = -1.2; }
       if (a.hold === 'umbrella') { p.position.set(0, -0.3, 0.05); p.rotation.x = Math.PI; }
       if (a.hold === 'icecream') { p.position.set(0, -0.12, 0.1); p.rotation.x = Math.PI; }
+      if (a.hold === 'toothbrush') { p.position.set(0, -0.1, 0.06); p.rotation.set(Math.PI / 2, 0, 0); }
       if (a.hold === 'yarnball') { p.position.set(0, -0.15, 0.12); }
       if (a.hold === 'remote') { p.position.set(0, -0.12, 0.12); p.rotation.x = Math.PI / 2; }
       tip.add(p);
@@ -103,6 +104,11 @@ function buildShot(shot) {
   });
   scene.traverse((o) => { if (o.isLight) o.layers.enableAll(); });
   const powers = shot.fx.filter((f) => f.type === 'power').map((f, i) => makePower(f, scene, i));
+  for (const f of shot.fx.filter((f) => f.type === 'poof')) { // ענן "פוף" קטן: הופעה/היעלמות
+    const g = new THREE.Group(); const rnd = seeded(7 + Math.round((f.at || 0) * 100));
+    for (let i = 0; i < 12; i++) { const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: haloTex(), color: f.color || '#ffffff', transparent: true, depthWrite: false })); sp.userData.d = [(rnd() - 0.5) * 2, rnd() * 1.6 + 0.2, (rnd() - 0.5) * 0.6]; g.add(sp); }
+    g.visible = false; scene.add(g); f._g = g;
+  }
   return { shot, scene, actors, coins, drops, dropMesh, splashes, propObjs, powers, freezeKey: null };
 }
 
@@ -117,6 +123,7 @@ function makePower(f, scene, idx) {
   const glow = (c, sz) => { const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: haloTex(), color: c, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false })); sp.scale.setScalar(sz); return sp; };
   if (f.kind === 'fire') for (let i = 0; i < 36; i++) add(glow(i % 3 ? '#ff7a1a' : '#ffd23f', 0.25 + rnd() * 0.25), { r: rnd(), side: i % 2, sp: 0.8 + rnd() * 0.8 });
   if (f.kind === 'white') for (let i = 0; i < 30; i++) add(glow('#ffffff', 0.18 + rnd() * 0.2), { r: rnd(), side: i % 2, sp: 0.5 + rnd() * 0.6 });
+  if (f.kind === 'smile') for (let i = 0; i < 10; i++) { const r = new THREE.Mesh(new THREE.PlaneGeometry(0.05, 1), new THREE.MeshBasicMaterial({ color: '#fff6c2', transparent: true, opacity: 0.55, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide })); r.geometry.translate(0, 0.6, 0); add(r, { a: (i / 10) * 6.28 }); }
   if (f.kind === 'lightning') for (let i = 0; i < 10; i++) { const b = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.5, 0.04), new THREE.MeshBasicMaterial({ color: '#e6ccff' })); add(b, { r: rnd(), a: rnd() * 6.28 }); }
   if (f.kind === 'water') { const ball = new THREE.Mesh(new THREE.SphereGeometry(0.4, 24, 18), new THREE.MeshStandardMaterial({ color: col, transparent: true, opacity: 0.7, roughness: 0.05, metalness: 0.1 })); add(ball, { ball: true });
     for (let i = 0; i < 12; i++) add(new THREE.Mesh(new THREE.SphereGeometry(0.06, 10, 8), new THREE.MeshStandardMaterial({ color: '#9fd0ff', transparent: true, opacity: 0.85 })), { r: rnd(), a: rnd() * 6.28 }); }
@@ -128,7 +135,18 @@ function makePower(f, scene, idx) {
   return { f, g, parts, halo, light };
 }
 
+function updatePoofs(s, t) {
+  for (const f of s.shot.fx) {
+    if (f.type !== 'poof' || !f._g) continue;
+    const k = (t - f.at) / 0.6; f._g.visible = k >= 0 && k < 1; if (!f._g.visible) continue;
+    const o = f.on ? s.actors.get(f.on)?.obj.position.clone() : new THREE.Vector3(...(f.pos || [0, 0, 0]));
+    if (!o) continue;
+    const sc = f.size || 1;
+    for (const sp of f._g.children) { const [dx, dy, dz] = sp.userData.d; sp.position.set(o.x + dx * k * 0.6 * sc, o.y + (0.3 + dy * (0.3 + k * 0.5)) * sc, o.z + dz * k * sc + 0.2); sp.scale.setScalar((0.5 + k * 0.9) * sc); sp.material.opacity = 0.95 * (1 - k * k); }
+  }
+}
 function updatePowers(s, t) {
+  updatePoofs(s, t);
   for (const P of s.powers || []) {
     const f = P.f, k = t - f.at, dur = f.dur ?? 99;
     const on = k >= 0 && k < dur;
@@ -136,7 +154,15 @@ function updatePowers(s, t) {
     const a = s.actors.get(f.on); if (!a) continue;
     const fade = Math.min(1, k / 0.25) * Math.min(1, (dur - k) / 0.3);
     const hands = a.obj.userData.arms.map((arm) => { const v = new THREE.Vector3(); arm.userData.tip.getWorldPosition(v); return v; });
-    const mid = hands[0].clone().add(hands[1]).multiplyScalar(0.5);
+    let mid = hands[0].clone().add(hands[1]).multiplyScalar(0.5);
+    if (f.kind === 'smile') { // חיוך זוהר: אור מהפה, לכיוון המצלמה
+      const hp = headPoint(s, f.on); hp.y -= 0.2 * a.obj.scale.y;
+      mid = hp.add(camera.position.clone().sub(hp).normalize().multiplyScalar(0.35));
+      P.halo.position.copy(mid); P.halo.scale.setScalar((f.size || 1.6) * 0.7 * (0.92 + 0.08 * Math.sin(t * 7)) * fade); P.halo.material.opacity = 0.5 * fade;
+      P.light.position.copy(mid); P.light.intensity = (f.power || 3) * fade;
+      for (const q of P.parts) { const ang = q.a + t * 0.4; q.mesh.position.copy(mid); q.mesh.quaternion.copy(camera.quaternion); q.mesh.rotateZ(ang); q.mesh.scale.set(1, (f.size || 1.6) * 1.6 * fade * (0.8 + 0.2 * Math.sin(t * 5 + q.a * 3)), 1); }
+      continue;
+    }
     const feet = a.obj.position.clone();
     P.halo.position.copy(mid).add(new THREE.Vector3(0, 0.1, 0.25)); P.halo.scale.setScalar((0.9 + 0.15 * Math.sin(t * 9)) * fade * (f.kind === 'white' ? 1.2 : 1.0)); P.halo.material.opacity = (f.kind === 'white' ? 0.45 : 0.5) * fade;
     P.light.position.copy(mid).add(new THREE.Vector3(0, 0, 0.4)); P.light.intensity = (f.kind === 'white' ? 0.8 : 1.2) * fade;
@@ -220,7 +246,7 @@ function updateActors(s, t) {
     const sp = a.spec;
     // דמות קפואה – הזמן שלה עוצר ברגע ההקפאה
     const frozen = fz && fz.type === 'freeze' && !(fz.except || []).includes(id);
-    if (sp.show) a.obj.visible = t >= sp.show[0] && t < sp.show[1];
+    if (sp.show) a.obj.visible = Array.isArray(sp.show[0]) ? sp.show.some(([a0, a1]) => t >= a0 && t < a1) : (t >= sp.show[0] && t < sp.show[1]);
     const tt = frozen ? fz.from : t;
     const [x, z] = actorPos(a, tt);
     a.obj.position.set(x, sp.lift && sp.lift.length ? interpKeys(sp.lift, tt, sp.y || 0, sp.linear) : (sp.y || 0), z);
@@ -271,6 +297,12 @@ function updateActors(s, t) {
       if (p.wobble) m.userData.doodleMesh.rotation.z = p.wobble * Math.sin(t * 6 + (p.phase || 0));
       const sc = (p.scale || 1) * (p.gone != null && t >= p.gone ? Math.max(0.001, 1 - (t - p.gone) / 0.3) : 1); m.scale.setScalar(sc);
       if (p.flipAt != null) m.userData.doodleMesh.scale.x = t >= p.flipAt ? -1 : 1;
+    }
+    if (m.userData.vase && p.breakAt !== undefined) {
+      const V = m.userData.vase, k = t - p.breakAt;
+      if (k < 0) { V.whole.visible = true; V.shards.visible = false; V.whole.rotation.z = 0; V.whole.position.y = 0; }
+      else if (k < 0.35) { V.whole.visible = true; V.shards.visible = false; V.whole.rotation.z = k * 4.5; V.whole.position.y = -k * k * 3 + (p.fall || 0) * (1 - k / 0.35) - (p.fall || 0); }
+      else { V.whole.visible = false; V.shards.visible = true; V.shards.position.y = -(p.fall || 0); }
     }
     if (m.userData.cloudShape) { // ענן משנה צורה
       const cs = m.userData.cloudShape, W = p.w || 5, md = p.morph ?? 1.2;
