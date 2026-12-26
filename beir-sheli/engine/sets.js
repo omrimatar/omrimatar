@@ -851,6 +851,15 @@ function icecream() {
   return g;
 }
 
+function cake(eaten) {
+  const g = new THREE.Group();
+  const plate = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.3, 0.03, 24), mat('#ffffff')); plate.position.y = 0.015; g.add(plate);
+  if (eaten) { for (let i = 0; i < 6; i++) g.add(box(0.04, 0.03, 0.04, '#7a4a2a', Math.cos(i * 1.7) * 0.15, 0.045, Math.sin(i * 2.3) * 0.15)); const sm = new THREE.Mesh(new THREE.CircleGeometry(0.08, 12), mat('#ffffff')); sm.rotation.x = -Math.PI / 2; sm.position.set(0.05, 0.032, -0.04); g.add(sm); return g; }
+  const base = new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.26, 0.18, 24), mat('#7a4a2a')); base.position.y = 0.12; base.castShadow = true; g.add(base);
+  const icing = new THREE.Mesh(new THREE.CylinderGeometry(0.27, 0.27, 0.05, 24), mat('#ffffff')); icing.position.y = 0.22; g.add(icing);
+  for (let i = 0; i < 5; i++) { const a = i / 5 * Math.PI * 2; const ch = new THREE.Mesh(new THREE.SphereGeometry(0.035, 10, 8), mat('#e63946')); ch.position.set(Math.cos(a) * 0.18, 0.26, Math.sin(a) * 0.18); g.add(ch); }
+  return g;
+}
 function trampoline() {
   const g = new THREE.Group();
   const frame = new THREE.Mesh(new THREE.TorusGeometry(1.2, 0.07, 8, 32), mat('#2f6fd6')); frame.rotation.x = Math.PI / 2; frame.position.y = 0.55; frame.castShadow = true; g.add(frame);
@@ -1105,6 +1114,8 @@ export function propMesh(p) {
     case 'cup': return cup();
     case 'toothbrush': return toothbrush();
     case 'trampoline': return trampoline();
+    case 'cake': return cake(p.eaten);
+    case 'plate': return cake(true);
     case 'coinbag': return coinbag();
     case 'vase': return vase(p);
     case 'cloudshape': return cloudShape(p);

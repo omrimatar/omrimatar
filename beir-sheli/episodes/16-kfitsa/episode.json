@@ -129,15 +129,15 @@
       ]
     },
     {
-      "name": "רוב האנשים – לסל",
+      "name": "מאיה – לסל",
       "set": "street",
       "time": "day",
       "lines": [
         {
-          "text": "רוב האנשים קופצים רק כשצריך. למשל, לסל."
+          "text": "מאיה, למשל, קופצת רק לסל. פעם אחת. שקל אחד.",
+          "at": 0.2
         }
       ],
-      "lead": 0.2,
       "tail": 0.8,
       "props": [
         {
@@ -267,17 +267,18 @@
       ]
     },
     {
-      "name": "אבל אני הראל",
+      "name": "שקל אחד?!",
       "set": "street",
       "time": "sunset",
-      "music": false,
       "lines": [
         {
-          "text": "אבל אני הראל. ואני… קופץ על כל הזדמנות."
+          "who": "harel",
+          "vo": false,
+          "text": "שקל אחד? אני אקפוץ מיליון פעם!",
+          "at": 0.3
         }
       ],
-      "lead": 0.35,
-      "tail": 0.35,
+      "tail": 0.9,
       "props": [
         {
           "type": "trampoline",
@@ -302,7 +303,7 @@
             ],
             [
               "jump",
-              "end-0.6"
+              "L0.end"
             ]
           ],
           "expr": [
@@ -312,7 +313,11 @@
             ],
             [
               "determined",
-              "W0.3"
+              "L0.end-0.6"
+            ],
+            [
+              "laugh",
+              "L0.end"
             ]
           ]
         }
@@ -330,55 +335,65 @@
             "fov": 48
           },
           {
-            "t": "W0.3",
+            "t": "L0.end",
             "pos": [
               0,
               2.4,
-              3.5
+              3.6
             ],
             "look": "harel",
             "fov": 48
           },
           {
-            "t": "W0.3+0.15",
+            "t": "L0.end+0.1",
             "pos": [
               0,
-              2.45,
-              2.5
+              1.0,
+              5.4
             ],
-            "look": "harel",
-            "fov": 46
+            "look": [
+              0,
+              2.2,
+              0
+            ],
+            "fov": 56
           },
           {
             "t": "end",
             "pos": [
               0,
-              2.45,
-              2.3
+              1.0,
+              5.0
             ],
-            "look": "harel",
-            "fov": 46
+            "look": [
+              0,
+              2.2,
+              0
+            ],
+            "fov": 56
           }
         ]
       },
       "sfx": [
         {
-          "name": "scratch",
-          "at": 0,
+          "name": "stinger",
+          "at": "L0.end",
           "gain": -2
         },
         {
-          "name": "stinger",
-          "at": "W0.3",
-          "gain": 0
+          "name": "boing",
+          "at": "L0.end+0.1",
+          "gain": -6
         }
       ],
       "fx": [
         {
-          "type": "shake",
-          "at": "W0.3",
-          "dur": 0.35,
-          "amp": 0.05
+          "type": "coins",
+          "on": "harel",
+          "from": "L0.end+0.2",
+          "to": "end",
+          "every": 0.59,
+          "gain": -10
         }
       ]
     },

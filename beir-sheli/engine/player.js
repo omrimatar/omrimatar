@@ -59,6 +59,7 @@ function buildShot(shot) {
       if (a.hold === 'bottle') { p.position.set(0, -0.15, 0.15); p.rotation.x = -1.2; }
       if (a.hold === 'umbrella') { p.position.set(0, -0.3, 0.05); p.rotation.x = Math.PI; }
       if (a.hold === 'icecream') { p.position.set(0, -0.12, 0.1); p.rotation.x = Math.PI; }
+      if (a.hold === 'cake' || a.hold === 'plate') { p.position.set(0.0, -0.2, 0.25); p.rotation.x = Math.PI; }
       if (a.hold === 'toothbrush') { p.position.set(0, -0.1, 0.06); p.rotation.set(Math.PI / 2, 0, 0); }
       if (a.hold === 'yarnball') { p.position.set(0, -0.15, 0.12); }
       if (a.hold === 'remote') { p.position.set(0, -0.12, 0.12); p.rotation.x = Math.PI / 2; }
@@ -138,7 +139,7 @@ function makePower(f, scene, idx) {
 function updatePoofs(s, t) {
   for (const f of s.shot.fx) {
     if (f.type !== 'poof' || !f._g) continue;
-    const k = (t - f.at) / 0.6; f._g.visible = k >= 0 && k < 1; if (!f._g.visible) continue;
+    const k = (t - f.at) / (f.dur || 0.6); f._g.visible = k >= 0 && k < 1; if (!f._g.visible) continue;
     const o = f.on ? s.actors.get(f.on)?.obj.position.clone() : new THREE.Vector3(...(f.pos || [0, 0, 0]));
     if (!o) continue;
     const sc = f.size || 1;
@@ -502,7 +503,7 @@ function updateFx(s, t, html) {
       const v = f.from + (f.to - f.from) * easeOut(k);
       const bump = k < 1 ? 1 + 0.06 * Math.abs(Math.sin(t * 30)) : 1;
       const icon = f.label ? `<span class="lbl">${f.label}</span>` : '<span class="c">₪</span>';
-      html.push(`<div class="counter${f.label ? ' labeled' : ''}" style="transform:translateX(-50%) scale(${bump})${f.top ? `;top:${f.top}px` : ''}">${icon}${fmt(v)}</div>`);
+      html.push(`<div class="counter${f.label ? ' labeled' : ''}" style="transform:translateX(-50%) scale(${bump})${f.top ? `;top:${f.top}px` : ''}${f.x != null ? `;left:${f.x * 100}%` : ''}">${icon}${fmt(v)}</div>`);
     }
     if (f.type === 'text' && t >= f.at && t < f.at + (f.dur || 1.1)) {
       const k = (t - f.at);
