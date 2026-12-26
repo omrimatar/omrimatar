@@ -851,6 +851,20 @@ function icecream() {
   return g;
 }
 
+function trampoline() {
+  const g = new THREE.Group();
+  const frame = new THREE.Mesh(new THREE.TorusGeometry(1.2, 0.07, 8, 32), mat('#2f6fd6')); frame.rotation.x = Math.PI / 2; frame.position.y = 0.55; frame.castShadow = true; g.add(frame);
+  const mat2 = new THREE.Mesh(new THREE.CircleGeometry(1.12, 32), mat('#22252c')); mat2.rotation.x = -Math.PI / 2; mat2.position.y = 0.54; g.add(mat2);
+  for (let i = 0; i < 6; i++) { const a = i / 6 * Math.PI * 2; g.add(box(0.07, 0.55, 0.07, '#8a93a3', Math.cos(a) * 1.15, 0.27, Math.sin(a) * 1.15)); }
+  return g;
+}
+function coinbag() {
+  const g = new THREE.Group();
+  const sack = new THREE.Mesh(new THREE.SphereGeometry(0.26, 16, 12), mat('#b07a3a')); sack.scale.y = 1.1; sack.position.y = -0.2; sack.castShadow = true; g.add(sack);
+  const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.12, 0.12, 10), mat('#8a5a2a')); neck.position.y = 0.08; g.add(neck);
+  const lab = sign('₪', 0.22, 0.22, { bg: '#ffd23f', fg: '#7a4a10', size: 200 }); lab.position.set(0, -0.18, 0.27); g.add(lab);
+  return g;
+}
 function toothbrush() {
   const g = new THREE.Group();
   g.add(box(0.035, 0.32, 0.035, '#3fa9ff', 0, 0.16, 0));
@@ -1090,6 +1104,8 @@ export function propMesh(p) {
     case 'cloud': return cloud(p);
     case 'cup': return cup();
     case 'toothbrush': return toothbrush();
+    case 'trampoline': return trampoline();
+    case 'coinbag': return coinbag();
     case 'vase': return vase(p);
     case 'cloudshape': return cloudShape(p);
     case 'icecream': { const g = icecream(); if (p.lying) { g.rotation.z = 1.4; g.position.y = 0.1; const w = new THREE.Group(); w.add(g); const pud = new THREE.Mesh(new THREE.CircleGeometry(0.25, 16), mat('#ff9ecb')); pud.rotation.x = -Math.PI / 2; pud.position.set(-0.3, 0.012, 0); w.add(pud); return w; } return g; }

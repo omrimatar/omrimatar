@@ -431,6 +431,7 @@ for d in EPS.values():
             if l["text"] == "וואו… תחייך עוד!": l["text"] = "איזה אור! תחייך עוד!"
             if l["text"] in SAY: l["say"] = SAY[l["text"]]
 
+EPS.pop("16-kfitsa", None)  # פרק 16 עבר ל-gen_ep16_v2.py (גרסה שונה מפרק 1)
 for eid, d in EPS.items():
     ep = {"id": eid, "title": d["title"], "narrator": "harel", "fps": 30, "music": True, "youtube": d["youtube"], "shots": d["shots"], "thumbnail": d["thumbnail"]}
     os.makedirs(f"{ROOT}/{eid}", exist_ok=True)
