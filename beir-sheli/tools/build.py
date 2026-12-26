@@ -328,7 +328,8 @@ def build_timeline(ep_dir, ep, cast, cache_dir, lex=None):
                            **({"colors": [[c, T(t)] for c, t in p["colors"]]} if isinstance(p.get("colors"), list) else {}),
                            **({"draw": [T(p["draw"][0]), T(p["draw"][1])]} if isinstance(p.get("draw"), list) else {}),
                            **({"gone": T(p["gone"])} if "gone" in p else {}),
-                           **({"flipAt": T(p["flipAt"])} if "flipAt" in p else {}))
+                           **({"flipAt": T(p["flipAt"])} if "flipAt" in p else {}),
+                           **({"vision": [[v, T(t)] for v, t in p["vision"]]} if isinstance(p.get("vision"), list) else {}))
                       for p in shot.get("props", [])], "captions": captions, "card": shot.get("card"),
         })
         t_global += shot["_dur"]

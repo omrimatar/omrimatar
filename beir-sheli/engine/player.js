@@ -1,7 +1,7 @@
 // נגן הפרק: טוען timeline.json ומצייר כל רגע בזמן t (דטרמיניסטי – אותו t תמיד אותה תמונה).
 import * as THREE from 'three';
 import { makeCharacter, poseAt, applyPose, setFace, mat } from './characters.js';
-import { buildSet, propMesh, coinMesh, pillow, screenTex, clockTex, haloTex, box, doodleTex, doodleMesh } from './sets.js';
+import { buildSet, propMesh, coinMesh, pillow, screenTex, clockTex, haloTex, box, doodleTex, doodleMesh, visionTex } from './sets.js';
 
 const params = new URLSearchParams(location.search);
 const EP = params.get('ep');
@@ -57,6 +57,7 @@ function buildShot(shot) {
       if (a.hold === 'pillow') { p.position.set(0.25, -0.2, 0.1); }
       if (a.hold === 'coinbag') { p.position.set(0, -0.3, 0); }
       if (a.hold === 'bottle') { p.position.set(0, -0.15, 0.15); p.rotation.x = -1.2; }
+      if (a.hold === 'umbrella') { p.position.set(0, -0.3, 0.05); p.rotation.x = Math.PI; }
       if (a.hold === 'yarnball') { p.position.set(0, -0.15, 0.12); }
       if (a.hold === 'remote') { p.position.set(0, -0.12, 0.12); p.rotation.x = Math.PI / 2; }
       tip.add(p);
@@ -267,6 +268,11 @@ function updateActors(s, t) {
       if (p.wobble) m.userData.doodleMesh.rotation.z = p.wobble * Math.sin(t * 6 + (p.phase || 0));
       const sc = (p.scale || 1) * (p.gone != null && t >= p.gone ? Math.max(0.001, 1 - (t - p.gone) / 0.3) : 1); m.scale.setScalar(sc);
       if (p.flipAt != null) m.userData.doodleMesh.scale.x = t >= p.flipAt ? -1 : 1;
+    }
+    if (m.userData.vision && p.vision) { // חזיון בענן: שתי תמונות מתחלפות
+      let kind = typeof p.vision === 'string' ? p.vision : p.vision[0][0];
+      if (Array.isArray(p.vision)) for (const [k, at] of p.vision) if (t >= at) kind = k;
+      m.userData.vision.material.map = visionTex(kind, Math.floor(t * (p.fps || 2.2)));
     }
     if (m.userData.gem) {
       const G = m.userData.gem; let c = p.colors ? p.colors[0][0] : '#88aaff', since = 0;

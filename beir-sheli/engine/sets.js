@@ -60,6 +60,7 @@ const SKIES = {
   night: { sky: [[0, '#0a1030'], [1, '#2a3a7a']], hemi: ['#7080c0', '#202030', 0.9], sun: ['#a0b4ff', 0.9], sunPos: [5, 10, 5], fog: '#1a2450' },
   stairs: { sky: [[0, '#06070c'], [1, '#14161f']], hemi: ['#d8d2c4', '#2a2420', 1.25], sun: ['#fff0d0', 1.1], sunPos: [3, 40, 8], fog: '#0b0c12', fogNear: 7, fogFar: 26, noShadow: true },
   tvworld: { sky: [[0, '#1a1a1a'], [0.6, '#4a4a4a'], [1, '#8a8a8a']], hemi: ['#dddddd', '#333333', 1.3], sun: ['#ffffff', 1.4], sunPos: [2, 12, 6], fog: '#6a6a6a', fogNear: 8, fogFar: 30 },
+  cloudy: { sky: [[0, '#5e6878'], [0.6, '#8c96a6'], [1, '#b8c0cc']], hemi: ['#d6dce6', '#5a5a60', 1.25], sun: ['#e6ecf5', 0.9], sunPos: [4, 14, 6], fog: '#9aa3b0', fogNear: 18, fogFar: 55 },
   gameworld: { sky: [[0, '#3fa9ff'], [0.7, '#8fd8ff'], [1, '#e6f7ff']], hemi: ['#ffffff', '#7a9a5a', 1.7], sun: ['#fff6e0', 2.6], sunPos: [6, 14, 8], fog: '#bfe8ff', fogNear: 18, fogFar: 50 },
   clockhouse: { sky: [[0, '#140d1f'], [1, '#2a1d3d']], hemi: ['#c9b7ff', '#2a1d3d', 1.1], sun: ['#e8dcff', 0.8], sunPos: [2, 10, 6], fog: '#1a1228', fogNear: 9, fogFar: 32, noShadow: true },
   indoorNight: { sky: [[0, '#0b1230'], [1, '#1d2a5a']], hemi: ['#8f9ee0', '#2a2a40', 1.15], sun: ['#9fb4ff', 0.9], sunPos: [-5, 8, 6], fog: null },
@@ -718,6 +719,100 @@ export function haloTex() {
   return HALO;
 }
 
+// ---------- עננים שמראים את העתיד ----------
+const VISIONS = new Map();
+function stick(g, x, y, s, o = {}) { // דמות מקלות: x,y = רגליים, s = גובה
+  const head = y - s * 0.86, neck = y - s * 0.72, hip = y - s * 0.38;
+  g.beginPath(); g.arc(x, head, s * 0.14, 0, Math.PI * 2); g.stroke();
+  g.beginPath(); g.moveTo(x, neck); g.lineTo(x, hip); g.stroke();
+  const a = o.arms || [[-0.3, 0.1], [0.3, 0.1]], l = o.legs || [[-0.18, 0.38], [0.18, 0.38]];
+  for (const [dx, dy] of a) { g.beginPath(); g.moveTo(x, neck + s * 0.06); g.lineTo(x + dx * s, neck + s * 0.06 + dy * s); g.stroke(); }
+  for (const [dx, dy] of l) { g.beginPath(); g.moveTo(x, hip); g.lineTo(x + dx * s, hip + dy * s); g.stroke(); }
+  if (o.mouth === 'open') { g.beginPath(); g.ellipse(x + s * 0.03, head + s * 0.04, s * 0.05, s * 0.06, 0, 0, Math.PI * 2); g.stroke(); }
+  if (o.mouth === 'smile') { g.beginPath(); g.arc(x, head, s * 0.08, 0.2, Math.PI - 0.2); g.stroke(); }
+  if (o.mouth === 'sad') { g.beginPath(); g.arc(x, head + s * 0.1, s * 0.07, Math.PI + 0.3, -0.3); g.stroke(); }
+}
+export function visionTex(kind, frame) {
+  const key = kind + '|' + frame;
+  if (VISIONS.has(key)) return VISIONS.get(key);
+  const tex = canvasTex(512, 384, (g, W, H) => {
+    g.clearRect(0, 0, W, H);
+    const gr = g.createRadialGradient(W / 2, H / 2, 40, W / 2, H / 2, W * 0.5); gr.addColorStop(0, 'rgba(235,244,255,0.95)'); gr.addColorStop(0.75, 'rgba(225,238,255,0.8)'); gr.addColorStop(1, 'rgba(225,238,255,0)');
+    g.fillStyle = gr; g.fillRect(0, 0, W, H);
+    g.strokeStyle = '#3a4a6a'; g.fillStyle = '#3a4a6a'; g.lineWidth = 9; g.lineCap = 'round'; g.lineJoin = 'round';
+    const f = frame % 2;
+    if (kind === 'slipcup') {
+      if (!f) { stick(g, 190, 320, 210, { arms: [[-0.25, 0.25], [0.25, -0.05]], legs: [[-0.2, 0.38], [0.15, 0.38]] }); g.strokeRect(330, 290, 34, 30); }
+      else { g.save(); g.translate(250, 250); g.rotate(-1.2); stick(g, 0, 100, 200, { arms: [[-0.35, -0.2], [0.35, -0.25]], legs: [[0.1, 0.38], [0.3, 0.3]], mouth: 'open' }); g.restore(); g.save(); g.translate(390, 200); g.rotate(0.8); g.strokeRect(-17, -15, 34, 30); g.restore(); g.font = '900 70px Rubik'; g.fillText('!', 120, 140); }
+    }
+    if (kind === 'ballwindow') {
+      g.strokeRect(300, 130, 160, 190); g.strokeRect(335, 165, 90, 80);
+      if (!f) { g.beginPath(); g.arc(140, 200, 26, 0, Math.PI * 2); g.stroke(); for (const d of [0, 1, 2]) { g.beginPath(); g.moveTo(90 - d * 18, 200 + d * 6); g.lineTo(60 - d * 18, 205 + d * 6); g.stroke(); } }
+      else { for (let k = 0; k < 7; k++) { const a = k * 0.9; g.beginPath(); g.moveTo(380, 205); g.lineTo(380 + Math.cos(a) * 55, 205 + Math.sin(a) * 45); g.stroke(); } g.beginPath(); g.arc(380, 205, 22, 0, Math.PI * 2); g.stroke(); }
+    }
+    if (kind === 'birdpoop') {
+      stick(g, 256, 340, 190, { mouth: f ? 'open' : 'smile' });
+      const by = f ? 90 : 70; g.beginPath(); g.moveTo(200, by); g.quadraticCurveTo(230, by - 30, 256, by); g.quadraticCurveTo(282, by - 30, 312, by); g.stroke();
+      if (!f) { g.beginPath(); g.arc(256, 130, 9, 0, Math.PI * 2); g.fill(); } else { g.beginPath(); g.ellipse(256, 170, 34, 16, 0, 0, Math.PI * 2); g.fill(); g.font = '900 54px Rubik'; g.fillText('!', 330, 190); }
+    }
+    if (kind === 'shout') {
+      stick(g, 190, 345, 240, { arms: [[-0.25, 0.2], [0.35, -0.05]], mouth: 'open' });
+      stick(g, 365, 345, 140, { arms: [[-0.22, 0.25], [0.22, 0.25]], mouth: 'sad' });
+      for (let k = 0; k < 3; k++) { g.beginPath(); g.moveTo(240, 150 + k * 22); g.lineTo(290 + (f ? 12 : 0), 140 + k * 26); g.stroke(); }
+      if (f) { g.beginPath(); g.ellipse(352, 240, 6, 11, 0, 0, Math.PI * 2); g.fill(); g.beginPath(); g.ellipse(378, 250, 6, 11, 0, 0, Math.PI * 2); g.fill(); }
+    }
+    if (kind === 'laugh') {
+      const j = f ? -18 : 0;
+      stick(g, 205, 345 + j, 230, { arms: [[-0.3, -0.25], [0.32, 0.12]], mouth: 'smile' });
+      stick(g, 330, 345 + j, 140, { arms: [[-0.3, 0.1], [0.3, -0.3]], mouth: 'smile' });
+      g.beginPath(); g.arc(270, 330, 18, 0, Math.PI * 2); g.stroke();
+      g.fillStyle = '#e63946'; for (const [hx, hy] of [[150, 90], [400, 80]]) { g.beginPath(); g.arc(hx - 10, hy, 12, 0, Math.PI * 2); g.arc(hx + 10, hy, 12, 0, Math.PI * 2); g.moveTo(hx - 22, hy + 4); g.lineTo(hx, hy + 30); g.lineTo(hx + 22, hy + 4); g.fill(); }
+    }
+    if (kind === 'blank') { /* ענן ריק */ }
+  });
+  VISIONS.set(key, tex);
+  return tex;
+}
+
+function cloud(p) {
+  const g = new THREE.Group();
+  const m = new THREE.MeshStandardMaterial({ color: p.dark ? '#7d8597' : '#ffffff', roughness: 1, emissive: p.dark ? '#3c4250' : '#dfe9ff', emissiveIntensity: p.dark ? 0.25 : 0.35, fog: !p.dark });
+  const rnd = seededRnd(p.seed || 9);
+  const W = p.w || 4;
+  if (p.vision) { // ענן "מסך": כדורים מאחור ומסביב, החזיון מלפנים
+    for (let i = 0; i < 14; i++) { const a = (i / 14) * Math.PI * 2; const r = W * (0.16 + rnd() * 0.08); const sp = new THREE.Mesh(new THREE.SphereGeometry(r, 16, 12), m); sp.position.set(Math.cos(a) * W * 0.52, Math.sin(a) * W * 0.38, -r - W * 0.03); g.add(sp); }
+    const back = new THREE.Mesh(new THREE.SphereGeometry(W * 0.5, 20, 14), m); back.scale.set(1.05, 0.75, 0.35); back.position.z = -W * 0.3; g.add(back);
+    const pl = new THREE.Mesh(new THREE.PlaneGeometry(W * 1.05, W * 0.79), new THREE.MeshBasicMaterial({ map: visionTex(Array.isArray(p.vision) ? p.vision[0][0] : p.vision, 0), transparent: true, depthWrite: false, toneMapped: false, fog: false }));
+    pl.position.set(0, 0, 0.02); pl.renderOrder = 4; g.add(pl); g.userData.vision = pl;
+  } else {
+    for (let i = 0; i < 9; i++) { const r = W * (0.18 + rnd() * 0.12); const sp = new THREE.Mesh(new THREE.SphereGeometry(r, 16, 12), m); sp.position.set((rnd() - 0.5) * W * 0.9, (rnd() - 0.3) * W * 0.18, (rnd() - 0.5) * W * 0.2 - W * 0.12); sp.scale.y = 0.7; g.add(sp); }
+  }
+  return g;
+}
+
+function cup() {
+  const g = new THREE.Group();
+  const c = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.08, 0.26, 16, 1, true), mat('#ffffff', { side: THREE.DoubleSide })); c.rotation.z = Math.PI / 2; c.position.y = 0.11; c.castShadow = true; g.add(c);
+  const st = new THREE.Mesh(new THREE.CylinderGeometry(0.111, 0.1, 0.05, 16, 1, true), mat('#e63946', { side: THREE.DoubleSide })); st.rotation.z = Math.PI / 2; st.position.set(0.03, 0.11, 0); g.add(st);
+  return g;
+}
+
+function umbrella(color = '#2f6fd6') {
+  const g = new THREE.Group();
+  const can = new THREE.Mesh(new THREE.ConeGeometry(0.75, 0.38, 10, 1, true), mat(color, { side: THREE.DoubleSide })); can.position.y = 0.95; can.castShadow = true; g.add(can);
+  g.add(box(0.04, 1.0, 0.04, '#333333', 0, 0.5, 0));
+  return g;
+}
+
+function rainbow(R = 9) {
+  const g = new THREE.Group();
+  ['#e63946', '#ff8c1a', '#ffd23f', '#3fae3a', '#2f6fd6', '#9b3fc4'].forEach((c, i) => {
+    const t = new THREE.Mesh(new THREE.TorusGeometry(R * (1 - i * 0.05), R * 0.026, 8, 48, Math.PI), new THREE.MeshBasicMaterial({ color: c, transparent: true, opacity: 0.8, fog: false, depthWrite: false }));
+    g.add(t);
+  });
+  return g;
+}
+
 function diamond() {
   const g = new THREE.Group();
   g.add(box(1.6, 0.25, 1.6, '#d9d2c3', 0, 0.12, 0, 0.04));
@@ -911,6 +1006,10 @@ export function propMesh(p) {
     case 'oldhouse': return oldHouse(p);
     case 'cookieshelf': return cookieShelf();
     case 'diamond': return diamond();
+    case 'cloud': return cloud(p);
+    case 'cup': return cup();
+    case 'umbrella': return umbrella(p.color);
+    case 'rainbow': return rainbow(p.r);
     case 'doodle': return doodleMesh(p.shape, p.w || 1, p.h || 1);
     case 'powerboard': return powerBoard();
     case 'hoop': return hoop();
@@ -931,6 +1030,7 @@ export function propMesh(p) {
 
 export const SETS = { street, kitchen, classroom, dentist, bedroom, stairwell, livingroom, tvworld, clockhouse, gameworld };
 export { screenTex };
+export { cloud };
 
 export function buildSet(scene, name, time, opts = {}) {
   const indoor = ['kitchen', 'classroom', 'dentist', 'bedroom', 'livingroom'].includes(name);

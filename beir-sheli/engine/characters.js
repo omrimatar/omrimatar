@@ -353,6 +353,11 @@ export const ANIMS = {
   fly(t, g) { const p = Z(); const b = sin(g * 5); p.armL = [-0.2, 0, -1.4 - 0.3 * b]; p.armR = [-0.2, 0, 1.4 + 0.3 * b]; p.legL[0] = 0.4; p.legR[0] = 0.25; p.torso[0] = 0.2; p.torso[2] = 0.25 * sin(g * 3); p.y = 0.1 * b; return p; },
   draw(t, g) { const p = ANIMS.idle(t, g); p.armR = [-1.4 + 0.35 * sin(g * 5), 0, 0.1 + 0.35 * cos(g * 4)]; p.head[0] = -0.05; return p; },
   throw(t, g) { const p = ANIMS.idle(t, g); const k = Math.min(1, t / 0.35); p.armR = [-2.6 + 2.0 * k * k, 0, 0.2]; p.torso[0] = 0.15 * k; return p; },
+  slip(t, g) { const p = Z(); const k = Math.min(1, t / 0.35); const w = sin(g * 18); p.legL = [-1.6 * k, 0, 0]; p.legR = [-1.3 * k, 0, 0.1]; p.armL = [0, 0, -2.2 * k + 0.3 * w]; p.armR = [0, 0, 2.2 * k - 0.3 * w]; p.torso[0] = -0.7 * k; p.head[0] = -0.3 * k; p.y = 0.25 * Math.sin(Math.min(1, t / 0.5) * Math.PI) - 0.45 * Math.max(0, Math.min(1, (t - 0.35) / 0.2)); return p; },
+  sitFloor(t, g) { const p = ANIMS.idle(t, g); p.legL = [-1.5, 0, 0.1]; p.legR = [-1.5, 0, -0.1]; p.y = -0.48; p.armL = [0.3, 0, -0.4]; p.armR = [0.3, 0, 0.4]; return p; },
+  catchBall(t, g) { const p = ANIMS.idle(t, g); const k = Math.min(1, t * 5); p.armL = [-2.2 * k, 0.2, 0.2]; p.armR = [-2.2 * k, -0.2, -0.2]; p.y = 0.15 * Math.sin(Math.min(1, t * 2) * Math.PI); return p; },
+  umbrellaUp(t, g) { const p = ANIMS.idle(t, g); const k = Math.min(1, t * 4); p.armR = [-3.05 * k, 0, 0]; return p; },
+  kneel(t, g) { const p = ANIMS.idle(t, g); const k = Math.min(1, t * 3); p.legL = [-1.5 * k, 0, 0]; p.legR = [0.4 * k, 0, 0]; p.y = -0.3 * k; p.torso[0] = 0.1; p.armR = [-0.9 * k, 0, -0.2]; return p; },
   lie(t, g) { const p = ANIMS.idle(t, g); return p; },
 };
 
