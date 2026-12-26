@@ -85,8 +85,8 @@ shots = [
 ]
 
 thumb_shot = {"name": "תמונה ממוזערת", "set": "street", "time": "day", "dur": 2.0, "props": [TRAMP, {"type": "coinpile", "at": [1.6, 1.2], "n": 50}],
-              "actors": [{"id": "harel", "at": [0, 0], "y": 3.2, "anim": "bounceAir", "expr": "laugh"}, {"id": "itay", "at": [-1.7, 1.2], "face": 30, "anim": "surprised", "expr": "shock"}],
-              "camera": {"keys": [{"t": 0, "pos": [0, 1.6, 7.2], "look": [0, 2.9, 0], "fov": 58}]},
+              "actors": [{"id": "harel", "at": [0, 0], "y": 2.4, "anim": "bounceAir", "expr": "laugh"}, {"id": "itay", "at": [-1.3, 1.6], "face": 25, "anim": "surprised", "expr": "shock"}],
+              "camera": {"keys": [{"t": 0, "pos": [0, 1.7, 7.4], "look": [0, 3.4, 0], "fov": 60}]},
               "fx": [{"type": "rain", "from": 0.2, "to": 1.25, "rate": 60, "center": [0, 0.5]},
                      {"type": "text", "style": "label", "text": "בעיר שלי יש חוק:", "at": 0, "dur": 9, "x": 0.5, "y": 0.12, "rot": -3, "size": 46},
                      {"type": "text", "style": "comic", "text": "קפיצה = שקל!", "at": 0, "dur": 9, "x": 0.5, "y": 0.2, "rot": -5, "size": 74}]}
